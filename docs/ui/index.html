@@ -20,10 +20,10 @@
 <header class="top">
   <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
   <nav aria-label="網站">
-    <a href="/store/" data-section="store">插件目錄</a>
-    <a href="/docs/" aria-current="page">寫插件</a>
-    <a href="/support/" data-section="support">支援</a>
-    <a href="https://github.com/HuJK/indium-download-manager">原始碼</a>
+    <a href="/#features">特色</a>
+    <a href="/#faq">常見問題</a>
+    <a href="/docs/" aria-current="page">文件</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
 </header>
 <div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><h2>開始</h2><ul><li><a href="/docs/">開始</a></li><li><a href="/docs/manifest/">plugin.json</a></li></ul><h2>做一個插件</h2><ul><li><a href="/docs/resolve/">解析連結</a></li><li><a href="/docs/ui/" aria-current=page>操作畫面</a></li><li><a href="/docs/browser/">瀏覽器</a></li><li><a href="/docs/engine/">自己的引擎</a></li><li><a href="/docs/login/">登入</a></li></ul><h2>進階</h2><ul><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux 程式</a></li><li><a href="/docs/compat/">Gopeed 和使用者腳本</a></li></ul><h2>參考</h2><ul><li><a href="/docs/api/">JavaScript API</a></li><li><a href="/docs/permissions/">權限</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="操作畫面">操作畫面</h1>
@@ -133,14 +133,13 @@ indium.operation.onRequest(async (req) =&gt; {
 <ul><li>只能載入插件資料夾裡的檔案，不能載入外面的程式、字型或圖片。圖片可以請操作邏輯抓，用 <code>bodyBase64</code> 回。</li><li>不能離開自己的頁面，也不能開新視窗。</li><li>要記住的東西請操作邏輯存到 <code>indium.storage</code>。</li><li>畫面有深色和淺色，請加上 <code>color-scheme: light dark</code>。</li></ul><p class="next"><a href="/docs/resolve/">← 解析連結</a><a href="/docs/browser/">瀏覽器 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#網頁和操作邏輯">網頁和操作邏輯</a></li><li><a href="#回答請求">回答請求</a></li><li><a href="#建立任務">建立任務</a></li><li><a href="#網頁的限制">網頁的限制</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
-    <a href="/store/">插件目錄</a>
-    <a href="/full/">插件目錄（延伸）</a>
-    <a href="/docs/publish/">上架插件</a>
-    <a href="/privacy/">隱私權</a>
     <a href="/support/">支援</a>
-    <a href="https://github.com/indium-app/indium-app-website">這個網站的原始碼</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/docs/">文件</a>
+    <a href="/store/">插件目錄</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
-  <p>Indium Download Manager 是自由軟體，以 GNU GPL 第 3 版授權。這個網站不用 cookie，也沒有追蹤程式。</p>
+  <p>Indium 是自由軟體，以 GNU GPL 第 3 版授權。iPhone、iPad、App Store 是 Apple Inc. 的商標。</p>
 </footer>
 <script src="/assets/docs.js" defer></script>
 </body>

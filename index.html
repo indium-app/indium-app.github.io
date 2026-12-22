@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Indium 下載管理器</title>
-<meta name="description" content="iPhone 和 iPad 上的開源下載管理器。貼上連結、在網頁裡按下載，或交給插件，全部變成同一種任務。">
-<meta property="og:title" content="Indium 下載管理器">
-<meta property="og:description" content="iPhone 和 iPad 上的開源下載管理器。貼上連結、在網頁裡按下載，或交給插件，全部變成同一種任務。">
+<title>Indium - iPhone 和 iPad 的下載管理器</title>
+<meta name="description" content="免費、開源的 iPhone 和 iPad 下載管理器。背景下載、內建瀏覽器、HLS 和 DASH 影片，還能用插件擴充。沒有廣告，不收集資料。">
+<meta property="og:title" content="Indium - iPhone 和 iPad 的下載管理器">
+<meta property="og:description" content="免費、開源的 iPhone 和 iPad 下載管理器。背景下載、內建瀏覽器、HLS 和 DASH 影片，還能用插件擴充。沒有廣告，不收集資料。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/">
 <link rel="canonical" href="https://indium-app.github.io/">
@@ -20,90 +20,94 @@
 <header class="top">
   <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
   <nav aria-label="網站">
-    <a href="/store/" data-section="store">插件目錄</a>
-    <a href="/docs/" data-section="docs">寫插件</a>
-    <a href="/support/" data-section="support">支援</a>
-    <a href="https://github.com/HuJK/indium-download-manager">原始碼</a>
+    <a href="/#features">特色</a>
+    <a href="/#faq">常見問題</a>
+    <a href="/docs/" data-section="docs">文件</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
 </header>
-<main class="wide">
+<main class="home">
   <section class="hero">
     <div>
-      <h1>想下載的東西，都放在同一個地方</h1>
-      <p class="lead">Indium 是 iPhone 和 iPad 上的開源下載管理器。貼上連結、在網頁裡按下載，或交給插件處理，最後都是「下載」分頁裡的一個任務。</p>
+      <h1>iPhone 和 iPad 的<br>下載管理器</h1>
+      <p class="lead">檔案、影片、整個資料夾，都能放心交給它。免費、開源，沒有廣告。</p>
       <div class="buttons">
-        <a class="button" href="/store/">看看插件</a>
-        <a class="button quiet" href="/docs/">寫一個插件</a>
+        <span class="button soon">App Store 即將推出</span>
+        <a class="button quiet" href="https://github.com/HuJK/indium-download-manager">在 GitHub 上查看</a>
       </div>
-      <p class="state">開發中，還沒有上架。原始碼在 <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>。</p>
+      <p class="state">需要 iOS 17 或 iPadOS 17 以上</p>
     </div>
-    <img class="phone" src="/assets/shot-downloads.png" alt="Indium 的下載分頁：幾個任務和它們的進度、速度、剩餘時間" width="700" height="1520">
+    <img class="phone" src="/assets/shot-downloads.png" alt="Indium 的下載列表，顯示每個檔案的進度、速度和剩餘時間" width="700" height="1520">
   </section>
 
-  <section>
-    <h2>下載</h2>
-    <p>一個任務是一個檔案或一個資料夾。看得到進度、速度和剩餘時間，可以暫停、繼續，刪除時可以選擇要不要留下檔案。</p>
+  <section id="features">
+    <h2>為什麼用 Indium</h2>
+    <p class="sub">該有的都有，用起來很簡單</p>
     <div class="grid">
-      <div class="tile"><h3>離開 App 也繼續</h3><p>一般的檔案由 iOS 在背景下載。鎖定畫面和動態島看得到進度。</p></div>
-      <div class="tile"><h3>在網頁裡直接下載</h3><p>內建的瀏覽器會接手網頁上的下載，登入過的網站也可以。按了取消，網頁照常顯示。</p></div>
-      <div class="tile"><h3>影片和音訊</h3><p>HLS 和 DASH 串流下載後存成 MP4。</p></div>
-      <div class="tile"><h3>檔案是你的</h3><p>下載的東西都在「檔案」App 的 Indium 資料夾，可以自己分資料夾。</p></div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.500Z"/></svg>
+        <h3>背景下載</h3><p>切到別的 App 或鎖定螢幕，下載照樣繼續。鎖定畫面和動態島看得到進度。</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+        <h3>內建瀏覽器</h3><p>在網頁上按下載就會接手，需要登入的網站也可以。</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.200v5.600l4.6-2.800Z"/></svg>
+        <h3>影片串流</h3><p>支援 HLS 和 DASH，下載完存成 MP4，離線也能看。</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.500A2.5 2.5 0 0 1 5.5 5H9l2 2.500h7.500A2.5 2.5 0 0 1 21 10v6.500a2.5 2.5 0 0 1-2.5 2.500h-13A2.5 2.5 0 0 1 3 16.500Z"/></svg>
+        <h3>檔案好管理</h3><p>自己分資料夾，下載好的檔案直接出現在「檔案」App。</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4.500a2 2 0 0 1 4 0V6H17a1.5 1.5 0 0 1 1.5 1.500V11H20a2 2 0 0 1 0 4h-1.500v3a1.5 1.5 0 0 1-1.5 1.500H6A1.5 1.5 0 0 1 4.5 18v-3.500H6a2 2 0 0 0 0-4H4.500v-3A1.5 1.5 0 0 1 6 6h3.500Z"/></svg>
+        <h3>可以擴充</h3><p>用插件支援更多網站和下載方式，也能自己寫一個。</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.500c0 4.3 2.9 7.7 7 9.5 4.1-1.8 7-5.2 7-9.500V6Z"/><path d="m9 12 2.2 2.200L15.2 10"/></svg>
+        <h3>尊重隱私</h3><p>不用註冊，沒有廣告和追蹤，不收集任何資料。原始碼全部公開。</p>
+      </div>
     </div>
   </section>
 
   <section>
-    <h2>插件決定它能下載什麼</h2>
-    <p>插件可以看懂某個網站的連結、提供自己的操作畫面，也可以帶一個自己的下載引擎。你不用懂這些：每個插件做出來的都是同樣的任務。</p>
+    <h2>看看它的樣子</h2>
+    <p class="sub">貼上連結，剩下的交給它</p>
     <div class="shots">
-      <figure><img class="phone" src="/assets/shot-new-task.png" alt="新增下載視窗：連結、檔名、存到哪個資料夾" width="700" height="1520" loading="lazy"><figcaption>每個新任務都會先問你</figcaption></figure>
-      <figure><img class="phone" src="/assets/shot-plugins.png" alt="插件分頁：已安裝的插件" width="700" height="1520" loading="lazy"><figcaption>裝了哪些插件，一頁看完</figcaption></figure>
-      <figure><img class="phone" src="/assets/shot-install.png" alt="安裝插件的畫面：來源、作者簽章和它可以做的事" width="700" height="1520" loading="lazy"><figcaption>安裝前列出來源和權限</figcaption></figure>
-    </div>
-    <div class="grid">
-      <div class="tile"><h3>審查過才上架</h3><p>官方插件目錄只收公開原始碼的插件，每一版都從原始碼重新編譯。</p></div>
-      <div class="tile"><h3>只拿得到寫明的權限</h3><p>能連哪些網站、能不能用你的登入，安裝前都看得到。沒有列出來的，App 會擋下。</p></div>
-      <div class="tile"><h3>換不掉的作者</h3><p>每一版都有作者簽章。不是同一位作者簽的更新，App 不會裝。</p></div>
-      <div class="tile"><h3>也吃現成的</h3><p>Gopeed 的擴充和網頁使用者腳本，轉換後就能用。</p></div>
+      <figure><img class="phone" src="/assets/shot-downloads.png" alt="下載列表" width="700" height="1520" loading="lazy"><figcaption>進度、速度、剩餘時間</figcaption></figure>
+      <figure><img class="phone" src="/assets/shot-new-task.png" alt="新增下載：貼上連結、選擇存放的資料夾" width="700" height="1520" loading="lazy"><figcaption>新增下載</figcaption></figure>
+      <figure><img class="phone" src="/assets/shot-plugins.png" alt="插件管理" width="700" height="1520" loading="lazy"><figcaption>需要什麼功能，自己決定</figcaption></figure>
     </div>
   </section>
 
-  <section>
-    <h2>兩個版本</h2>
-    <p>差別只在規則比較嚴的地方放不下的功能。兩個版本可以裝在同一台裝置上。</p>
-    <div class="table"><table>
-      <thead><tr><th></th><th>App Store 版</th><th>完整版</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">在哪裡下載</th><td>App Store（準備中）</td><td>AltStore PAL 等其他管道（準備中）</td></tr>
-        <tr><th scope="row">插件從哪裡來</th><td><a href="/store/">官方的插件目錄</a></td><td>自己管理的更新源：官方的<a href="/store/">插件目錄</a>和<a href="/full/">延伸目錄</a>，也能加別人的、停用或刪除</td></tr>
-        <tr><th scope="row">BitTorrent</th><td>沒有</td><td>有</td></tr>
-        <tr><th scope="row">從資料夾安裝自己寫的插件</th><td>沒有</td><td>有</td></tr>
-        <tr><th scope="row">需要</th><td colspan="2">iOS 17 或 iPadOS 17 以上</td></tr>
-      </tbody>
-    </table></div>
+  <section id="faq">
+    <h2>常見問題</h2>
+    <div class="faq">
+      <details><summary>Indium 要付費嗎？</summary><p>不用。所有功能都免費，沒有廣告。App Store 版可以自由贊助開發，但不會多出任何功能。</p></details>
+      <details><summary>支援哪些下載？</summary><p>HTTP 和 HTTPS 的檔案、HLS（.m3u8）和 DASH（.mpd）影片串流。完整版另外支援 BT 種子和磁力連結。插件還能加上更多來源。</p></details>
+      <details><summary>離開 App 後會繼續下載嗎？</summary><p>一般的檔案會。少數由插件或網頁程式產生的下載需要 App 開著，任務上會寫清楚。</p></details>
+      <details><summary>下載的檔案在哪裡？</summary><p>在「檔案」App 的 Indium 資料夾，可以隨時搬走、分享或刪除。</p></details>
+      <details><summary>App Store 版和完整版差在哪裡？</summary><p>完整版多了 BT 下載，也能自己管理插件的來源，會透過 AltStore PAL 這類管道提供。兩個版本可以同時安裝。</p></details>
+      <details><summary>什麼時候可以下載？</summary><p>還在做最後的整理。進度可以在 <a href="https://github.com/HuJK/indium-download-manager">GitHub</a> 上看到。</p></details>
+    </div>
   </section>
 
-  <section>
-    <h2>寫一個插件</h2>
-    <p>會一點 JavaScript 就能開始。想用 Go、Rust 寫，或跑一個真的 Linux 程式也可以。</p>
-    <div class="grid">
-      <div class="tile"><h3><a href="/docs/">從這裡開始</a></h3><p>十幾行程式，讓 Indium 看懂一個網站的連結。</p></div>
-      <div class="tile"><h3><a href="/docs/api/">JavaScript API</a></h3><p>插件能呼叫的每一個功能。</p></div>
-      <div class="tile"><h3><a href="/docs/publish/">上架</a></h3><p>一個指令編譯、簽章、送審。插件可以用任何授權。</p></div>
-      <div class="tile"><h3><a href="/docs/directory/">架自己的插件目錄</a></h3><p>複製一個 repo，就有審查、簽章和網頁。</p></div>
-    </div>
+  <section class="more">
+    <a class="tile" href="/docs/"><h3>開發文件</h3><p>用 JavaScript 寫一個自己的插件</p></a>
+    <a class="tile" href="/support/"><h3>使用說明</h3><p>操作上的問題，以及怎麼回報錯誤</p></a>
   </section>
 </main>
 
 <footer class="bottom">
   <nav aria-label="頁尾">
-    <a href="/store/">插件目錄</a>
-    <a href="/full/">插件目錄（延伸）</a>
-    <a href="/docs/publish/">上架插件</a>
-    <a href="/privacy/">隱私權</a>
     <a href="/support/">支援</a>
-    <a href="https://github.com/indium-app/indium-app-website">這個網站的原始碼</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/docs/">文件</a>
+    <a href="/store/">插件目錄</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
-  <p>Indium Download Manager 是自由軟體，以 GNU GPL 第 3 版授權。這個網站不用 cookie，也沒有追蹤程式。</p>
+  <p>Indium 是自由軟體，以 GNU GPL 第 3 版授權。iPhone、iPad、App Store 是 Apple Inc. 的商標。</p>
 </footer>
 <script src="/assets/docs.js" defer></script>
 </body>

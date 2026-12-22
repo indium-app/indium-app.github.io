@@ -20,10 +20,10 @@
 <header class="top">
   <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
   <nav aria-label="網站">
-    <a href="/store/" data-section="store">插件目錄</a>
-    <a href="/docs/" aria-current="page">寫插件</a>
-    <a href="/support/" data-section="support">支援</a>
-    <a href="https://github.com/HuJK/indium-download-manager">原始碼</a>
+    <a href="/#features">特色</a>
+    <a href="/#faq">常見問題</a>
+    <a href="/docs/" aria-current="page">文件</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
 </header>
 <div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><h2>開始</h2><ul><li><a href="/docs/" aria-current=page>開始</a></li><li><a href="/docs/manifest/">plugin.json</a></li></ul><h2>做一個插件</h2><ul><li><a href="/docs/resolve/">解析連結</a></li><li><a href="/docs/ui/">操作畫面</a></li><li><a href="/docs/browser/">瀏覽器</a></li><li><a href="/docs/engine/">自己的引擎</a></li><li><a href="/docs/login/">登入</a></li></ul><h2>進階</h2><ul><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux 程式</a></li><li><a href="/docs/compat/">Gopeed 和使用者腳本</a></li></ul><h2>參考</h2><ul><li><a href="/docs/api/">JavaScript API</a></li><li><a href="/docs/permissions/">權限</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="寫一個-indium-插件">寫一個 Indium 插件</h1>
@@ -74,7 +74,7 @@
 <p>就這樣。檔案由 Indium 下載，在背景也會繼續，你不用處理進度、暫停或續傳。</p>
 <h2 id="試試看">試試看</h2>
 <p>從資料夾安裝插件是<strong>完整版</strong>的功能，App Store 版不行。</p>
-<ol><li>把 <code>album</code> 資料夾放進 iPhone 的「檔案」App，或用 AirDrop 傳過去。</li><li>打開 Indium 的「插件」分頁，按 +，選「從資料夾或 .user.js 安裝插件」，選那個資料夾。沒有這個選項的話，到「設定 → 更新源」打開「未簽名插件」。</li><li>在「下載」分頁按 +，貼上一個符合的連結，按「預覽」。</li></ol>
+<ol><li>把 <code>album</code> 資料夾放進 iPhone 的「檔案」App，或用 AirDrop 傳過去。</li><li>在 Indium 的「插件」分頁按「管理」，再按右上角的資料夾按鈕，選那個資料夾。沒有這個按鈕的話，到「設定 → 更新源」打開「未簽名插件」。</li><li>在「下載」分頁按 +，貼上一個符合的連結，按「預覽」。</li></ol>
 <p>改了程式就再安裝一次，設定和儲存的資料會留著。</p>
 <p><code>console.log</code> 和 <code>indium.log</code> 印的東西，以及沒接住的錯誤，都在插件設定頁最下面的「紀錄」。</p>
 <blockquote><p>還沒有現成的完整版可以下載。現在要從<a href="https://github.com/HuJK/indium-download-manager">原始碼</a>自己編譯，模擬器就可以跑。</p></blockquote>
@@ -84,14 +84,13 @@
 <p>寫好之後，看<a href="/docs/publish/">上架</a>。</p><p class="next"><span></span><a href="/docs/manifest/">plugin.json →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#插件能做的事">插件能做的事</a></li><li><a href="#第一個插件">第一個插件</a></li><li><a href="#試試看">試試看</a></li><li><a href="#完整的範例">完整的範例</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
-    <a href="/store/">插件目錄</a>
-    <a href="/full/">插件目錄（延伸）</a>
-    <a href="/docs/publish/">上架插件</a>
-    <a href="/privacy/">隱私權</a>
     <a href="/support/">支援</a>
-    <a href="https://github.com/indium-app/indium-app-website">這個網站的原始碼</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/docs/">文件</a>
+    <a href="/store/">插件目錄</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
-  <p>Indium Download Manager 是自由軟體，以 GNU GPL 第 3 版授權。這個網站不用 cookie，也沒有追蹤程式。</p>
+  <p>Indium 是自由軟體，以 GNU GPL 第 3 版授權。iPhone、iPad、App Store 是 Apple Inc. 的商標。</p>
 </footer>
 <script src="/assets/docs.js" defer></script>
 </body>
