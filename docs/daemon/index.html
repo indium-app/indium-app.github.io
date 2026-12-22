@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>守護進程・Indium</title>
+<meta name="description" content="整個插件只有一份程式，管理所有的任務：什麼時候用、怎麼寫、怎麼一直往同一個任務加檔案。">
+<meta property="og:title" content="守護進程・Indium">
+<meta property="og:description" content="整個插件只有一份程式，管理所有的任務：什麼時候用、怎麼寫、怎麼一直往同一個任務加檔案。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/daemon/">
+<link rel="canonical" href="https://indium-app.github.io/docs/daemon/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/store/" data-section="store">插件目錄</a>
+    <a href="/docs/" aria-current="page">寫插件</a>
+    <a href="/support/" data-section="support">支援</a>
+    <a href="https://github.com/HuJK/indium-download-manager">原始碼</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><h2>開始</h2><ul><li><a href="/docs/">開始</a></li><li><a href="/docs/manifest/">plugin.json</a></li></ul><h2>做一個插件</h2><ul><li><a href="/docs/resolve/">解析連結</a></li><li><a href="/docs/ui/">操作畫面</a></li><li><a href="/docs/browser/">瀏覽器</a></li><li><a href="/docs/engine/">自己的引擎</a></li><li><a href="/docs/login/">登入</a></li></ul><h2>進階</h2><ul><li><a href="/docs/daemon/" aria-current=page>守護進程</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux 程式</a></li><li><a href="/docs/compat/">Gopeed 和使用者腳本</a></li></ul><h2>參考</h2><ul><li><a href="/docs/api/">JavaScript API</a></li><li><a href="/docs/permissions/">權限</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="守護進程">守護進程</h1>
+<p><code>type: "daemon"</code> 的插件只有一份程式，所有任務共用。適合這些情況：</p>
+<ul><li>任務之間要共用東西：同一條連線、同一份快取；</li><li>要一直往同一個任務加檔案，不要每次都問；</li><li>把現成的下載服務包起來，例如一個 <a href="/docs/linux/">Linux 程式</a>。</li></ul>
+<p>一個任務做一件事的，用一般的<a href="/docs/engine/">引擎</a>比較簡單。</p>
+<figure><figcaption>inbox/plugin.json</figcaption><pre><code class="language-json">{
+  "id": "inbox",
+  "name": "收件匣",
+  "version": "1.0.0",
+  "author": "你的名字",
+  "summary": "丟進來的連結都放進同一個資料夾任務，只要同意一次。",
+  "type": "daemon",
+  "accepts": { "schemes": ["inbox"] },
+  "runtime": {
+    "env": "js",
+    "entry": "daemon.js",
+    "pages": [ { "id": "main", "title": "收件匣", "entry": "ui/index.html" } ],
+    "permissions": { "tasks": true, "transfers": true, "storage": true }
+  }
+}
+</code></pre></figure>
+<figure><figcaption>inbox/daemon.js</figcaption><pre><code class="language-js">const jobs = new Map(); // 在跑的任務：id → { files, requests, done }
+
+// 新建任務視窗輸入 inbox://主機/路徑，下載 https://主機/路徑。
+const realURL = (input) =&gt; input.replace(/^inbox:/, 'https:');
+const nameOf = (url) =&gt; decodeURIComponent(new URL(url).pathname.split('/').pop()) || 'download';
+
+indium.daemon.onAdd(async (input) =&gt; {
+  const url = realURL(input);
+  return { files: [{ name: nameOf(url), request: url }] };
+});
+
+// ---- 引擎：每則訊息都說是哪個任務 ----
+
+indium.engine.onStart(async (start) =&gt; {
+  const finished = start.transfers.filter((transfer) =&gt; transfer.phase === 'finished').map((transfer) =&gt; transfer.file);
+  jobs.set(start.task, { files: start.files, requests: start.descriptor.requests, done: new Set(finished) });
+  if (start.transfers.some((transfer) =&gt; transfer.phase === 'running')) return; // 還在抓，等 onTransfer
+  await next(start.task);
+});
+
+// handle.add 加了檔案：清單變長，接著做。
+indium.engine.onUpdate(async (update) =&gt; {
+  const job = jobs.get(update.task);
+  if (job &amp;&amp; update.descriptor) Object.assign(job, { files: update.files, requests: update.descriptor.requests });
+});
+
+indium.engine.onTransfer(async (event) =&gt; {
+  const job = jobs.get(event.task);
+  if (!job) return;
+  if (event.type === 'progress') indium.task(event.task).progress({ received: event.received, expected: event.expected });
+  if (event.type === 'failed') { jobs.delete(event.task); indium.task(event.task).state({ failed: event.message }); }
+  if (event.type === 'finished') { job.done.add(event.file); await next(event.task); }
+});
+
+indium.engine.onStop((stop) =&gt; { jobs.delete(stop.task); });
+
+const pathOf = (file) =&gt; (file.path ? `${file.path}/${file.name}` : file.name);
+
+async function next(id) {
+  const job = jobs.get(id), task = indium.task(id);
+  const index = job.files.findIndex((file) =&gt; !job.done.has(pathOf(file)));
+  if (index &gt;= 0) return task.transfer({ request: job.requests[index], file: pathOf(job.files[index]) });
+  task.files(job.files.map((file) =&gt; ({ path: pathOf(file), size: task.fs.size(pathOf(file)), received: task.fs.size(pathOf(file)) })));
+  task.state('completed');
+  jobs.delete(id);
+}
+
+// ---- 介面 ----
+
+indium.operation.onRequest(async (req) =&gt; {
+  if (req.path !== '/api/add') return { status: 404, body: { error: 'no such path' } };
+  const url = new URL(req.json().url).href;
+  const files = [{ name: nameOf(url), request: url }];
+  const saved = indium.storage.get('folder');
+  const folder = saved &amp;&amp; await indium.tasks.handle(saved); // 使用者刪了任務或收回管理權：null
+  if (folder) {
+    await folder.add(files); // 同意過了，不再問
+    return { added: true };
+  }
+  const created = await indium.tasks.create({ name: '收件匣', folder: true, engine: 'self', files });
+  if (created &amp;&amp; created.managed) indium.storage.set('folder', created.id);
+  return { added: created !== null };
+});
+</code></pre></figure>
+<figure><figcaption>inbox/ui/index.html</figcaption><pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="zh-Hant"&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;收件匣&lt;/title&gt;
+&lt;form&gt;&lt;input name="url" type="url" placeholder="https://…" required&gt; &lt;button&gt;放進收件匣&lt;/button&gt;&lt;/form&gt;
+&lt;p&gt;&lt;/p&gt;
+&lt;script&gt;
+  document.querySelector('form').onsubmit = async (event) =&gt; {
+    event.preventDefault();
+    const url = new FormData(event.target).get('url');
+    const response = await fetch('/api/add', { method: 'POST', body: JSON.stringify({ url }) });
+    const answer = await response.json();
+    document.querySelector('p').textContent = answer.added ? '已加入' : answer.error || '已取消';
+  };
+&lt;/script&gt;
+&lt;/html&gt;
+</code></pre></figure>
+<h2 id="和一般插件的差別">和一般插件的差別</h2>
+<div class="table"><table><thead><tr><th></th><th>一般插件</th><th>守護進程</th></tr></thead><tbody><tr><td>解析新的連結</td><td><code>indium.operation.onResolve</code></td><td><code>indium.daemon.onAdd</code></td></tr><tr><td>引擎的事件</td><td>不用說是哪個任務</td><td>每則都有 <code>task</code></td></tr><tr><td>回報</td><td><code>indium.progress(…)</code></td><td><code>indium.task(id).progress(…)</code></td></tr><tr><td>任務的資料夾</td><td><code>indium.fs</code></td><td><code>indium.task(id).fs</code></td></tr><tr><td><code>indium.fs</code></td><td>任務的資料夾</td><td>插件自己的資料夾，所有任務共用</td></tr></tbody></table></div>
+<p><code>onAdd</code> 回傳 <code>{ name, files }</code>，每個檔案都交給這個守護進程下載。檔案沒寫 <code>request</code> 時就是使用者輸入的那個連結。</p>
+<p>事件的處理要很快結束，長的工作讓它自己在背後跑。</p>
+<h2 id="什麼時候在跑">什麼時候在跑</h2>
+<p>有任務在跑、畫面開著、或有人在問它的時候。都沒有就在 30 秒後結束，下次有事再啟動。啟動後先收到 <code>onTasks</code>：</p>
+<pre><code class="language-js">indium.daemon.onTasks((tasks) =&gt; {
+  // [{ task, title, state, descriptor, saved }]：Indium 記著的任務，你不用自己存
+});
+</code></pre>
+<p>接著每個要繼續的任務各收到一次 <code>onStart</code>。</p>
+<p>App 進背景時，只在等委託傳輸的任務會繼續：程式先結束，傳輸完成後再啟動。</p>
+<h2 id="一直加檔案的任務">一直加檔案的任務</h2>
+<p><code>indium.tasks.create</code> 建立的<strong>資料夾任務</strong>，使用者同意後歸守護進程管，<code>managed</code> 是 <code>true</code>，之後加檔案不用再問：</p>
+<pre><code class="language-js">const folder = await indium.tasks.create({ name: '收件匣', folder: true, engine: 'self', files });
+await folder.add([{ name: '3.mp3', request: 'https://…' }]);
+</code></pre>
+<div class="table"><table><thead><tr><th>方法</th><th>說明</th></tr></thead><tbody><tr><td><code>add(files)</code></td><td>加檔案。App 在背景也可以</td></tr><tr><td><code>info()</code></td><td>狀態和每個檔案</td></tr><tr><td><code>pause()</code>、<code>resume()</code></td><td>暫停、繼續。App 要在前景</td></tr></tbody></table></div>
+<ul><li>把 <code>id</code> 存起來，下次啟動用 <code>indium.tasks.handle(id)</code> 拿回來。使用者刪了任務，或在任務詳細頁收回管理權，就會是 <code>null</code>。</li><li>不能改名、搬位置或刪除：那是使用者的事。</li><li>問使用者的視窗開著時，程式可能先被結束。這時答案在下次啟動後送到 <code>indium.tasks.onAnswer((request, task) =&gt; …)</code>，<code>request</code> 是 <code>create</code> 時你自己給的名字。</li></ul><p class="next"><a href="/docs/login/">← 登入</a><a href="/docs/wasm/">WASM →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#和一般插件的差別">和一般插件的差別</a></li><li><a href="#什麼時候在跑">什麼時候在跑</a></li><li><a href="#一直加檔案的任務">一直加檔案的任務</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/store/">插件目錄</a>
+    <a href="/full/">插件目錄（延伸）</a>
+    <a href="/docs/publish/">上架插件</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/support/">支援</a>
+    <a href="https://github.com/indium-app/indium-app-website">這個網站的原始碼</a>
+  </nav>
+  <p>Indium Download Manager 是自由軟體，以 GNU GPL 第 3 版授權。這個網站不用 cookie，也沒有追蹤程式。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

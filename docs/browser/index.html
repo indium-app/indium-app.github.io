@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>瀏覽器・Indium</title>
+<meta name="description" content="給插件一個瀏覽器：分頁、工具列按鈕、放進網頁的程式、接手下載、嗅探影片。">
+<meta property="og:title" content="瀏覽器・Indium">
+<meta property="og:description" content="給插件一個瀏覽器：分頁、工具列按鈕、放進網頁的程式、接手下載、嗅探影片。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/browser/">
+<link rel="canonical" href="https://indium-app.github.io/docs/browser/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/store/" data-section="store">插件目錄</a>
+    <a href="/docs/" aria-current="page">寫插件</a>
+    <a href="/support/" data-section="support">支援</a>
+    <a href="https://github.com/HuJK/indium-download-manager">原始碼</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><h2>開始</h2><ul><li><a href="/docs/">開始</a></li><li><a href="/docs/manifest/">plugin.json</a></li></ul><h2>做一個插件</h2><ul><li><a href="/docs/resolve/">解析連結</a></li><li><a href="/docs/ui/">操作畫面</a></li><li><a href="/docs/browser/" aria-current=page>瀏覽器</a></li><li><a href="/docs/engine/">自己的引擎</a></li><li><a href="/docs/login/">登入</a></li></ul><h2>進階</h2><ul><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux 程式</a></li><li><a href="/docs/compat/">Gopeed 和使用者腳本</a></li></ul><h2>參考</h2><ul><li><a href="/docs/api/">JavaScript API</a></li><li><a href="/docs/permissions/">權限</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="瀏覽器">瀏覽器</h1>
+<p>宣告 <code>operation.browser</code>，插件就有一個由 Indium 畫的瀏覽器：網址列、分頁、下載數都是現成的，你只要加自己的部分。</p>
+<figure><figcaption>pictures/plugin.json</figcaption><pre><code class="language-json">{
+  "id": "pictures",
+  "name": "整頁圖片",
+  "version": "1.0.0",
+  "author": "你的名字",
+  "summary": "逛網頁時，一次下載這一頁的圖片。",
+  "type": "task",
+  "operation": {
+    "env": "js",
+    "entry": "operation.js",
+    "browser": {
+      "title": "整頁圖片",
+      "home": "https://photos.example/",
+      "toolbar": [ { "id": "grab", "icon": "photo.on.rectangle", "title": "下載這一頁的圖片" } ]
+    },
+    "scripts": [ { "matches": ["https://*.photos.example/*"], "file": "count.js", "runAt": "end" } ],
+    "permissions": {
+      "tasks": true,
+      "web": {
+        "navigate": ["*.photos.example"],
+        "downloads": { "page": "on", "user": "on" },
+        "linkMenu": ["download"]
+      }
+    }
+  }
+}
+</code></pre></figure>
+<figure><figcaption>pictures/count.js</figcaption><pre><code class="language-js">// 這支程式跑在網頁裡，碰得到網頁的內容，碰不到 indium。用 host.post 把資料交給操作邏輯。
+host.post({ pictures: document.images.length });
+</code></pre></figure>
+<figure><figcaption>pictures/operation.js</figcaption><pre><code class="language-js">indium.on('message', async (e) =&gt; {
+  if (e.tab.active) await indium.browser.setBadge('grab', String(e.data.pictures));
+});
+
+indium.on('toolbar', async (e) =&gt; {
+  // 這個函式會送進網頁執行，結果要能轉成 JSON；外面的變數看不到。
+  const urls = await e.tab.evaluate(() =&gt;
+    [...new Set([...document.images].map((image) =&gt; image.currentSrc))].filter((url) =&gt; url.startsWith('http')));
+  if (!urls.length) return;
+  await indium.tasks.create({
+    name: e.tab.title || '圖片',
+    folder: true,
+    origin: e.tab.url,
+    files: urls.map((url) =&gt; ({ request: { url, headers: { Referer: e.tab.url } } })),
+  });
+});
+</code></pre></figure>
+<h2 id="browser-的欄位"><code>browser</code> 的欄位</h2>
+<div class="table"><table><thead><tr><th>欄位</th><th>說明</th></tr></thead><tbody><tr><td><code>title</code></td><td>瀏覽器的名稱</td></tr><tr><td><code>home</code></td><td>新分頁的第一頁</td></tr><tr><td><code>toolbar</code></td><td>工具列的按鈕：<code>id</code>、<code>icon</code>（SF Symbols 的名稱）、<code>title</code>、<code>panel</code></td></tr><tr><td><code>attach</code></td><td>開放別人的附加腳本：<code>{ "auto": …, "manual": … }</code>，值是 <code>"*"</code> 或插件 id 的清單。沒寫就不開放</td></tr></tbody></table></div>
+<p>按鈕有 <code>panel</code>（插件裡的 HTML 檔）時，按了從下面打開那一頁，用法和<a href="/docs/ui/">自己的網頁</a>相同；沒有就送 <code>toolbar</code> 事件。</p>
+<p>只能到 <code>permissions.web.navigate</code> 列的網站。</p>
+<h2 id="網頁上的下載">網頁上的下載</h2>
+<p>網頁觸發的下載，和使用者長按選的「下載連結」，都由 Indium 接手，cookie 和 Referer 會一起帶上。怎麼處理寫在 <code>permissions.web.downloads</code>：</p>
+<div class="table"><table><thead><tr><th>值</th><th>行為</th></tr></thead><tbody><tr><td><code>on</code>（預設）</td><td>打開新增下載視窗。使用者取消，內容就照常交給網頁</td></tr><tr><td><code>event</code></td><td>先送 <code>download</code> 事件給操作邏輯</td></tr><tr><td><code>off</code></td><td>不下載</td></tr></tbody></table></div>
+<p><code>page</code> 是網頁自己觸發的，<code>user</code> 是使用者長按選的，可以分開設。<code>linkMenu: ["download"]</code> 才會有「下載連結」；自己的項目寫成 <code>{ "id": "save", "title": "加到清單" }</code>，按了送 <code>menu</code> 事件。</p>
+<pre><code class="language-js">indium.on('download', async (e) =&gt; {
+  if (e.response.type === 'application/pdf') return false; // 不是下載，讓網頁自己顯示
+  // 其他：照常問使用者。也可以自己建立任務：
+  // await indium.tasks.create({ files: [{ ref: e.ref, name: '新名字.zip' }] });
+});
+</code></pre>
+<p><code>ref</code> 是這個請求的代號。插件看不到裡面的 cookie，交給 <code>tasks.create</code> 時由 Indium 換回原本的請求。要在 10 秒內回答。</p>
+<h2 id="放進網頁的程式">放進網頁的程式</h2>
+<p><code>scripts</code> 列出的程式會放進符合的網頁：</p>
+<div class="table"><table><thead><tr><th>欄位</th><th>說明</th></tr></thead><tbody><tr><td><code>matches</code></td><td>哪些網頁，格式和 <code>accepts.urls</code> 一樣；路徑裡有 <code>?</code> 時會連 <code>?</code> 後面一起比</td></tr><tr><td><code>file</code></td><td>插件裡的 JS 檔</td></tr><tr><td><code>runAt</code></td><td><code>start</code>（預設，網頁自己的程式之前）或 <code>end</code>（內容載入後）</td></tr><tr><td><code>frames</code></td><td><code>main</code>（預設）或 <code>all</code>（包括 iframe）</td></tr><tr><td><code>includes</code>、<code>excludes</code>、<code>excludeMatches</code></td><td>更細的條件：萬用字元或 <code>/正規表示式/</code></td></tr><tr><td><code>requires</code></td><td>先跑的檔案，在同一個範圍</td></tr></tbody></table></div>
+<ul><li>它碰得到網頁的內容，但和網頁自己的 JS 分開，看不到對方的變數。要在同一個環境，權限寫 <code>web.script: "page"</code>。</li><li>用 <code>host.post(資料)</code> 把資料交給操作邏輯，操作邏輯收到 <code>message</code> 事件。資料要能轉成 JSON，最多 1 MB。</li><li>使用者看得到網頁的登入內容，你的程式也看得到。只拿需要的。</li></ul>
+<h2 id="找出影片和音訊">找出影片和音訊</h2>
+<p><code>permissions.web.sniff</code> 列出想找的：<code>hls</code>、<code>dash</code>、<code>video</code>、<code>audio</code>，或 <code>all</code>。網頁載入這些東西時，操作邏輯收到 <code>sniff</code> 事件：</p>
+<pre><code class="language-js">indium.on('sniff', async (e) =&gt; {
+  indium.log(e.media, e.url);      // 'hls' https://…/index.m3u8
+  await indium.browser.setBadge('media', '1');
+});
+
+// 使用者按了以後，用代號建立任務
+const [found] = await tab.requests();
+await indium.tasks.create({ files: [{ ref: found.ref }] });
+</code></pre>
+<p><code>tab.requests()</code> 列出這個分頁找到的，代號到分頁關掉前都能用。</p>
+<h2 id="操作瀏覽器">操作瀏覽器</h2>
+<p><code>indium.browser</code> 和分頁物件的方法在 <a href="/docs/api/#瀏覽器">JavaScript API</a>，所有事件也在那裡。</p>
+<p><code>tab.evaluate(函式, 參數)</code> 在網頁裡執行一段程式並拿回結果。函式是轉成文字送過去的，所以看不到外面的變數，要用就從參數傳。</p>
+<h2 id="只有一個網站">只有一個網站</h2>
+<p>只想包裝一個網站，不需要網址列和分頁時，把主畫面寫成網址：</p>
+<pre><code class="language-json">"operation": {
+  "env": "web",
+  "pages": [ { "id": "main", "title": "相簿", "url": "https://photos.example/" } ],
+  "permissions": { "web": { "navigate": ["*.photos.example"], "downloads": { "page": "on" } } }
+}
+</code></pre>
+<p>其他功能（<code>scripts</code>、下載、嗅探、事件）都一樣，只有這些不同：</p>
+<ul><li>不能同時寫 <code>browser</code>，也不能用 <code>indium.browser.open()</code>。</li><li>網站開的彈出視窗會蓋在原本的頁面上，關掉就回來。</li><li>連到 <code>navigate</code> 以外的網站時，會問使用者要不要用系統的瀏覽器打開。</li><li>不能讓別人的附加腳本進來。</li></ul><p class="next"><a href="/docs/ui/">← 操作畫面</a><a href="/docs/engine/">自己的引擎 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#browser-的欄位">browser 的欄位</a></li><li><a href="#網頁上的下載">網頁上的下載</a></li><li><a href="#放進網頁的程式">放進網頁的程式</a></li><li><a href="#找出影片和音訊">找出影片和音訊</a></li><li><a href="#操作瀏覽器">操作瀏覽器</a></li><li><a href="#只有一個網站">只有一個網站</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/store/">插件目錄</a>
+    <a href="/full/">插件目錄（延伸）</a>
+    <a href="/docs/publish/">上架插件</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/support/">支援</a>
+    <a href="https://github.com/indium-app/indium-app-website">這個網站的原始碼</a>
+  </nav>
+  <p>Indium Download Manager 是自由軟體，以 GNU GPL 第 3 版授權。這個網站不用 cookie，也沒有追蹤程式。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

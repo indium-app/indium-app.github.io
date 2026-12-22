@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>登入・Indium</title>
+<meta name="description" content="讓使用者登入網站，下載時帶上登入，插件本身不用碰到 cookie。">
+<meta property="og:title" content="登入・Indium">
+<meta property="og:description" content="讓使用者登入網站，下載時帶上登入，插件本身不用碰到 cookie。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/login/">
+<link rel="canonical" href="https://indium-app.github.io/docs/login/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/store/" data-section="store">插件目錄</a>
+    <a href="/docs/" aria-current="page">寫插件</a>
+    <a href="/support/" data-section="support">支援</a>
+    <a href="https://github.com/HuJK/indium-download-manager">原始碼</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><h2>開始</h2><ul><li><a href="/docs/">開始</a></li><li><a href="/docs/manifest/">plugin.json</a></li></ul><h2>做一個插件</h2><ul><li><a href="/docs/resolve/">解析連結</a></li><li><a href="/docs/ui/">操作畫面</a></li><li><a href="/docs/browser/">瀏覽器</a></li><li><a href="/docs/engine/">自己的引擎</a></li><li><a href="/docs/login/" aria-current=page>登入</a></li></ul><h2>進階</h2><ul><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux 程式</a></li><li><a href="/docs/compat/">Gopeed 和使用者腳本</a></li></ul><h2>參考</h2><ul><li><a href="/docs/api/">JavaScript API</a></li><li><a href="/docs/permissions/">權限</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="登入">登入</h1>
+<p>需要會員才能下載的網站，讓使用者在 Indium 的登入視窗裡登入。視窗裡是真的網站，你的程式看不到使用者打的密碼。</p>
+<pre><code class="language-json">"accounts": [
+  { "id": "site", "title": "相簿會員", "start": "https://photos.example/login", "doneWhenCookie": "session" }
+],
+"settings": [
+  { "name": "login", "title": "帳號", "type": "account", "account": "site" }
+]
+</code></pre>
+<ul><li><code>start</code>：登入頁。</li><li><code>doneWhenCookie</code>：出現這個 cookie 就算登入完成，視窗自己關掉。沒寫就由使用者按「完成」。</li><li><code>account</code> 欄位在設定頁顯示「登入」或「已登入」，也可以登出。</li></ul>
+<h2 id="使用登入">使用登入</h2>
+<p>權限寫 <code>"cookies": "managed"</code>：<strong>下載和連線會帶上登入，但插件看不到 cookie 的內容。</strong> 大部分插件這樣就夠了，審查也比較容易過。</p>
+<pre><code class="language-js">// 解析時帶上登入
+const response = await fetch('https://photos.example/api/me', { credentials: 'jar' });
+
+// 下載時帶上登入（真正開始下載時才讀，所以不會過期）
+return { tasks: [{ name: '原圖.jpg', request: { url, cookies: 'jar' } }] };
+</code></pre>
+<h2 id="還沒登入或過期了">還沒登入，或過期了</h2>
+<ul><li>解析時：<code>return indium.needsLogin()</code>。登入視窗會打開，完成後自動再解析一次。</li><li>有好幾個帳號時，寫 id：<code>indium.needsLogin('site', '這本相簿只有會員能看')</code>。</li><li>引擎裡：<code>indium.state({ needsLogin: true })</code>。</li><li>內建的引擎下載時收到 401 或 403，會自動標成「需要登入」。</li></ul>
+<p>怎麼知道有沒有登入：</p>
+<pre><code class="language-js">if (!(await indium.jar.has('photos.example', 'session'))) return indium.needsLogin();
+</code></pre>
+<h2 id="好幾個帳號">好幾個帳號</h2>
+<p><code>indium.jar.save('工作')</code> 把現在整份登入狀態存成一個名字，<code>load('工作')</code> 換回來。插件只看得到名字。</p>
+<h2 id="真的需要-cookie-的內容">真的需要 cookie 的內容</h2>
+<p><code>"cookies": "read"</code> 會讓插件碰得到登入資料。目前只有轉換來的 Gopeed 擴充（<code>getCookies</code>）和使用者腳本（<code>GM_cookie</code>）用得到，自己寫的插件用 <code>managed</code> 就好。安裝時會寫明，審查也比較嚴。</p><p class="next"><a href="/docs/engine/">← 自己的引擎</a><a href="/docs/daemon/">守護進程 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#使用登入">使用登入</a></li><li><a href="#還沒登入或過期了">還沒登入，或過期了</a></li><li><a href="#好幾個帳號">好幾個帳號</a></li><li><a href="#真的需要-cookie-的內容">真的需要 cookie 的內容</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/store/">插件目錄</a>
+    <a href="/full/">插件目錄（延伸）</a>
+    <a href="/docs/publish/">上架插件</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/support/">支援</a>
+    <a href="https://github.com/indium-app/indium-app-website">這個網站的原始碼</a>
+  </nav>
+  <p>Indium Download Manager 是自由軟體，以 GNU GPL 第 3 版授權。這個網站不用 cookie，也沒有追蹤程式。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

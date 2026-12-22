@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>JavaScript API・Indium</title>
+<meta name="description" content="indium 物件的每一個函式、事件，以及執行環境有哪些標準功能。">
+<meta property="og:title" content="JavaScript API・Indium">
+<meta property="og:description" content="indium 物件的每一個函式、事件，以及執行環境有哪些標準功能。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/api/">
+<link rel="canonical" href="https://indium-app.github.io/docs/api/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/store/" data-section="store">插件目錄</a>
+    <a href="/docs/" aria-current="page">寫插件</a>
+    <a href="/support/" data-section="support">支援</a>
+    <a href="https://github.com/HuJK/indium-download-manager">原始碼</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><h2>開始</h2><ul><li><a href="/docs/">開始</a></li><li><a href="/docs/manifest/">plugin.json</a></li></ul><h2>做一個插件</h2><ul><li><a href="/docs/resolve/">解析連結</a></li><li><a href="/docs/ui/">操作畫面</a></li><li><a href="/docs/browser/">瀏覽器</a></li><li><a href="/docs/engine/">自己的引擎</a></li><li><a href="/docs/login/">登入</a></li></ul><h2>進階</h2><ul><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux 程式</a></li><li><a href="/docs/compat/">Gopeed 和使用者腳本</a></li></ul><h2>參考</h2><ul><li><a href="/docs/api/" aria-current=page>JavaScript API</a></li><li><a href="/docs/permissions/">權限</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="javascript-api">JavaScript API</h1>
+<p>插件的 JS 裡有一個全域的 <code>indium</code>。每個函式用在哪裡，看它的說明；沒有權限時會丟錯誤。</p>
+<h2 id="註冊">註冊</h2>
+<div class="table"><table><thead><tr><th>函式</th><th>用在</th><th>說明</th></tr></thead><tbody><tr><td><code>indium.operation.onResolve(fn)</code></td><td>操作邏輯</td><td><a href="/docs/resolve/">解析連結</a></td></tr><tr><td><code>indium.operation.onRequest(fn)</code></td><td>操作邏輯、守護進程</td><td><a href="/docs/ui/#回答請求">回答畫面的請求</a></td></tr><tr><td><code>indium.on(事件, fn)</code></td><td>操作邏輯</td><td><a href="#事件">事件</a></td></tr><tr><td><code>indium.engine.onStart</code>、<code>onTransfer</code>、<code>onUpdate</code>、<code>onStop</code></td><td>引擎、守護進程</td><td><a href="/docs/engine/#事件">引擎的事件</a></td></tr><tr><td><code>indium.daemon.onTasks</code>、<code>onAdd</code></td><td>守護進程</td><td><a href="/docs/daemon/">守護進程</a></td></tr><tr><td><code>indium.tasks.onAnswer(fn)</code></td><td>守護進程、操作邏輯</td><td>上次沒等到的答案</td></tr></tbody></table></div>
+<h2 id="任務">任務</h2>
+<div class="table"><table><thead><tr><th>函式</th><th>說明</th></tr></thead><tbody><tr><td><code>indium.tasks.create({ name, files, folder, engine, origin, request })</code></td><td><a href="/docs/ui/#建立任務">建立任務</a>。<code>origin</code> 是來源網頁，相對的網址接在它後面</td></tr><tr><td><code>indium.tasks.mine()</code></td><td>這個插件的任務：<code>id</code>、<code>title</code>、<code>state</code>、<code>received</code>、<code>expected</code>、<code>engine</code></td></tr><tr><td><code>indium.tasks.handle(id)</code></td><td>守護進程拿回自己管的任務，見<a href="/docs/daemon/#一直加檔案的任務">一直加檔案的任務</a></td></tr></tbody></table></div>
+<h2 id="引擎的回報">引擎的回報</h2>
+<p><code>indium.progress</code>、<code>indium.files</code>、<code>indium.state</code>、<code>indium.save</code>，見<a href="/docs/engine/#回報">回報</a>。守護進程用 <code>indium.task(id)</code> 底下的同名函式。</p>
+<div class="table"><table><thead><tr><th>函式</th><th>說明</th></tr></thead><tbody><tr><td><code>await indium.transfer({ request, file })</code></td><td>委託傳輸，回傳代號。<code>request</code> 是網址或 <code>{ url, method, headers, body, cookies }</code>；<code>file</code> 是任務資料夾裡的檔名</td></tr><tr><td><code>indium.cancelTransfer(id)</code></td><td>取消</td></tr></tbody></table></div>
+<p><code>progress</code> 可以給 <code>received</code>、<code>expected</code>、<code>rate</code>（每秒位元組）、<code>phase</code>（正在做什麼）、<code>info</code>（<code>taskInfo</code> 欄位的值）。</p>
+<h2 id="檔案">檔案</h2>
+<p><code>indium.fs</code>，只碰得到自己的資料夾。引擎和守護進程才有。都是同步的，路徑是相對的。</p>
+<div class="table"><table><thead><tr><th>函式</th><th>說明</th></tr></thead><tbody><tr><td><code>writeText(路徑, 文字)</code>、<code>appendText</code></td><td>寫、接在後面</td></tr><tr><td><code>readText(路徑)</code></td><td></td></tr><tr><td><code>writeBase64(路徑, base64)</code>、<code>appendBase64</code></td><td>二進位資料</td></tr><tr><td><code>readBase64(路徑, 開始, 長度)</code></td><td>一次最多 16 MB。後兩個不寫就讀整個檔案</td></tr><tr><td><code>size</code>、<code>exists</code>、<code>remove</code></td><td></td></tr><tr><td><code>move(從, 到)</code></td><td></td></tr><tr><td><code>list()</code></td><td>所有檔案的路徑</td></tr></tbody></table></div>
+<h2 id="儲存">儲存</h2>
+<p><code>indium.storage</code>：<code>get(名稱)</code>、<code>set(名稱, 文字)</code>、<code>remove(名稱)</code>、<code>keys()</code>。同步的，值是文字，物件請自己 <code>JSON.stringify</code>。需要權限 <code>storage</code>。</p>
+<p><code>indium.settings</code>：使用者在設定頁填的值。每次啟動時讀一次。</p>
+<h2 id="登入">登入</h2>
+<p>需要 <code>cookies</code> 不是 <code>none</code>。</p>
+<div class="table"><table><thead><tr><th>函式</th><th>說明</th></tr></thead><tbody><tr><td><code>indium.needsLogin(帳號?, 訊息?)</code>、<code>indium.needsSettings(訊息?)</code></td><td>從 <code>onResolve</code> 回傳</td></tr><tr><td><code>fetch(url, { credentials: 'jar' })</code></td><td>帶上登入</td></tr><tr><td><code>await indium.jar.has(主機, 名稱)</code></td><td>有沒有這個 cookie</td></tr><tr><td><code>await indium.jar.clear()</code></td><td>清掉登入</td></tr><tr><td><code>await indium.jar.save(名稱)</code>、<code>load</code>、<code>remove</code>、<code>list()</code></td><td>存好幾份登入狀態</td></tr></tbody></table></div>
+<h2 id="瀏覽器">瀏覽器</h2>
+<p>宣告了 <code>browser</code> 才有。</p>
+<div class="table"><table><thead><tr><th>函式</th><th>說明</th></tr></thead><tbody><tr><td><code>indium.browser.tabs()</code></td><td>所有分頁</td></tr><tr><td><code>indium.browser.open({ url, active })</code></td><td>開新分頁</td></tr><tr><td><code>indium.browser.present()</code></td><td>讓瀏覽器回到前面。插件畫面開著時才行</td></tr><tr><td><code>indium.browser.setBadge(按鈕, 文字)</code></td><td>按鈕上的數字，最多 4 個字</td></tr><tr><td><code>indium.browser.openPanel(按鈕)</code>、<code>closePanel()</code></td><td></td></tr><tr><td><code>indium.browser.backgroundRoute({ timeout })</code></td><td>下一次換頁由 Indium 在背景抓，適合一定會變成下載的連結</td></tr></tbody></table></div>
+<p>分頁物件有 <code>id</code>、<code>url</code>、<code>title</code>、<code>loading</code>、<code>active</code>、<code>progress</code>，以及這些函式（都回傳 Promise）：<code>navigate(url)</code>、<code>reload()</code>、<code>back()</code>、<code>forward()</code>、<code>stop()</code>、<code>activate()</code>、<code>close()</code>、<code>state()</code>（最新的狀態）、<code>requests()</code>（找到的媒體）、<code>evaluate(函式, 參數)</code>。</p>
+<h2 id="事件">事件</h2>
+<p>用 <code>indium.on(名稱, fn)</code>。瀏覽器的事件會叫醒操作邏輯。</p>
+<div class="table"><table><thead><tr><th>事件</th><th>什麼時候</th><th>內容</th></tr></thead><tbody><tr><td><code>tabCreated</code></td><td>開了新分頁</td><td><code>tab</code>、<code>reason</code>（<code>user</code>、<code>window</code>、<code>link</code>、<code>plugin</code>）、<code>opener</code></td></tr><tr><td><code>tabClosed</code>、<code>tabActivated</code></td><td>關掉、切換</td><td><code>tab</code>；關掉時還有 <code>by</code></td></tr><tr><td><code>navigation</code></td><td>網頁載入完成或失敗</td><td><code>tab</code>、<code>state</code>（<code>finished</code>、<code>failed</code>）、<code>error</code></td></tr><tr><td><code>toolbar</code></td><td>按了沒有面板的按鈕</td><td><code>button</code>、<code>tab</code></td></tr><tr><td><code>menu</code></td><td>按了長按選單裡自己的項目</td><td><code>item</code>、<code>url</code>、<code>tab</code></td></tr><tr><td><code>message</code></td><td>網頁裡的程式呼叫 <code>host.post</code></td><td><code>data</code>、<code>url</code>、<code>mainFrame</code>、<code>tab</code></td></tr><tr><td><code>download</code></td><td>攔到下載，而且宣告的是 <code>event</code></td><td><code>ref</code>、<code>url</code>、<code>method</code>、<code>by</code>、<code>response</code>（名稱、大小、類型）、<code>can</code>、<code>tab</code></td></tr><tr><td><code>sniff</code></td><td>找到媒體</td><td><code>ref</code>、<code>media</code>、<code>url</code>、<code>response</code>、<code>tab</code></td></tr><tr><td><code>task</code></td><td>自己的任務換了狀態</td><td><code>task</code>，和 <code>mine()</code> 一樣；刪掉時 <code>state</code> 是 <code>removed</code>。只送給正在跑的程式</td></tr></tbody></table></div>
+<h2 id="其他">其他</h2>
+<ul><li><code>MessageError</code>：丟出它，訊息會原文顯示給使用者。</li><li><code>indium.log(…)</code>、<code>console.log(…)</code>：寫進插件的紀錄，留最近 300 行。</li></ul>
+<h2 id="執行環境">執行環境</h2>
+<p>QuickJS，支援新的 JS 語法。沒有 DOM，也沒有 Node 的模組；要用套件請先打包成一個檔案。</p>
+<p>有這些標準功能：<code>fetch</code>、<code>XMLHttpRequest</code>、<code>URL</code>、<code>URLSearchParams</code>、<code>Headers</code>、<code>Request</code>、<code>Response</code>、<code>Blob</code>、<code>File</code>、<code>FormData</code>、<code>ReadableStream</code>、<code>TextEncoder</code>、<code>TextDecoder</code>、<code>atob</code>、<code>btoa</code>、<code>AbortController</code>、<code>setTimeout</code>、<code>setInterval</code>、<code>structuredClone</code>、<code>crypto.getRandomValues</code>、<code>crypto.subtle.digest</code>（SHA-1、256、384、512）。</p>
+<ul><li>記憶體最多 64 MB。連續算超過 60 秒會被中斷。</li><li><code>fetch</code> 不帶任何 cookie，除非寫 <code>credentials: 'jar'</code>。它會把整個回應收完才交給你，所以大檔案請用委託傳輸。</li></ul><p class="next"><a href="/docs/compat/">← Gopeed 和使用者腳本</a><a href="/docs/permissions/">權限 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#註冊">註冊</a></li><li><a href="#任務">任務</a></li><li><a href="#引擎的回報">引擎的回報</a></li><li><a href="#檔案">檔案</a></li><li><a href="#儲存">儲存</a></li><li><a href="#登入">登入</a></li><li><a href="#瀏覽器">瀏覽器</a></li><li><a href="#事件">事件</a></li><li><a href="#其他">其他</a></li><li><a href="#執行環境">執行環境</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/store/">插件目錄</a>
+    <a href="/full/">插件目錄（延伸）</a>
+    <a href="/docs/publish/">上架插件</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/support/">支援</a>
+    <a href="https://github.com/indium-app/indium-app-website">這個網站的原始碼</a>
+  </nav>
+  <p>Indium Download Manager 是自由軟體，以 GNU GPL 第 3 版授權。這個網站不用 cookie，也沒有追蹤程式。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

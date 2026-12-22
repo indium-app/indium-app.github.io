@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>操作畫面・Indium</title>
+<meta name="description" content="用 HTML 做插件自己的畫面，用 /api/ 請操作邏輯做事，用 indium.tasks.create 建立任務。">
+<meta property="og:title" content="操作畫面・Indium">
+<meta property="og:description" content="用 HTML 做插件自己的畫面，用 /api/ 請操作邏輯做事，用 indium.tasks.create 建立任務。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/ui/">
+<link rel="canonical" href="https://indium-app.github.io/docs/ui/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/store/" data-section="store">插件目錄</a>
+    <a href="/docs/" aria-current="page">寫插件</a>
+    <a href="/support/" data-section="support">支援</a>
+    <a href="https://github.com/HuJK/indium-download-manager">原始碼</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><h2>開始</h2><ul><li><a href="/docs/">開始</a></li><li><a href="/docs/manifest/">plugin.json</a></li></ul><h2>做一個插件</h2><ul><li><a href="/docs/resolve/">解析連結</a></li><li><a href="/docs/ui/" aria-current=page>操作畫面</a></li><li><a href="/docs/browser/">瀏覽器</a></li><li><a href="/docs/engine/">自己的引擎</a></li><li><a href="/docs/login/">登入</a></li></ul><h2>進階</h2><ul><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux 程式</a></li><li><a href="/docs/compat/">Gopeed 和使用者腳本</a></li></ul><h2>參考</h2><ul><li><a href="/docs/api/">JavaScript API</a></li><li><a href="/docs/permissions/">權限</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="操作畫面">操作畫面</h1>
+<p>插件可以有自己的畫面，使用者在「插件」分頁按「執行」就會打開。畫面有三種：</p>
+<div class="table"><table><thead><tr><th>種類</th><th>怎麼寫</th><th>適合</th></tr></thead><tbody><tr><td>自己的網頁</td><td><code>pages</code> 寫 <code>entry</code></td><td>搜尋、清單、工具（這一頁）</td></tr><tr><td>一個網站</td><td><code>pages</code> 寫 <code>url</code></td><td>直接用某個網站的畫面，見<a href="/docs/browser/#只有一個網站">瀏覽器</a></td></tr><tr><td>有分頁的瀏覽器</td><td><code>browser</code></td><td>讓使用者到處逛，見<a href="/docs/browser/">瀏覽器</a></td></tr></tbody></table></div>
+<h2 id="網頁和操作邏輯">網頁和操作邏輯</h2>
+<p>自己的網頁是放在插件資料夾裡的 HTML、CSS、JS。<strong>網頁自己不能連網，也叫不到 <code>indium</code>。</strong> 要做事就用 <code>fetch('/api/…')</code> 請操作邏輯做：</p>
+<pre><code class="language-text">網頁  ──fetch('/api/download')──▶  操作邏輯（operation.js）──▶ 連網、建立任務、存資料
+</code></pre>
+<p>這樣分開，網頁裡就算混進別人的內容，也拿不到插件的權限。</p>
+<figure><figcaption>bookmarks/plugin.json</figcaption><pre><code class="language-json">{
+  "id": "bookmarks",
+  "name": "下載書籤",
+  "version": "1.0.0",
+  "author": "你的名字",
+  "summary": "記下常下載的連結，一次全部下載。",
+  "type": "task",
+  "operation": {
+    "env": "js",
+    "entry": "operation.js",
+    "pages": [ { "id": "main", "title": "書籤", "entry": "ui/index.html" } ],
+    "permissions": { "tasks": true, "storage": true }
+  }
+}
+</code></pre></figure>
+<figure><figcaption>bookmarks/operation.js</figcaption><pre><code class="language-js">const load = () =&gt; JSON.parse(indium.storage.get('links') || '[]');
+const save = (links) =&gt; indium.storage.set('links', JSON.stringify(links));
+
+indium.operation.onRequest(async (req) =&gt; {
+  const links = load();
+  switch (`${req.method} ${req.path}`) {
+    case 'GET /api/links':
+      return { links };
+    case 'POST /api/links': {
+      const url = new URL(req.json().url).href; // 不是網址就丟錯誤，頁面收到 500
+      if (!links.includes(url)) save([...links, url]);
+      return { links: load() };
+    }
+    case 'POST /api/download': {
+      if (!links.length) return { status: 400, body: { error: '還沒有書籤' } };
+      const task = await indium.tasks.create({ name: '書籤', folder: true, files: links });
+      return { created: task !== null }; // 使用者按取消時是 null
+    }
+    default:
+      return { status: 404, body: { error: 'no such path' } };
+  }
+});
+</code></pre></figure>
+<figure><figcaption>bookmarks/ui/index.html</figcaption><pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="zh-Hant"&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;書籤&lt;/title&gt;
+&lt;style&gt;
+  :root { color-scheme: light dark; font: 17px -apple-system, sans-serif; }
+  body { margin: 20px; }
+  input { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; }
+  li { overflow-wrap: anywhere; margin: 8px 0; }
+&lt;/style&gt;
+&lt;form id="add"&gt;&lt;input id="url" type="url" placeholder="https://…" required&gt;&lt;/form&gt;
+&lt;ul id="links"&gt;&lt;/ul&gt;
+&lt;button id="download"&gt;全部下載&lt;/button&gt;
+&lt;p id="note"&gt;&lt;/p&gt;
+&lt;script&gt;
+  const call = async (method, path, body) =&gt; {
+    const response = await fetch(path, { method, body: body &amp;&amp; JSON.stringify(body) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    return data;
+  };
+  const show = ({ links }) =&gt; {
+    document.querySelector('#links').replaceChildren(...links.map((link) =&gt; {
+      const row = document.createElement('li');
+      row.textContent = link;
+      return row;
+    }));
+  };
+  const note = (text) =&gt; { document.querySelector('#note').textContent = text; };
+
+  document.querySelector('#add').onsubmit = (event) =&gt; {
+    event.preventDefault();
+    call('POST', '/api/links', { url: document.querySelector('#url').value }).then(show, (e) =&gt; note(e.message));
+  };
+  document.querySelector('#download').onclick = () =&gt;
+    call('POST', '/api/download').then(({ created }) =&gt; note(created ? '已加入下載' : '已取消'), (e) =&gt; note(e.message));
+  call('GET', '/api/links').then(show, (e) =&gt; note(e.message));
+&lt;/script&gt;
+&lt;/html&gt;
+</code></pre></figure>
+<h2 id="回答請求">回答請求</h2>
+<p><code>onRequest</code> 收到的 <code>req</code>：</p>
+<div class="table"><table><thead><tr><th>欄位</th><th>說明</th></tr></thead><tbody><tr><td><code>method</code>、<code>path</code>、<code>query</code>、<code>headers</code></td><td><code>path</code> 從 <code>/api/</code> 開始；<code>query</code> 是 <code>?</code> 後面的文字</td></tr><tr><td><code>body</code>、<code>json()</code></td><td>文字內容；<code>json()</code> 直接解析</td></tr><tr><td><code>bodyBase64</code></td><td>內容不是文字時</td></tr></tbody></table></div>
+<p>可以回傳：</p>
+<ul><li>一個普通的值：當成 JSON，狀態碼 200。</li><li><code>{ status, headers, body }</code>：<code>body</code> 是物件就送 JSON。</li><li><code>{ bodyBase64, headers }</code>：圖片之類的內容。</li></ul>
+<p>丟出錯誤是狀態碼 500，內容是 <code>{ "error": "訊息" }</code>。</p>
+<p>操作邏輯在第一個請求時啟動，之後的請求由同一份回答，所以全域變數會留著；兩分鐘沒事就結束。要留久一點的放 <code>indium.storage</code>。</p>
+<h2 id="建立任務">建立任務</h2>
+<pre><code class="language-js">const task = await indium.tasks.create({
+  name: '相簿',                              // 資料夾或檔案的名稱
+  files: ['https://…/1.jpg', { name: '2.jpg', request: { url: '…' } }],
+  folder: true,                             // 沒寫：好幾個檔案才是資料夾
+});
+</code></pre>
+<ul><li>要有權限 <code>tasks</code>。<code>files</code> 的格式和<a href="/docs/resolve/#檔案">解析連結</a>一樣。</li><li><strong>一定會先打開新增下載視窗</strong>，使用者可以改名稱、換資料夾，也可以取消。取消時回傳 <code>null</code>。</li><li>App 不在前景時會失敗。</li><li>成功時回傳 <code>{ id, managed }</code>。只有<a href="/docs/daemon/#一直加檔案的任務">守護進程</a>的 <code>managed</code> 會是 <code>true</code>。</li></ul>
+<p><code>indium.tasks.mine()</code> 列出這個插件的任務和進度。<code>indium.on('task', …)</code> 在任務換狀態時通知。</p>
+<h2 id="網頁的限制">網頁的限制</h2>
+<ul><li>只能載入插件資料夾裡的檔案，不能載入外面的程式、字型或圖片。圖片可以請操作邏輯抓，用 <code>bodyBase64</code> 回。</li><li>不能離開自己的頁面，也不能開新視窗。</li><li>要記住的東西請操作邏輯存到 <code>indium.storage</code>。</li><li>畫面有深色和淺色，請加上 <code>color-scheme: light dark</code>。</li></ul><p class="next"><a href="/docs/resolve/">← 解析連結</a><a href="/docs/browser/">瀏覽器 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#網頁和操作邏輯">網頁和操作邏輯</a></li><li><a href="#回答請求">回答請求</a></li><li><a href="#建立任務">建立任務</a></li><li><a href="#網頁的限制">網頁的限制</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/store/">插件目錄</a>
+    <a href="/full/">插件目錄（延伸）</a>
+    <a href="/docs/publish/">上架插件</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/support/">支援</a>
+    <a href="https://github.com/indium-app/indium-app-website">這個網站的原始碼</a>
+  </nav>
+  <p>Indium Download Manager 是自由軟體，以 GNU GPL 第 3 版授權。這個網站不用 cookie，也沒有追蹤程式。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

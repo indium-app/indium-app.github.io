@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>架自己的插件目錄・Indium</title>
+<meta name="description" content="複製一個 repo，就有收件、審查、簽章、發佈和給人看的網頁。">
+<meta property="og:title" content="架自己的插件目錄・Indium">
+<meta property="og:description" content="複製一個 repo，就有收件、審查、簽章、發佈和給人看的網頁。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/directory/">
+<link rel="canonical" href="https://indium-app.github.io/docs/directory/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/store/" data-section="store">插件目錄</a>
+    <a href="/docs/" aria-current="page">寫插件</a>
+    <a href="/support/" data-section="support">支援</a>
+    <a href="https://github.com/HuJK/indium-download-manager">原始碼</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><h2>開始</h2><ul><li><a href="/docs/">開始</a></li><li><a href="/docs/manifest/">plugin.json</a></li></ul><h2>做一個插件</h2><ul><li><a href="/docs/resolve/">解析連結</a></li><li><a href="/docs/ui/">操作畫面</a></li><li><a href="/docs/browser/">瀏覽器</a></li><li><a href="/docs/engine/">自己的引擎</a></li><li><a href="/docs/login/">登入</a></li></ul><h2>進階</h2><ul><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux 程式</a></li><li><a href="/docs/compat/">Gopeed 和使用者腳本</a></li></ul><h2>參考</h2><ul><li><a href="/docs/api/">JavaScript API</a></li><li><a href="/docs/permissions/">權限</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/" aria-current=page>架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="插件目錄範本">插件目錄範本</h1>
+<p>複製這個 repo，就有一個完整的插件目錄：收 PR、審查報告、簽章、發佈、給人看的網頁。官方插件目錄和自己架的用同一份程式、同一種格式。</p>
+<ul><li><strong>要上架插件</strong>：看 <a href="/docs/publish/">CONTRIBUTING.md</a>。</li><li><strong>要架自己的插件目錄</strong>：看下面。</li><li>格式、信任模型、App 做的檢查：看 Indium 的 <code>docs/market.md</code>。</li></ul>
+<h2 id="怎麼運作">怎麼運作</h2>
+<ol><li>作者用 <code>market-tool publish</code> 發 PR，只加一個檔案 <code>lists/&lt;清單&gt;/plugins/&lt;id&gt;.json</code>：repo、簽過章的 commit、作者公鑰。</li><li><code>review</code> 照同樣的步驟做出插件包、驗作者簽章，把報告留言在 PR。</li><li>你看過、合併。</li><li><code>publish</code> 把新的插件包放進這個 repo 的 release，更新 <code>&lt;清單&gt;.json</code>、簽章，部署到 GitHub Pages。</li></ol>
+<p>發佈過的版本不會再重做：每週重簽時沿用原本的檔案，同一版的內容變了就拒絕發佈。</p>
+<pre><code class="language-text">market.json                    設定：網址、market-tool 版本、每份清單
+lists/&lt;清單&gt;/plugins/&lt;id&gt;.json  每個插件一個檔案
+pages/                         給人看的網頁
+scripts/                       CI 用的腳本
+.github/workflows/review.yml          PR：做出插件包、寫審查報告（沒有任何權限）
+.github/workflows/review-comment.yml  把報告貼到 PR；清單開了 autoApprove 時自動合併
+.github/workflows/publish.yml         main：簽章、發佈
+</code></pre>
+<h2 id="架設">架設</h2>
+<p>需要一台有 Swift 6 的電腦（macOS 或 Linux）產生金鑰。</p>
+<ol><li><p>用這個範本建立新的公開 repo。</p></li><li><p>產生簽章金鑰：</p>
+<pre><code class="language-sh">git clone https://github.com/OWNER/ios-download-manager
+cd ios-download-manager/Packages/DMKit
+swift run market-tool keygen
+</code></pre>
+<p>會印出 <code>private</code>、<code>public</code>、<code>fingerprint</code>。私鑰不要放進任何 repo；GitHub 的 secret 之後讀不回來，請自己備份。</p></li><li><p>GitHub 設定：</p>
+<ul><li>Settings → Pages → Source 選 <strong>GitHub Actions</strong>。</li><li>Settings → Environments → <code>github-pages</code>：每份清單加一個 secret，內容是那份清單的私鑰，名稱照 <code>market.json</code> 的 <code>signingKeySecret</code>。Deployment branches 只留 <code>main</code>。</li><li>保護 <code>main</code> 分支，只有維護者能合併。</li></ul></li><li><p>改 <code>market.json</code>（下一節）。</p></li><li><p>刪掉 <code>lists/index/plugins/example.json</code>（它指向不存在的 repo）。</p></li><li><p>推到 <code>main</code>。網頁在 <code>https://OWNER.github.io/REPO/</code>，清單在 <code>https://OWNER.github.io/REPO/index.json</code>。</p></li><li><p>把<strong>網站的網址</strong>給使用者，在完整版 App 的「設定 → 更新源 → +」貼上就能新增；網頁上的「加入更新源」也可以。App 會顯示公鑰指紋，請另外用別的管道公布，讓使用者比對。</p></li></ol>
+<h2 id="marketjson">market.json</h2>
+<div class="table"><table><thead><tr><th>欄位</th><th>說明</th></tr></thead><tbody><tr><td><code>homepage</code></td><td>插件目錄的首頁，放在網頁底下</td></tr><tr><td><code>siteURL</code></td><td>清單發佈的網址。CI 從這裡抓現在的清單來比：不能少掉插件、不能換掉發佈過的版本</td></tr><tr><td><code>bundleURLs</code></td><td>插件包的下載網址，App 依序試。<code>{list}</code>、<code>{id}</code>、<code>{version}</code>、<code>{sha256}</code> 會換成實際的值。預設是這個 repo 的 release</td></tr><tr><td><code>serialOffset</code></td><td>見「serial」</td></tr><tr><td><code>tool.repo</code>、<code>tool.commit</code></td><td>market-tool 的 repo 和寫死的 commit，CI 每次從原始碼編譯</td></tr><tr><td><code>signingEnvironment</code></td><td>選填。放簽章私鑰的 environment，預設 <code>github-pages</code></td></tr><tr><td><code>pagesRepo</code></td><td>選填，<code>owner/repo</code>。網站要放在另一個 repo 時填，見「網站放在另一個 repo」</td></tr><tr><td><code>lists</code></td><td>每份清單一項</td></tr></tbody></table></div>
+<p>每份清單：</p>
+<div class="table"><table><thead><tr><th>欄位</th><th>說明</th></tr></thead><tbody><tr><td><code>name</code></td><td>小寫英文和數字。資料夾是 <code>lists/&lt;name&gt;/</code>，發佈成 <code>&lt;name&gt;.json</code></td></tr><tr><td><code>id</code>、<code>title</code>、<code>description</code></td><td>插件目錄的 ID、名稱、說明。ID 上線後不要改，每份清單要不同</td></tr><tr><td><code>publicKey</code></td><td>這份清單的公鑰</td></tr><tr><td><code>signingKeySecret</code></td><td>放私鑰的 secret 名稱。每份清單的工作只拿得到自己那把</td></tr><tr><td><code>accepts</code></td><td>收哪幾種：<code>"build"</code>（由目錄從原始碼做）、<code>"prebuilt"</code>（作者自己編譯）。沒寫就只收 <code>build</code></td></tr><tr><td><code>prebuiltNeedsSource</code></td><td><code>true</code>：自己編譯的也要公開原始碼，也就是不收閉源</td></tr><tr><td><code>autoApprove</code></td><td><code>true</code>：同一位作者簽的、沒有要更多權限的更新自動合併。預設要人看</td></tr><tr><td><code>maxBundleMiB</code></td><td>插件包最大多少 MiB，預設 64，最多 256（App 的上限）</td></tr><tr><td><code>expiresDays</code></td><td>清單幾天後過期，預設 30。每週會重簽，至少要大於 7</td></tr><tr><td><code>previousPublicKey</code></td><td>只在換金鑰後的第一次發佈填舊公鑰</td></tr></tbody></table></div>
+<p>要第二份清單，就在 <code>lists</code> 多加一項，並建立 <code>lists/&lt;name&gt;/plugins/</code>。</p>
+<p><strong>編譯太重、CI 跑不動時</strong>，在 <code>accepts</code> 加上 <code>"prebuilt"</code>：CI 只下載和檢查，不編譯。代價是沒有人核對檔案和原始碼一不一致。</p>
+<p><strong><code>autoApprove</code> 要注意</strong>：<code>main</code> 如果設了「一定要有人核准」，自動合併會失敗。</p>
+<h2 id="審查指南">審查指南</h2>
+<p>第一次貢獻的人發的 PR，要你先按「Approve and run」，CI 才會跑。</p>
+<p>報告會寫審查等級：</p>
+<ul><li><strong>輕量審查</strong>：沒有要更多權限，也只用 <code>js</code> 環境。看原始碼的差異就好，重點是有沒有偷偷連新的主機、有沒有混淆過的程式碼。</li><li><strong>完整審查</strong>：新插件、權限變多、換了 repo、用到 <code>js</code> 以外的環境、開 socket，還有所有作者自己編譯的檔案。</li></ul>
+<p>怎麼看：</p>
+<ol><li>打開報告裡的比較連結，看原始碼的差異。相依套件和鎖定檔的變化也要看，那也是程式碼。</li><li>對照權限：程式實際連的主機都要列出來，而且不能太寬（例如 <code>*</code>）。</li><li>看 <code>indium-build.json</code>：編譯指令合不合理。</li><li>看授權：允不允許重新散布。</li><li>作者自己編譯的插件，<strong>合併就是選擇相信作者</strong>。報告有插件包的檔案清單，更新時有新舊內容的差異。</li><li>閉源的還要看 README 有沒有寫清楚連哪些伺服器、送出什麼資料；刻意混淆的不收。</li></ol>
+<p>PR 如果改了 <code>scripts/</code>、<code>.github/</code>、<code>pages/</code> 或 <code>market.json</code>，那份報告是 PR 自己的程式產生的，<strong>不能相信</strong>，請逐行看。</p>
+<p><strong>標成「已核對原始碼」</strong>：作者自己編譯、但有公開原始碼的插件，你（或你信任的人）照它的原始碼編出一樣的 <code>sha256</code> 之後，在它的檔案加上：</p>
+<pre><code class="language-json">"verified": { "sha256": "…64 碼…", "by": "誰核對的" }
+</code></pre>
+<p>它只對那一個檔案有效，下一版要重新核對。</p>
+<h2 id="下架與撤銷">下架與撤銷</h2>
+<p>上架過的插件<strong>永遠留在清單裡</strong>，不能刪掉登錄檔。要下架或撤銷舊版本，改登錄檔的 <code>minimumVersion</code>：</p>
+<ul><li><strong>下架</strong>：<code>"minimumVersion": "inf"</code>。所有版本都撤銷，清單裡留著這一筆，但不能再下載。</li><li><strong>原因</strong>：<code>"revocationReason": "發現惡意腳本"</code>（選填，最多 300 字），App 會在提醒裡顯示。</li><li><strong>修好以後</strong>：作者發新版的 PR（改 <code>commit</code>），<code>minimumVersion</code> 改成修好的版本號，例如 <code>"1.2.1"</code>。比它舊的版本都算撤銷。</li></ul>
+<pre><code class="language-json">{
+  "authorKey": "ssh-ed25519 AAAA…",
+  "commit": "修好的那一版的 commit",
+  "minimumVersion": "1.2.1",
+  "repo": "https://github.com/OWNER/bad-plugin",
+  "revocationReason": "1.2.0 會把登入資料寫進記錄檔"
+}
+</code></pre>
+<p>App 每次拉到清單都會存下來（下一次拉到就覆蓋）。版本低於 <code>minimumVersion</code> 的插件不能再從插件目錄或安裝檔裝回來；已經裝好的照常能用，App 會提醒使用者它被下架（或這個版本被撤銷）和原因，要不要刪由使用者決定。App 在打開「新增插件」時會重新拉清單，打開「插件」分頁時幾小時拉一次。</p>
+<p>為什麼不能刪：刪掉的話，index 裡就沒有這一筆，App 也就收不到撤銷。publish 會抓目前網站上的清單（<code>market.json</code> 的 <code>siteURL</code>），少了任何一筆就拒絕發佈；審查報告也會把刪除標成失敗。</p>
+<h2 id="其他設定">其他設定</h2>
+<h3 id="網站放在另一個-repo">網站放在另一個 repo</h3>
+<p>插件目錄只是大網站的一部分、或網址要用組織的根網域時用。在 <code>market.json</code> 填 <code>pagesRepo</code>，<code>publish</code> 就不部署到自己的 Pages，改成把整個網站推到那個 repo 的 <code>main</code>（那個 repo 的 Pages 設成從 <code>main</code> 部署）。</p>
+<ul><li>需要一把那個 repo 的 deploy key（勾選寫入權限），私鑰放進簽章用的 environment，名稱 <code>SITE_DEPLOY_KEY</code>。</li><li>想要自己的網頁，就放一個 <code>site/build.py</code>，它會收到輸出資料夾；沒有的話就用 <code>pages/</code>。</li></ul>
+<h3 id="鏡像例如中國大陸">鏡像（例如中國大陸）</h3>
+<p>插件包由簽過章的清單驗證，放在哪裡都可以。把同樣的檔案放到自己的空間，再把網址加進 <code>bundleURLs</code>。</p>
+<h3 id="serial">serial</h3>
+<p><code>serial</code> 是 workflow run number 加上 <code>market.json</code> 的 <code>serialOffset</code>。App 會拒絕比看過的更小的 serial。如果你刪除重建了 publish workflow（run number 從 1 重新開始），或搬到新 repo，請把 <code>serialOffset</code> 設成大於最後發布的 serial。</p>
+<h3 id="金鑰外洩或輪替">金鑰外洩或輪替</h3>
+<p>每份清單一把金鑰，彼此獨立。某一把外洩時：立即刪除那個 secret、產生新金鑰、更新 <code>market.json</code> 裡那份清單的 <code>publicKey</code> 與 secret（第一次 publish 時把舊公鑰填在 <code>previousPublicKey</code>）、重新發布，並通知使用者移除舊的插件目錄、以新公鑰重新加入。新 index 的 serial 仍必須大於舊的；同一個 repo 的 run number 會繼續增加，所以通常不用處理，搬到新 repo 時則要設定 <code>serialOffset</code>。</p>
+<h2 id="安全設計摘要">安全設計摘要</h2>
+<ul><li>作者的簽章每一版都要有，而且要是同一把金鑰。App 也會檢查，所以目錄被入侵也換不掉已經裝好的插件。</li><li>插件的編譯指令是不受信任的程式碼：在容器裡跑，那個工作沒有 secret、只有讀取權限。<code>review.yml</code> 不要改成 <code>pull_request_target</code>。</li><li>作者自己編譯的檔案，CI 只下載、比對、列出內容，不執行。</li><li>有簽章金鑰的工作不執行任何插件的程式碼；market-tool 在每個工作裡都從寫死的 commit 重新編譯。</li><li>自動合併的工作只把 PR 當成資料讀，而且要報告裡的插件包剛好是作者簽的那一個才算數。</li><li><code>publish</code> 一次只跑一個，舊的 serial 不會蓋過新的。</li><li>清單會過期，每週自動重簽。</li><li>正式使用時，建議把 workflow 裡的 actions 也寫死到 commit SHA。</li></ul><p class="next"><a href="/docs/publish/">← 上架插件</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#怎麼運作">怎麼運作</a></li><li><a href="#架設">架設</a></li><li><a href="#marketjson">market.json</a></li><li><a href="#審查指南">審查指南</a></li><li><a href="#下架與撤銷">下架與撤銷</a></li><li><a href="#其他設定">其他設定</a></li><li><a href="#安全設計摘要">安全設計摘要</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/store/">插件目錄</a>
+    <a href="/full/">插件目錄（延伸）</a>
+    <a href="/docs/publish/">上架插件</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/support/">支援</a>
+    <a href="https://github.com/indium-app/indium-app-website">這個網站的原始碼</a>
+  </nav>
+  <p>Indium Download Manager 是自由軟體，以 GNU GPL 第 3 版授權。這個網站不用 cookie，也沒有追蹤程式。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

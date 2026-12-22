@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>WASM・Indium</title>
+<meta name="description" content="用 Go、Rust 或 C 寫引擎，編成 WebAssembly（WASI preview 1），和 Indium 用 JSON 訊息溝通。">
+<meta property="og:title" content="WASM・Indium">
+<meta property="og:description" content="用 Go、Rust 或 C 寫引擎，編成 WebAssembly（WASI preview 1），和 Indium 用 JSON 訊息溝通。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/wasm/">
+<link rel="canonical" href="https://indium-app.github.io/docs/wasm/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/store/" data-section="store">插件目錄</a>
+    <a href="/docs/" aria-current="page">寫插件</a>
+    <a href="/support/" data-section="support">支援</a>
+    <a href="https://github.com/HuJK/indium-download-manager">原始碼</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><h2>開始</h2><ul><li><a href="/docs/">開始</a></li><li><a href="/docs/manifest/">plugin.json</a></li></ul><h2>做一個插件</h2><ul><li><a href="/docs/resolve/">解析連結</a></li><li><a href="/docs/ui/">操作畫面</a></li><li><a href="/docs/browser/">瀏覽器</a></li><li><a href="/docs/engine/">自己的引擎</a></li><li><a href="/docs/login/">登入</a></li></ul><h2>進階</h2><ul><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/wasm/" aria-current=page>WASM</a></li><li><a href="/docs/linux/">Linux 程式</a></li><li><a href="/docs/compat/">Gopeed 和使用者腳本</a></li></ul><h2>參考</h2><ul><li><a href="/docs/api/">JavaScript API</a></li><li><a href="/docs/permissions/">權限</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="wasm">WASM</h1>
+<p>引擎可以是一個 WebAssembly 模組。適合計算多的工作，例如解壓縮，或想用現成的 Go、Rust 程式庫。</p>
+<pre><code class="language-json">"engine": {
+  "env": "wasm",
+  "entry": "unpack.wasm",
+  "permissions": { "transfers": true }
+}
+</code></pre>
+<ul><li>模組要是 <strong>WASI preview 1</strong>：Go 用 <code>GOOS=wasip1 GOARCH=wasm</code>，Rust 用 <code>wasm32-wasip1</code>。</li><li>每個任務跑一份。任務資料夾掛在 <code>/task</code>，只看得到它，用一般的檔案函式讀寫。</li><li>沒有網路。要抓檔案用委託傳輸，和 <a href="/docs/engine/#引擎怎麼活">JS 引擎</a>一樣。</li><li>記憶體最多 256 MB。iOS 上是直譯執行，比電腦上慢很多。</li><li>印到 stdout、stderr 的東西進插件的紀錄。</li></ul>
+<h2 id="四個函式">四個函式</h2>
+<p>模組從 <code>indium</code> 匯入這四個函式，訊息都是 UTF-8 的 JSON。<code>buf</code>、<code>cap</code> 是你準備的緩衝區和它的大小，回傳值是訊息的長度：</p>
+<div class="table"><table><thead><tr><th>函式</th><th>做什麼</th></tr></thead><tbody><tr><td><code>next(buf, cap)</code></td><td>等下一則訊息</td></tr><tr><td><code>poll(buf, cap)</code></td><td>一樣，但沒有訊息時馬上回 0</td></tr><tr><td><code>call(req, reqLen, buf, cap)</code></td><td>送一個要求，答案寫進 <code>buf</code>。失敗時答案是 <code>{"error": "…"}</code></td></tr><tr><td><code>result(buf, cap)</code></td><td>上一則放不下時（長度大於 <code>cap</code>），換大一點的緩衝區再拿一次</td></tr></tbody></table></div>
+<p>參數和回傳值都是 32 位元整數。</p>
+<h2 id="訊息">訊息</h2>
+<p>收到的 <code>type</code> 有 <code>start</code>、<code>update</code>、<code>stop</code>、<code>transfer</code>，內容和 <a href="/docs/engine/#事件">JS 引擎的事件</a>一樣。<code>transfer</code> 的種類寫在 <code>event</code>：<code>progress</code>、<code>finished</code>、<code>failed</code>。</p>
+<p>送出去的要求：</p>
+<pre><code class="language-json">{ "op": "transfer", "request": { "url": "https://…" }, "file": "archive.zip" }
+{ "op": "progress", "received": 1200, "expected": 5000, "phase": "解壓縮" }
+{ "op": "files", "files": [ { "path": "a.txt", "size": 10, "received": 10 } ] }
+{ "op": "save", "value": { "step": 3 } }
+{ "op": "state", "state": "completed" }
+{ "op": "state", "failed": "壓縮檔壞了" }
+{ "op": "log", "message": "…" }
+</code></pre>
+<p><code>transfer</code> 的答案是 <code>{ "id": "…" }</code>。</p>
+<h2 id="用-go-寫">用 Go 寫</h2>
+<p><code>Samples/indium-plugin-unpack</code> 的 <code>indium.go</code> 已經把這四個函式包好，複製過去就能用：</p>
+<pre><code class="language-go">func main() {
+	for {
+		m := Next()
+		switch m.Type {
+		case "start":
+			// 下載：Transfer(m.Descriptor.Requests[0], "input")，然後等 transfer 訊息
+			// 處理：讀 /task/input，寫 /task/output
+			// 結束：Files(...)、Completed()
+		case "stop":
+			return
+		}
+	}
+}
+</code></pre>
+<p>等傳輸時就待在 <code>Next()</code>。App 進背景時模組可能被結束，下次的 <code>start</code> 會列出已經抓好的檔案，和 JS 引擎一樣。</p>
+<p>上架時要讓別人編得出一模一樣的檔案，見<a href="/docs/publish/#要編譯的插件">上架</a>。</p><p class="next"><a href="/docs/daemon/">← 守護進程</a><a href="/docs/linux/">Linux 程式 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#四個函式">四個函式</a></li><li><a href="#訊息">訊息</a></li><li><a href="#用-go-寫">用 Go 寫</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/store/">插件目錄</a>
+    <a href="/full/">插件目錄（延伸）</a>
+    <a href="/docs/publish/">上架插件</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/support/">支援</a>
+    <a href="https://github.com/indium-app/indium-app-website">這個網站的原始碼</a>
+  </nav>
+  <p>Indium Download Manager 是自由軟體，以 GNU GPL 第 3 版授權。這個網站不用 cookie，也沒有追蹤程式。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

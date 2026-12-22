@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>支援・Indium</title>
+<meta name="description" content="常見問題，以及怎麼回報 Indium 或插件的問題。">
+<meta property="og:title" content="支援・Indium">
+<meta property="og:description" content="常見問題，以及怎麼回報 Indium 或插件的問題。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/support/">
+<link rel="canonical" href="https://indium-app.github.io/support/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/store/" data-section="store">插件目錄</a>
+    <a href="/docs/" data-section="docs">寫插件</a>
+    <a href="/support/" aria-current="page">支援</a>
+    <a href="https://github.com/HuJK/indium-download-manager">原始碼</a>
+  </nav>
+</header>
+<main class="text"><h1 id="支援">支援</h1>
+<h2 id="常見問題">常見問題</h2>
+<h3 id="下載的檔案在哪裡">下載的檔案在哪裡</h3>
+<p>在「檔案」App →「我的 iPhone」（或「我的 iPad」）→ Indium。新增下載時可以選裡面的子資料夾。</p>
+<h3 id="離開-app-後下載停了">離開 App 後，下載停了</h3>
+<p>一般的檔案會在背景繼續。這幾種需要 App 開著：</p>
+<ul><li>有些插件自己的引擎；</li><li>網頁裡用程式產生的檔案；</li><li>iOS 17 和 18 上的 BitTorrent（iOS 26 起會向系統要求在背景繼續）。</li></ul>
+<p>任務上會寫「需要前景」，回到 App 就會繼續。從 App 切換器把 Indium 往上滑掉，iOS 會連背景下載一起停止。</p>
+<h3 id="選資料夾時有些是灰色的">選資料夾時，有些是灰色的</h3>
+<p>那是某個任務自己的資料夾。刪除那個任務和檔案時，整個資料夾會一起刪掉，所以不能放別的東西進去。</p>
+<h3 id="插件寫著需要登入">插件寫著「需要登入」</h3>
+<p>按任務或插件設定裡的「登入」，會打開那個網站的登入頁。登入完成後，任務會自動繼續。</p>
+<h3 id="插件寫著已下架或版本已撤銷">插件寫著「已下架」或「版本已撤銷」</h3>
+<p>插件目錄把它撤下來了，原因會列在旁邊；或是它的更新源被刪除了（完整版的「設定 → 更新源」），加回來就恢復。已經裝好的還能用，要不要留著由你決定；有修好的新版就更新。</p>
+<h3 id="為什麼-app-store-版不能下載種子">為什麼 App Store 版不能下載種子</h3>
+<p>BitTorrent 只放在完整版。兩個版本的差別見<a href="/">首頁</a>。</p>
+<h2 id="回報問題">回報問題</h2>
+<div class="table"><table><thead><tr><th>哪裡有問題</th><th>到哪裡說</th></tr></thead><tbody><tr><td>App 本身</td><td><a href="https://github.com/HuJK/indium-download-manager/issues">App 的 GitHub</a></td></tr><tr><td>某一個插件</td><td>插件目錄上那個插件的「原始碼」，裡面有作者的 repo</td></tr><tr><td>發現插件做了不該做的事</td><td><a href="https://github.com/indium-app/indium-app-website/issues">插件目錄的 GitHub</a></td></tr></tbody></table></div>
+<p>請附上 App 的版本（設定 → 關於）、iOS 的版本，以及怎麼做會發生。插件的紀錄在插件的設定頁最下面。GitHub 是公開的，貼上之前請先拿掉密碼、金鑰和私人的網址。</p></main>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/store/">插件目錄</a>
+    <a href="/full/">插件目錄（延伸）</a>
+    <a href="/docs/publish/">上架插件</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/support/">支援</a>
+    <a href="https://github.com/indium-app/indium-app-website">這個網站的原始碼</a>
+  </nav>
+  <p>Indium Download Manager 是自由軟體，以 GNU GPL 第 3 版授權。這個網站不用 cookie，也沒有追蹤程式。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

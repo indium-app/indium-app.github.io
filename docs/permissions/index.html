@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>權限・Indium</title>
+<meta name="description" content="每一個權限的意思、使用者看到什麼，以及怎麼寫才容易通過審查。">
+<meta property="og:title" content="權限・Indium">
+<meta property="og:description" content="每一個權限的意思、使用者看到什麼，以及怎麼寫才容易通過審查。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/permissions/">
+<link rel="canonical" href="https://indium-app.github.io/docs/permissions/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/store/" data-section="store">插件目錄</a>
+    <a href="/docs/" aria-current="page">寫插件</a>
+    <a href="/support/" data-section="support">支援</a>
+    <a href="https://github.com/HuJK/indium-download-manager">原始碼</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><h2>開始</h2><ul><li><a href="/docs/">開始</a></li><li><a href="/docs/manifest/">plugin.json</a></li></ul><h2>做一個插件</h2><ul><li><a href="/docs/resolve/">解析連結</a></li><li><a href="/docs/ui/">操作畫面</a></li><li><a href="/docs/browser/">瀏覽器</a></li><li><a href="/docs/engine/">自己的引擎</a></li><li><a href="/docs/login/">登入</a></li></ul><h2>進階</h2><ul><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux 程式</a></li><li><a href="/docs/compat/">Gopeed 和使用者腳本</a></li></ul><h2>參考</h2><ul><li><a href="/docs/api/">JavaScript API</a></li><li><a href="/docs/permissions/" aria-current=page>權限</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="權限">權限</h1>
+<p>每一區各寫各的 <code>permissions</code>。沒有寫的就不能做，用到時會丟錯誤。安裝前，使用者會看到全部的權限。</p>
+<pre><code class="language-json">"permissions": {
+  "network": ["api.example.com", "*.cdn.example"],
+  "cookies": "managed",
+  "tasks": true,
+  "storage": true
+}
+</code></pre>
+<div class="table"><table><thead><tr><th>權限</th><th>值</th><th>可以做什麼</th></tr></thead><tbody><tr><td><code>network</code></td><td>主機的清單</td><td>用 <code>fetch</code> 連到這些網站。<code>*.example.com</code> 包含 <code>example.com</code>；<code>*</code> 是全部。每次轉址都會再檢查</td></tr><tr><td><code>transfers</code></td><td><code>true</code></td><td>引擎可以用委託傳輸。<strong>可以抓任何網址，不受 <code>network</code> 限制</strong>，畫面上會照實寫</td></tr><tr><td><code>tasks</code></td><td><code>true</code></td><td>用 <code>indium.tasks</code> 建立和查看自己的任務。解析連結不需要</td></tr><tr><td><code>storage</code></td><td><code>true</code></td><td>用 <code>indium.storage</code> 記住東西</td></tr><tr><td><code>cookies</code></td><td><code>none</code>、<code>managed</code>、<code>read</code></td><td>用這個插件的登入，見<a href="/docs/login/">登入</a></td></tr><tr><td><code>sockets</code></td><td><code>tcp</code>、<code>udp</code>、<code>listen</code></td><td>只有 <a href="/docs/linux/">Linux 程式</a>用</td></tr><tr><td><code>web</code></td><td>物件</td><td>插件的瀏覽器，見下面</td></tr></tbody></table></div>
+<h2 id="web"><code>web</code></h2>
+<div class="table"><table><thead><tr><th>欄位</th><th>說明</th></tr></thead><tbody><tr><td><code>navigate</code></td><td>可以打開哪些網站，格式和 <code>network</code> 一樣</td></tr><tr><td><code>downloads</code></td><td><code>{ "page": "on", "user": "on" }</code>，見<a href="/docs/browser/#網頁上的下載">網頁上的下載</a></td></tr><tr><td><code>linkMenu</code></td><td>長按選單的項目</td></tr><tr><td><code>sniff</code></td><td>要找的媒體，見<a href="/docs/browser/#找出影片和音訊">找出影片和音訊</a></td></tr><tr><td><code>script</code></td><td><code>page</code>：你的程式和網頁自己的 JS 在同一個環境跑。預設是分開的</td></tr></tbody></table></div>
+<h2 id="上架之後">上架之後</h2>
+<p>審查過的權限會寫進簽過章的插件目錄，App 以那份為準：</p>
+<ul><li>插件包裡就算寫得比較多，也拿不到。</li><li>更新要更多權限時，會列出多了什麼，使用者同意才更新。</li></ul>
+<h2 id="寫得剛好">寫得剛好</h2>
+<ul><li><code>network</code> 列出真的要連的主機，不要因為方便就寫 <code>*</code>。檔案本身放在哪個主機不用寫：檔案是 Indium 下載的。</li><li>引擎不用連網就不要給 <code>network</code>。</li><li>不需要登入就不要寫 <code>cookies</code>。</li><li>說明裡寫清楚為什麼需要每一項，審查會快很多。</li></ul><p class="next"><a href="/docs/api/">← JavaScript API</a><a href="/docs/publish/">上架插件 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#web">web</a></li><li><a href="#上架之後">上架之後</a></li><li><a href="#寫得剛好">寫得剛好</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/store/">插件目錄</a>
+    <a href="/full/">插件目錄（延伸）</a>
+    <a href="/docs/publish/">上架插件</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/support/">支援</a>
+    <a href="https://github.com/indium-app/indium-app-website">這個網站的原始碼</a>
+  </nav>
+  <p>Indium Download Manager 是自由軟體，以 GNU GPL 第 3 版授權。這個網站不用 cookie，也沒有追蹤程式。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

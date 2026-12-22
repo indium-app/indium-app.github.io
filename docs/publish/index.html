@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>上架插件・Indium</title>
+<meta name="description" content="一個指令編譯、簽章、送審。三種插件怎麼上架，更新、下架和簽章金鑰。">
+<meta property="og:title" content="上架插件・Indium">
+<meta property="og:description" content="一個指令編譯、簽章、送審。三種插件怎麼上架，更新、下架和簽章金鑰。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/publish/">
+<link rel="canonical" href="https://indium-app.github.io/docs/publish/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/store/" data-section="store">插件目錄</a>
+    <a href="/docs/" aria-current="page">寫插件</a>
+    <a href="/support/" data-section="support">支援</a>
+    <a href="https://github.com/HuJK/indium-download-manager">原始碼</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><h2>開始</h2><ul><li><a href="/docs/">開始</a></li><li><a href="/docs/manifest/">plugin.json</a></li></ul><h2>做一個插件</h2><ul><li><a href="/docs/resolve/">解析連結</a></li><li><a href="/docs/ui/">操作畫面</a></li><li><a href="/docs/browser/">瀏覽器</a></li><li><a href="/docs/engine/">自己的引擎</a></li><li><a href="/docs/login/">登入</a></li></ul><h2>進階</h2><ul><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux 程式</a></li><li><a href="/docs/compat/">Gopeed 和使用者腳本</a></li></ul><h2>參考</h2><ul><li><a href="/docs/api/">JavaScript API</a></li><li><a href="/docs/permissions/">權限</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/" aria-current=page>上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="上架插件">上架插件</h1>
+<p>寫好的插件怎麼放進這個插件目錄。平常只要一個指令，它會編譯、簽章、對插件目錄的 repo 發 PR；維護者看過、合併，就上架了。</p>
+<pre><code class="language-sh">market-tool publish ./my-plugin --store indium-app/indium-app-website --list store --key ~/.ssh/indium-release.pub
+</code></pre>
+<p><code>store</code> 是清單的名稱，另一份是 <code>full</code>，見<a href="#放哪一份清單">放哪一份清單</a>。</p>
+<h2 id="你的插件是哪一種">你的插件是哪一種</h2>
+<div class="table"><table><thead><tr><th></th><th>原始碼就是成品</th><th>要編譯，目錄重新編譯</th><th>自己編譯，目錄選擇相信</th></tr></thead><tbody><tr><td>適合</td><td>純 JS、只有宣告的插件</td><td>TypeScript、Go、Rust…</td><td>編譯太重、CI 跑不動的；閉源的</td></tr><tr><td>你要多準備</td><td>不用</td><td><code>indium-build.json</code></td><td>自己編好的檔案</td></tr><tr><td>目錄做什麼</td><td>照你的 commit 打包，比對雜湊</td><td>在同樣的容器裡重新編譯，比對雜湊</td><td>下載你的檔案，比對雜湊，不執行裡面的東西</td></tr><tr><td>使用者看到</td><td>從原始碼編譯</td><td>從原始碼編譯</td><td>「未核對原始碼」或「未公開原始碼」</td></tr></tbody></table></div>
+<p>三種的步驟一樣，差別只在指令多不多 <code>--prebuilt</code>。每份清單收哪幾種寫在 <code>market.json</code> 的 <code>accepts</code>：<code>build</code> 是前兩種，<code>prebuilt</code> 是第三種。沒寫就只收 <code>build</code>。</p>
+<h2 id="放哪一份清單">放哪一份清單</h2>
+<p>這個目錄有兩份清單，都只收公開原始碼、由我們重新編譯的插件：</p>
+<div class="table"><table><thead><tr><th><code>--list</code></th><th>誰看得到</th><th>放什麼</th></tr></thead><tbody><tr><td><code>store</code></td><td>App Store 版和完整版</td><td>大部分的插件</td></tr><tr><td><code>full</code></td><td>只有完整版</td><td>不適合放進 App Store 的，例如下載特定影音網站的內容</td></tr></tbody></table></div>
+<p>不確定就先送 <code>store</code>，審查時會告訴你。插件的完整 id 包含清單，所以之後換清單，使用者要重新安裝。</p>
+<p>編譯太重、或不公開原始碼的插件，這裡不收，但可以放在<a href="/docs/directory/">別人架的目錄</a>。</p>
+<h2 id="第一次準備">第一次準備</h2>
+<ol><li><p><strong>插件放在公開的 git repo</strong>，根目錄（或某個子資料夾）有 <code>plugin.json</code>。名稱、版本、摘要、權限都從 <code>plugin.json</code> 讀，不用另外填表。<code>id</code> 是 1–64 個小寫英文、數字、<code>.</code>、<code>_</code>、<code>-</code>，上架後不能改。</p></li><li><p><strong>一把發佈專用的金鑰</strong>，每一版都用它簽：</p>
+<pre><code class="language-sh">ssh-keygen -t ed25519 -f ~/.ssh/indium-release
+</code></pre>
+<p><strong>請備份私鑰。</strong> App 只接受同一把金鑰簽的更新，掉了就只能換一個 <code>id</code> 重新上架（見「金鑰掉了」）。不要拿平常簽 commit 的那把，也不要放進 CI。</p></li><li><p><strong>工具</strong>：<code>git</code>、GitHub 的 <a href="https://cli.github.com"><code>gh</code></a>（先 <code>gh auth login</code>）；要編譯的插件還要 Docker。<code>market-tool</code> 要從原始碼編譯，需要 Swift 6（macOS 或 Linux）和 <code>jq</code>。在這個 repo 裡跑，最後一行會印出它的位置：</p>
+<pre><code class="language-sh">scripts/install-market-tool.sh
+</code></pre></li></ol>
+<h2 id="發佈">發佈</h2>
+<p>先把 <code>plugin.json</code> 的 <code>version</code> 改好、commit、push，再跑開頭那個指令。它會：</p>
+<ol><li>從 commit 裡的檔案做出插件包（沒 commit 的不算），算出 sha256。</li><li>做一個發佈用的 commit：檔案和你最新的 commit 一樣，訊息裡寫著插件包的雜湊，用你的金鑰簽章。這個 commit 只掛在 tag <code>v&lt;版本&gt;</code> 上（插件在子資料夾時是 <code>&lt;id&gt;-v&lt;版本&gt;</code>），不會出現在你的分支裡。</li><li>列出接下來要做的事，問你要不要繼續。答 <code>n</code> 就什麼都沒發生。</li><li>推 tag，然後對這個 repo 發 PR（沒有寫入權限時會先 fork）。</li></ol>
+<p>PR 只加一個檔案，<code>lists/&lt;清單&gt;/plugins/&lt;id&gt;.json</code>：</p>
+<pre><code class="language-json">{
+  "authorKey": "ssh-ed25519 AAAA…",
+  "commit": "發佈用 commit 的 40 碼 SHA",
+  "repo": "https://github.com/you/my-plugin"
+}
+</code></pre>
+<p>接著 CI 會重做一次插件包、驗簽章，把結果留言在 PR。維護者合併後，CI 把插件包放進這個 repo 的 release、更新清單，App 就看得到了。</p>
+<h2 id="要編譯的插件">要編譯的插件</h2>
+<p>在插件的資料夾放一個 <code>indium-build.json</code>。你的電腦和目錄的 CI 都照它編譯，結果必須一模一樣。</p>
+<pre><code class="language-json">{
+  "image": "docker.io/library/node@sha256:&lt;64 碼&gt;",
+  "command": "npm ci --ignore-scripts &amp;&amp; npm run build",
+  "outputDir": "dist"
+}
+</code></pre>
+<div class="table"><table><thead><tr><th>欄位</th><th>說明</th></tr></thead><tbody><tr><td><code>image</code></td><td>編譯用的容器映像，要用 <code>@sha256:</code> 寫死；tag 會變，不收。查法：<code>docker buildx imagetools inspect node:22-slim</code>，看 <code>Digest</code></td></tr><tr><td><code>command</code></td><td>在插件資料夾裡執行的指令（<code>sh</code>）</td></tr><tr><td><code>outputDir</code></td><td>編好以後哪個資料夾是插件包，預設 <code>.</code>。<code>plugin.json</code> 要在它的最上層</td></tr><tr><td><code>include</code></td><td>只放這些路徑（相對於 <code>outputDir</code>）。<code>outputDir</code> 是 <code>.</code> 時通常要寫，不然 <code>node_modules</code> 也會進去</td></tr><tr><td><code>clean</code></td><td>編譯前先刪的路徑，避免用到 commit 進去的舊產物。預設是 <code>outputDir</code>；<code>outputDir</code> 是 <code>.</code> 時一定要寫</td></tr><tr><td><code>platform</code></td><td><code>linux/amd64</code> 或 <code>linux/arm64</code>。CI 是 amd64；結果和平台有關時要寫</td></tr></tbody></table></div>
+<p>不用編譯、但只想放一部分檔案時，也可以只寫 <code>include</code>。</p>
+<p><strong>確認結果每次都一樣。</strong> 這個指令跑兩次，印出的 <code>sha256</code> 要相同：</p>
+<pre><code class="language-sh">market-tool build ./my-plugin --out /tmp/test.tar
+</code></pre>
+<p>不一樣的時候，常見原因是：</p>
+<ul><li>相依套件沒鎖版本。要有鎖定檔，用 <code>npm ci</code>，不要用 <code>npm install</code>。</li><li>編譯時抓了會變的東西，例如「最新版」或目前時間。<code>SOURCE_DATE_EPOCH</code>、時區、語系已經固定好。</li><li>產物裡有亂數或編譯時間。</li><li>在 Apple Silicon 的 Mac 上編的是 arm64，CI 是 amd64。加上 <code>platform</code>。</li></ul>
+<p>編譯時看不到 <code>.git</code>，所以不要靠 <code>git describe</code> 取版本，從檔案讀。</p>
+<h2 id="自己編譯的插件">自己編譯的插件</h2>
+<p>這份清單的 <code>accepts</code> 要有 <code>prebuilt</code>。把編好的資料夾（或 <code>market-tool pack</code> 打包好的檔案）交給它：</p>
+<pre><code class="language-sh">market-tool publish ./my-plugin --prebuilt ./out --store indium-app/indium-app-website --list store --key ~/.ssh/indium-release.pub
+</code></pre>
+<ul><li><code>./my-plugin</code> 是你的 repo，發佈用的 commit 會簽在上面；<code>./out</code> 是編好的插件包，<code>plugin.json</code> 要在最上層。</li><li>插件包會放進你自己 repo 的 GitHub release。目錄下載後自己留一份，App 是從那一份下載的。</li><li>沒有人重新編譯過，所以維護者看得比較仔細，App 也會告訴使用者「未核對原始碼」。</li><li>之後如果有人照你的原始碼編出一模一樣的檔案，維護者可以標成「已核對原始碼」。</li></ul>
+<h3 id="閉源插件">閉源插件</h3>
+<p>再加上 <code>--closed-source</code>。repo 裡不用有原始碼，但要是公開的，而且有一份 <code>README.md</code>，寫清楚：</p>
+<ul><li>會連哪些伺服器、送出什麼資料；</li><li>要不要帳號、要不要付費；</li><li>有問題找誰。</li></ul>
+<p>還有幾條規則：</p>
+<ul><li>可以壓縮程式碼，不能刻意混淆。維護者看不懂它在做什麼，就不收。</li><li><strong>發 PR 就是同意這個插件目錄重新散布你的檔案。</strong></li><li>App 會標「未公開原始碼」，而且不能標成「已核對原始碼」。</li></ul>
+<p>App 本身是 GPLv3，但有一份附加許可（App 原始碼裡的 <code>LICENSE.PLUGINS.md</code>）：插件可以用任何授權，不會因為用了 <code>indium.*</code> 就要跟著公開原始碼。</p>
+<h2 id="更新">更新</h2>
+<p>改 <code>version</code>、commit、push，再跑同一個指令。PR 只會改 <code>commit</code> 那一行（自己編譯的還有檔案網址）。</p>
+<ul><li>發佈過的版本不能換內容。有錯就發下一版。</li><li>要更多權限的更新，使用者安裝時會再被問一次。</li><li>清單開了 <code>autoApprove</code> 的話，同一把金鑰簽的、沒有要更多權限的更新會自動合併；其他的由維護者看。</li><li>從「目錄編譯」改成「自己編譯」，或改成閉源，使用者更新時也會再被問一次。</li></ul>
+<h2 id="維護者會看什麼">維護者會看什麼</h2>
+<ul><li>程式做的事和說明一樣，沒有偷偷連別的地方。</li><li>權限只要剛好需要的。<code>network</code> 不要寫 <code>*</code>，除非真的要連任意網站。</li><li>授權寫清楚，插件包裡用到別人的東西也允許重新散布。</li><li>沒有刻意混淆的程式碼。</li></ul>
+<p>一個 PR 只放一個插件，不要順便改 <code>scripts/</code>、<code>.github/</code>、<code>pages/</code>、<code>market.json</code>。</p>
+<h2 id="下架">下架</h2>
+<p>發 PR 在你的檔案加上 <code>"minimumVersion": "inf"</code>，想說明原因就再加 <code>"revocationReason"</code>。不要刪掉檔案，刪了 App 就收不到下架的消息。只想撤掉有問題的舊版時，把 <code>minimumVersion</code> 寫成修好的版本號。已經裝好的插件照常能用，App 會提醒使用者。</p>
+<h2 id="金鑰掉了">金鑰掉了</h2>
+<p>沒有辦法換。用新的金鑰、新的 <code>id</code> 重新上架，舊的那個下架，<code>revocationReason</code> 寫上新插件的名字。私鑰外流也一樣，請馬上下架舊的。</p>
+<p>這條規則是保護使用者的：目錄被入侵、或維護者換人，都沒辦法把你的插件換成別的東西。</p>
+<h2 id="別人的-gopeed-擴充和使用者腳本">別人的 Gopeed 擴充和使用者腳本</h2>
+<p>這兩種不用改原作者的檔案，也不用原作者簽章，由移植的人（通常是維護者）簽。先 fork 一份，再自己寫登錄檔，多一個 <code>port</code>：</p>
+<pre><code class="language-json">{
+  "repo": "https://github.com/OWNER/gopeed-extension-xxx",
+  "commit": "0000000000000000000000000000000000000000",
+  "authorKey": "ssh-ed25519 AAAA…",
+  "port": {
+    "compat": "gopeed@2",
+    "author": "原作者",
+    "summary": "一行說明",
+    "permissions": { "network": ["api.xxx.com"], "tasks": true },
+    "build": { "include": ["manifest.json", "dist"] }
+  }
+}
+</code></pre>
+<p>然後在 fork 裡簽一版，它會把 <code>commit</code> 填好：</p>
+<pre><code class="language-sh">market-tool release ./gopeed-extension-xxx --entry lists/store/plugins/xxx.json --key ~/.ssh/indium-release.pub --out ./out
+</code></pre>
+<p>把 tag 推到 fork，把 <code>out/xxx.json</code> 放回 <code>lists/store/plugins/</code>，發 PR。</p>
+<ul><li><code>permissions</code> 要自己從程式碼整理出來：Gopeed 沒有權限的概念；使用者腳本看 <code>@connect</code>，<code>@connect example.com</code> 寫成 <code>*.example.com</code>。</li><li><code>port</code> 還可以寫 <code>name</code>、<code>homepage</code>、<code>minAppVersion</code>；沒寫就用原作者寫的。</li><li>要編譯的擴充，把上面 <code>indium-build.json</code> 的內容寫在 <code>port.build</code>。</li><li>使用者腳本的 <code>compat</code> 是 <code>userscript@1</code>，<code>build.include</code> 只放那個 <code>.user.js</code>，不能有 <code>command</code>。</li><li>使用者腳本的 <code>@require</code>、<code>@resource</code> 會抓下來放進插件包，內容要用雜湊固定：網址後面加 <code>#sha256=…</code>，或寫在 <code>port.pins</code>。先用 <code>market-tool build &lt;資料夾&gt; --entry &lt;登錄檔&gt; --out /tmp/test.tar --report report.md</code> 跑一次，報告會列出要貼的 <code>pins</code>。</li><li>先確認原作者的授權允許重新散布。</li></ul>
+<h2 id="不能用-publish-的時候">不能用 <code>publish</code> 的時候</h2>
+<p><code>market-tool release</code> 做同樣的事，但不連網路：插件包、登錄檔放在 <code>--out</code> 的資料夾，tag 留在你的 repo。之後自己推 tag、發 PR。插件不在 GitHub 上、或 <code>--prebuilt</code> 的檔案想放在別的地方（<code>--prebuilt-url</code>）時用這個。</p>
+<h2 id="常見的錯誤訊息">常見的錯誤訊息</h2>
+<div class="table"><table><thead><tr><th>訊息</th><th>怎麼辦</th></tr></thead><tbody><tr><td><code>commit your changes first</code></td><td>插件包是從 commit 做的，先 commit</td></tr><tr><td><code>the tag v1.0.0 exists</code></td><td>這一版發過了，把 <code>version</code> 改大。上次沒發成功、確定沒人用過時，可以 <code>git tag -d v1.0.0</code> 再來</td></tr><tr><td><code>this plugin is published with the author key …</code></td><td>用錯金鑰，要用第一次上架的那把</td></tr><tr><td><code>this list only takes plugins it can build from source</code></td><td>這份清單不收自己編譯的插件，換一份清單，或改用 <code>indium-build.json</code></td></tr><tr><td><code>The author signed the bundle …, but this one is …</code></td><td>目錄編出來的和你簽的不一樣，見「確認結果每次都一樣」</td></tr><tr><td><code>a build command needs an "image" pinned by digest</code></td><td><code>image</code> 要寫 <code>@sha256:…</code>，不能只寫 tag</td></tr></tbody></table></div><p class="next"><a href="/docs/permissions/">← 權限</a><a href="/docs/directory/">架自己的插件目錄 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#你的插件是哪一種">你的插件是哪一種</a></li><li><a href="#放哪一份清單">放哪一份清單</a></li><li><a href="#第一次準備">第一次準備</a></li><li><a href="#發佈">發佈</a></li><li><a href="#要編譯的插件">要編譯的插件</a></li><li><a href="#自己編譯的插件">自己編譯的插件</a></li><li><a href="#更新">更新</a></li><li><a href="#維護者會看什麼">維護者會看什麼</a></li><li><a href="#下架">下架</a></li><li><a href="#金鑰掉了">金鑰掉了</a></li><li><a href="#別人的-gopeed-擴充和使用者腳本">別人的 Gopeed 擴充和使用者腳本</a></li><li><a href="#不能用-publish-的時候">不能用 publish 的時候</a></li><li><a href="#常見的錯誤訊息">常見的錯誤訊息</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/store/">插件目錄</a>
+    <a href="/full/">插件目錄（延伸）</a>
+    <a href="/docs/publish/">上架插件</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/support/">支援</a>
+    <a href="https://github.com/indium-app/indium-app-website">這個網站的原始碼</a>
+  </nav>
+  <p>Indium Download Manager 是自由軟體，以 GNU GPL 第 3 版授權。這個網站不用 cookie，也沒有追蹤程式。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

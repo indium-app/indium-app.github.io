@@ -1,0 +1,21 @@
+{
+  "homepage": "https://github.com/indium-app/indium-app-website",
+  "lists": [
+    {
+      "name": "store",
+      "file": "store.json",
+      "id": "official",
+      "title": "官方插件目錄",
+      "description": "App Store 版和完整版都能裝的插件。",
+      "publicKey": "96M0DV73VoCd3lxAZ/89P6w43pGkzJzRD1CeE4mTS5I="
+    },
+    {
+      "name": "full",
+      "file": "full.json",
+      "id": "official-full",
+      "title": "官方插件目錄（延伸）",
+      "description": "只有完整版能裝的插件。",
+      "publicKey": "e14R3WKHXcsIDSIf9b8bzPn8JTOnOsnpPu7sRWg0/hA="
+    }
+  ]
+}
