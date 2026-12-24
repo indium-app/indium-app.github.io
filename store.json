@@ -1,6 +1,6 @@
 {
-  "expiresAt" : "2027-01-23T16:53:17Z",
-  "generatedAt" : "2026-12-24T16:53:17Z",
+  "expiresAt" : "2027-01-23T17:00:06Z",
+  "generatedAt" : "2026-12-24T17:00:06Z",
   "market" : {
     "homepage" : "https://github.com/indium-app/indium-app-website",
     "id" : "official",
@@ -10,25 +10,70 @@
     {
       "author" : "Indium",
       "bundle" : {
-        "sha256" : "4ed1b17e3100b5f9b51b03f6f002d28bd74c03cdfe0b53f02cb63995476b0f6f",
-        "size" : 12800,
+        "sha256" : "b5fc9e2674bb70dfb9dc6c333b0f7e9c97f548246c673714a378229eb367fffd",
+        "size" : 41984,
         "urls" : [
-          "https://github.com/indium-app/indium-app-website/releases/download/store-web-media-0.1.0/4ed1b17e3100b5f9b51b03f6f002d28bd74c03cdfe0b53f02cb63995476b0f6f.tar"
+          "https://github.com/indium-app/indium-app-website/releases/download/store-web-media-0.3.0/b5fc9e2674bb70dfb9dc6c333b0f7e9c97f548246c673714a378229eb367fffd.tar"
         ]
       },
       "envs" : [
         "js"
       ],
+      "icon" : "icons/218b6aefcf949c2e0f2efa795b2034c6f960cdaf43aac11c6c483b2d5a7675bd.png",
       "id" : "web-media",
+      "language" : "en",
+      "locales" : {
+        "de" : {
+          "name" : "Web-Medien",
+          "summary" : "Medien von Webseiten laden"
+        },
+        "es" : {
+          "name" : "Multimedia web",
+          "summary" : "Descarga contenido multimedia de páginas web"
+        },
+        "fr" : {
+          "name" : "Médias web",
+          "summary" : "Télécharger les médias des pages web"
+        },
+        "it" : {
+          "name" : "Media dal web",
+          "summary" : "Scarica contenuti multimediali dalle pagine web"
+        },
+        "ja" : {
+          "name" : "Webメディア",
+          "summary" : "Webページのメディアをダウンロード"
+        },
+        "ko" : {
+          "name" : "웹 미디어",
+          "summary" : "웹 페이지의 미디어 다운로드"
+        },
+        "pt-BR" : {
+          "name" : "Mídia da web",
+          "summary" : "Baixe mídia de páginas da web"
+        },
+        "ru" : {
+          "name" : "Веб-медиа",
+          "summary" : "Загрузка медиа с веб-страниц"
+        },
+        "zh-Hans" : {
+          "name" : "网页媒体",
+          "summary" : "下载网页媒体"
+        },
+        "zh-Hant" : {
+          "name" : "網頁媒體",
+          "summary" : "下載網頁媒體"
+        }
+      },
       "minAppVersion" : "0.4",
-      "name" : "媒體嗅探瀏覽器",
+      "name" : "Web Media",
       "permissions" : {
         "cookies" : "none",
         "cookiesAdjustable" : false,
         "engines" : [
           "builtin/http",
           "builtin/hls",
-          "builtin/webkit"
+          "builtin/webobj",
+          "builtin/webmse"
         ],
         "network" : [
 
@@ -40,8 +85,8 @@
         "tasks" : true,
         "web" : {
           "downloads" : {
-            "page" : "on",
-            "user" : "on"
+            "page" : "event",
+            "user" : "event"
           },
           "linkMenu" : [
             "download"
@@ -53,21 +98,23 @@
             "hls",
             "dash",
             "video",
-            "audio"
+            "audio",
+            "mse"
           ]
         }
       },
       "release" : {
         "authorKey" : "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB7GexMWcvkp2f8GTvtlPYPjAqhfkamGDYKOlxRECBpa",
-        "commit" : "dHJlZSBiZWE5ZWE2YjVjMGE2YjAyY2ExMDY0MTk5ZjFiNTkzZTViYTJkYzVhCnBhcmVudCA0ZjFkN2YyZjk1ODRhNzBkOWM2MTY1NWJkZGExMWRkYTY1MDhjOThmCmF1dGhvciBIdUpLIDwxNTkwNzQ0NCtIdUpLQHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbT4gMTc5NzkzNjI1NiArMDgwMApjb21taXR0ZXIgSHVKSyA8MTU5MDc0NDQrSHVKS0B1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+IDE3OTc5MzYyNTYgKzA4MDAKZ3Bnc2lnIC0tLS0tQkVHSU4gU1NIIFNJR05BVFVSRS0tLS0tCiBVMU5JVTBsSEFBQUFBUUFBQURNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFBZ0hzWjdFeFp5K1NuWi93Wk8rMlU5ZytNQ3FGCiArUnFZWU5nbzZYRkVRSUdsb0FBQUFEWjJsMEFBQUFBQUFBQUFaemFHRTFNVElBQUFCVEFBQUFDM056YUMxbFpESTFOVEU1CiBBQUFBUUZBOTVwSHRxTU9hMEV0UmpQR01LWWZKUFBxcFVTNXBiQVh6RWxlZlpFZTRpKzg4S1RXVGVkemdSemFjSGFRV1RnCiB5akhNcXNORVhiRndkd2hlSTYyZ2s9CiAtLS0tLUVORCBTU0ggU0lHTkFUVVJFLS0tLS0KClJlbGVhc2Ug5aqS6auU5ZeF5o6i54CP6Ka95ZmoIDAuMS4wCgpCdW5kbGUtRGlnZXN0OiBzaGEyNTY6NGVkMWIxN2UzMTAwYjVmOWI1MWIwM2Y2ZjAwMmQyOGJkNzRjMDNjZGZlMGI1M2YwMmNiNjM5OTU0NzZiMGY2Zgo=",
+        "commit" : "dHJlZSA5YjliYmY2N2Y1NzQ0NTU3Nzc0NWNkOWZmMmY0OGE3NjhlMWM3Yzg1CnBhcmVudCA5YWExMDk3MzYyZTViMWUxZDAwYTJmMmZkODVkNjgzMjM3ZTI1MTA2CmF1dGhvciBIdUpLIDwxNTkwNzQ0NCtIdUpLQHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbT4gMTc5ODEzMDQ3NiArMDgwMApjb21taXR0ZXIgSHVKSyA8MTU5MDc0NDQrSHVKS0B1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+IDE3OTgxMzA0NzYgKzA4MDAKZ3Bnc2lnIC0tLS0tQkVHSU4gU1NIIFNJR05BVFVSRS0tLS0tCiBVMU5JVTBsSEFBQUFBUUFBQURNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFBZ0hzWjdFeFp5K1NuWi93Wk8rMlU5ZytNQ3FGCiArUnFZWU5nbzZYRkVRSUdsb0FBQUFEWjJsMEFBQUFBQUFBQUFaemFHRTFNVElBQUFCVEFBQUFDM056YUMxbFpESTFOVEU1CiBBQUFBUUxlMjMwTk84c2I1UTlmNzhCaEFEdDJMVytobE9wRk9nY2FyQU1Va3dSTFZxNlhLaGVGbzU2U3h5eU9lQjBJRnY5CiBBMVVXWS9leTJzYlVjN0Z6V2dNZzA9CiAtLS0tLUVORCBTU0ggU0lHTkFUVVJFLS0tLS0KClJlbGVhc2UgV2ViIE1lZGlhIDAuMy4wCgpCdW5kbGUtRGlnZXN0OiBzaGEyNTY6YjVmYzllMjY3NGJiNzBkZmI5ZGM2YzMzM2IwZjdlOWM5N2Y1NDgyNDZjNjczNzE0YTM3ODIyOWViMzY3ZmZmZAo=",
         "origin" : "build"
       },
       "source" : {
-        "commit" : "b96163e243511c1df9df343a4ee11d52b18de27a",
-        "repo" : "https://github.com/indium-app/indium-plugin-web-media"
+        "commit" : "2f323a09d0f3bd8aaaaab3c7cad5fa4bedabac79",
+        "path" : "App/PreinstalledPlugins/web-media",
+        "repo" : "https://github.com/HuJK/indium-download-manager"
       },
-      "summary" : "瀏覽網頁時找出影片和音訊（HLS、DASH、MP4 等），點一下就加入下載。網頁上的下載連結也直接交給背景下載。",
-      "version" : "0.1.0"
+      "summary" : "Download media from web pages",
+      "version" : "0.3.0"
     },
     {
       "author" : "Indium",
@@ -171,5 +218,5 @@
     }
   ],
   "schema" : 1,
-  "serial" : 9
+  "serial" : 10
 }
