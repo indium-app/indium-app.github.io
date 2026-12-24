@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>執行環境・Indium</title>
+<meta name="description" content="給使用者看的錯誤、紀錄、有哪些標準函式，和限制。">
+<meta property="og:title" content="執行環境・Indium">
+<meta property="og:description" content="給使用者看的錯誤、紀錄、有哪些標準函式，和限制。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/runtime/">
+<link rel="canonical" href="https://indium-app.github.io/docs/runtime/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/#features">特色</a>
+    <a href="/#faq">常見問題</a>
+    <a href="/docs/" aria-current="page">文件</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/" aria-current=page>執行環境</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="執行環境">執行環境</h1>
+<p><code>env: "js"</code> 是 QuickJS，支援新的 JavaScript 語法。沒有 DOM 和 Node 的模組，套件要先打包成一個檔案。</p>
+<div class="table summary"><table><tbody><tr><td><a href="#messageerror"><code>MessageError</code></a></td><td>給使用者看的錯誤，訊息照原文顯示</td></tr><tr><td><a href="#log"><code>log()</code></a></td><td>寫進插件的紀錄，和 <code>console.log</code> 一樣</td></tr></tbody></table></div>
+<h2 id="messageerror"><code>MessageError</code></h2>
+<pre class="signature"><code class="language-ts">new MessageError(message: string)
+</code></pre>
+<p>給使用者看的錯誤，訊息照原文顯示。<code>MessageError</code> 是全域的，也是 <code>indium.MessageError</code>。</p>
+<pre><code class="language-js">throw new MessageError('這本相簿已經刪除。');
+</code></pre>
+<h2 id="log"><code>log()</code></h2>
+<pre class="signature"><code class="language-ts">indium.log(...values: any[]): void
+</code></pre>
+<p>寫進插件的紀錄，和 <code>console.log</code> 一樣。留最近 300 行。</p>
+<p>沒接住的錯誤也會寫進去。</p>
+<h2 id="標準函式">標準函式</h2>
+<div class="table"><table><tbody><tr><td>連線</td><td><a href="/docs/fetch/"><code>fetch</code></a>、<code>XMLHttpRequest</code>、<code>Headers</code>、<code>Request</code>、<code>Response</code>、<code>FormData</code>、<code>URL</code>、<code>URLSearchParams</code></td></tr><tr><td>資料</td><td><code>Blob</code>、<code>File</code>、<code>ReadableStream</code>、<code>TextEncoder</code>、<code>TextDecoder</code>、<code>atob</code>、<code>btoa</code>、<code>structuredClone</code></td></tr><tr><td>時間和中止</td><td><code>setTimeout</code>、<code>setInterval</code>、<code>queueMicrotask</code>、<code>performance</code>、<code>AbortController</code>、<code>AbortSignal</code></td></tr><tr><td>事件</td><td><code>Event</code>、<code>CustomEvent</code>、<code>EventTarget</code>、<code>DOMException</code></td></tr><tr><td>加密</td><td><code>crypto.getRandomValues</code>、<code>crypto.randomUUID</code>、<code>crypto.subtle.digest</code>（SHA-1、SHA-256、SHA-384、SHA-512）</td></tr></tbody></table></div>
+<h2 id="限制">限制</h2>
+<div class="table"><table><tbody><tr><td>記憶體</td><td>64 MB</td></tr><tr><td>Task 的一個處理函式</td><td>60 秒，等 <a href="/docs/prompt/"><code>indium.prompt</code></a> 和 <a href="/docs/media/">FFmpeg</a> 的時間不算。<a href="/docs/engine/#onadd"><code>onAdd</code></a> 沒有限制</td></tr><tr><td><code>onRequest</code>、UI 的事件</td><td>15 分鐘，全部都算</td></tr><tr><td><code>fetch</code> 的回應</td><td>64 MB</td></tr><tr><td><code>fs.readBase64</code>、<a href="/docs/types/#pickedfile"><code>PickedFile.read</code></a> 一次</td><td>16 MB</td></tr><tr><td><code>host.post</code></td><td>1 MB</td></tr><tr><td>畫面送出的內容</td><td>8 MB</td></tr></tbody></table></div><p class="next"><a href="/docs/storage/">← <code>indium.storage</code></a><a href="/docs/types/">型別 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#messageerror">MessageError</a></li><li><a href="#log">log()</a></li><li><a href="#標準函式">標準函式</a></li><li><a href="#限制">限制</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/support/">支援</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/docs/">文件</a>
+    <a href="/store/">插件目錄</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium 是自由軟體，以 GNU GPL 第 3 版授權。iPhone、iPad、App Store 是 Apple Inc. 的商標。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

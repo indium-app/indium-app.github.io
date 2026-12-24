@@ -88,7 +88,7 @@ blockquote > :last-child { margin-bottom: 0; }
 .side, .toc { position: sticky; top: 54px; align-self: start; max-height: calc(100vh - 54px); overflow-y: auto; padding: 36px 0; font-size: 14.5px; }
 .side summary { display: none; }
 .side h2, .toc h2 { margin: 18px 0 4px; font-size: 13px; color: var(--muted); font-weight: 600; }
-.side h2:first-of-type, .toc h2 { margin-top: 0; }
+.side h2:first-child, .toc h2 { margin-top: 0; }
 .side ul, .toc ul { list-style: none; margin: 0; padding: 0; }
 .side a, .toc a { display: block; padding: 3px 0; color: var(--fg); }
 .toc a { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
@@ -110,3 +110,13 @@ blockquote > :last-child { margin-bottom: 0; }
   .top { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Reference pages: a function's signature, and the names in the side menu */
+.signature { border-left: 3px solid var(--accent); border-radius: 4px 12px 12px 4px; }
+.docs h2:has(> code:only-child), .docs h1:has(> code:only-child) { font-family: var(--mono); }
+h1 > code, h2 > code, h3 > code, .side code, .toc code, .next code { background: none; padding: 0; font-size: .94em; }
+.docs .text h2 { padding-top: 26px; border-top: 1px solid var(--line); }
+.summary + h2 { margin-top: 32px; }
+.docs h1 + .table td:first-child { width: 9em; }
+.docs .summary td:first-child { width: min(14em, 38%); }
+@media (max-width: 700px) { .docs td:last-child:nth-child(n+3) { min-width: 11em; } }

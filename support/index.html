@@ -35,7 +35,8 @@
 <p>在「檔案」App →「我的 iPhone」（或「我的 iPad」）→ Indium。新增下載時可以選裡面的子資料夾。</p>
 <h3 id="離開-app-後下載停了">離開 App 後，下載停了</h3>
 <p>一般的檔案會在背景繼續。這幾種需要 App 開著：</p>
-<ul><li>有些插件自己的引擎；</li><li>網頁裡用程式產生的檔案；</li><li>iOS 17 和 18 上的 BitTorrent（iOS 26 起會向系統要求在背景繼續）。</li></ul>
+<ul><li>有些插件自己的引擎；</li><li>網頁裡用程式產生的檔案；</li><li>用了代理、瀏覽器指紋或不檢查憑證的下載；</li><li>BitTorrent 和 ed2k。</li></ul>
+<p>iOS 26 起會向系統要求在背景繼續，系統同意的話這幾種也不會停。</p>
 <p>任務上會寫「需要前景」，回到 App 就會繼續。從 App 切換器把 Indium 往上滑掉，iOS 會連背景下載一起停止。</p>
 <h3 id="選資料夾時有些是灰色的">選資料夾時，有些是灰色的</h3>
 <p>那是某個任務自己的資料夾。刪除那個任務和檔案時，整個資料夾會一起刪掉，所以不能放別的東西進去。</p>
@@ -43,8 +44,8 @@
 <p>按任務或插件設定裡的「登入」，會打開那個網站的登入頁。登入完成後，任務會自動繼續。</p>
 <h3 id="插件寫著已下架或版本已撤銷">插件寫著「已下架」或「版本已撤銷」</h3>
 <p>插件目錄把它撤下來了，原因會列在旁邊；或是它的更新源被刪除了（完整版的「設定 → 更新源」），加回來就恢復。已經裝好的還能用，要不要留著由你決定；有修好的新版就更新。</p>
-<h3 id="為什麼-app-store-版不能下載種子">為什麼 App Store 版不能下載種子</h3>
-<p>BitTorrent 只放在完整版。兩個版本的差別見<a href="/">首頁</a>。</p>
+<h3 id="為什麼-app-store-版不能下載種子和-ed2k">為什麼 App Store 版不能下載種子和 ed2k</h3>
+<p>BitTorrent 和 ed2k 只放在完整版。兩個版本的差別見<a href="/">首頁</a>。</p>
 <h2 id="回報問題">回報問題</h2>
 <div class="table"><table><thead><tr><th>哪裡有問題</th><th>到哪裡說</th></tr></thead><tbody><tr><td>App 本身</td><td><a href="https://github.com/HuJK/indium-download-manager/issues">App 的 GitHub</a></td></tr><tr><td>某一個插件</td><td>插件目錄上那個插件的「原始碼」，裡面有作者的 repo</td></tr><tr><td>發現插件做了不該做的事</td><td><a href="https://github.com/indium-app/indium-app-website/issues">插件目錄的 GitHub</a></td></tr></tbody></table></div>
 <p>請附上 App 的版本（設定 → 關於）、iOS 的版本，以及怎麼做會發生。插件的紀錄在插件的設定頁最下面。GitHub 是公開的，貼上之前請先拿掉密碼、金鑰和私人的網址。</p></main>

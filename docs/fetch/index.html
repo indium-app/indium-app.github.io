@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>fetch・Indium</title>
+<meta name="description" content="連線。和瀏覽器的 fetch 一樣，多了登入、代理和指紋。">
+<meta property="og:title" content="fetch・Indium">
+<meta property="og:description" content="連線。和瀏覽器的 fetch 一樣，多了登入、代理和指紋。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/fetch/">
+<link rel="canonical" href="https://indium-app.github.io/docs/fetch/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/#features">特色</a>
+    <a href="/#faq">常見問題</a>
+    <a href="/docs/" aria-current="page">文件</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/" aria-current=page><code>fetch</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="fetch"><code>fetch()</code></h1>
+<pre class="signature"><code class="language-ts">fetch(input: string | URL | Request, init?: FetchOptions): Promise&lt;Response&gt;
+</code></pre>
+<div class="table"><table><tbody><tr><td>可用</td><td>全部。守護進程替任務連線時用 <a href="/docs/daemon/#task"><code>indium.task(id).fetch</code></a></td></tr><tr><td>權限</td><td><a href="/docs/permissions/"><code>network</code></a></td></tr></tbody></table></div>
+<p>和瀏覽器的一樣，沒有同源限制。<code>init</code> 多了這些屬性：</p>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>credentials</code></td><td><code>'jar'</code></td><td>帶上<a href="/docs/accounts/">登入</a>，回應設定的 cookie 也存起來。不寫就不帶任何 cookie</td></tr><tr><td><code>proxy</code>、<code>fingerprint</code>、<code>skipVerify</code></td><td></td><td>和 <a href="/docs/types/#requestspec"><code>RequestSpec</code></a> 一樣</td></tr></tbody></table></div>
+<p><strong>錯誤</strong> <code>TypeError</code>：沒有權限連那個主機；連線失敗；重新導向太多次；回應超過 64 MB。<code>signal</code> 中止時丟出 <code>AbortError</code>。</p>
+<p>回應收完才交給程式。大檔案用<a href="/docs/subtasks/">子任務</a>。</p>
+<pre><code class="language-js">const response = await fetch('https://photos.example/api/me', { credentials: 'jar' });
+if (!response.ok) throw new MessageError('伺服器沒有回應。');
+const me = await response.json();
+</code></pre><p class="next"><a href="/docs/userscript/">← <code>.user.js</code></a><a href="/docs/storage/"><code>indium.storage</code> →</a></p></main></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/support/">支援</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/docs/">文件</a>
+    <a href="/store/">插件目錄</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium 是自由軟體，以 GNU GPL 第 3 版授權。iPhone、iPad、App Store 是 Apple Inc. 的商標。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

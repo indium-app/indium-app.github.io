@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>indium.fs・Indium</title>
+<meta name="description" content="讀寫任務資料夾裡的檔案。">
+<meta property="og:title" content="indium.fs・Indium">
+<meta property="og:description" content="讀寫任務資料夾裡的檔案。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/fs/">
+<link rel="canonical" href="https://indium-app.github.io/docs/fs/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/#features">特色</a>
+    <a href="/#faq">常見問題</a>
+    <a href="/docs/" aria-current="page">文件</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/" aria-current=page><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="indiumfs"><code>indium.fs</code></h1>
+<div class="table"><table><tbody><tr><td>可用</td><td>Task：任務的資料夾。守護進程：插件的資料夾，任務的用 <a href="/docs/daemon/#task"><code>indium.task(id).fs</code></a></td></tr></tbody></table></div>
+<p>都是同步的。路徑從資料夾算起，超出資料夾丟出 <code>TypeError</code>。寫入時自動建立中間的資料夾。</p>
+<div class="table summary"><table><tbody><tr><td><a href="#readtext"><code>readText()</code></a></td><td>讀整個檔案</td></tr><tr><td><a href="#writetext"><code>writeText()</code></a></td><td>寫入文字，取代原本的內容</td></tr><tr><td><a href="#appendtext"><code>appendText()</code></a></td><td>接在檔案後面</td></tr><tr><td><a href="#readbase64"><code>readBase64()</code></a></td><td>讀二進位的內容</td></tr><tr><td><a href="#writebase64"><code>writeBase64()</code></a></td><td>寫入二進位的內容，取代原本的</td></tr><tr><td><a href="#appendbase64"><code>appendBase64()</code></a></td><td>接在檔案後面，二進位</td></tr><tr><td><a href="#size"><code>size()</code></a></td><td>檔案的位元組數</td></tr><tr><td><a href="#exists"><code>exists()</code></a></td><td>檔案或資料夾存不存在</td></tr><tr><td><a href="#list"><code>list()</code></a></td><td>全部的檔案，包括子資料夾裡的</td></tr><tr><td><a href="#move"><code>move()</code></a></td><td>移動或改名，取代目標</td></tr><tr><td><a href="#remove"><code>remove()</code></a></td><td>刪除檔案或資料夾</td></tr></tbody></table></div>
+<h2 id="readtext"><code>readText()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.readText(path: string): string | null
+</code></pre>
+<p>讀整個檔案。不存在是 <code>null</code>。</p>
+<h2 id="writetext"><code>writeText()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.writeText(path: string, text: string): void
+</code></pre>
+<p>寫入文字，取代原本的內容。</p>
+<h2 id="appendtext"><code>appendText()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.appendText(path: string, text: string): void
+</code></pre>
+<p>接在檔案後面。</p>
+<h2 id="readbase64"><code>readBase64()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.readBase64(path: string, offset?: number, length?: number): string | null
+</code></pre>
+<p>讀二進位的內容。不寫 <code>offset</code> 是整個檔案；寫了就要寫 <code>length</code>，一次最多 16 MB。不存在是 <code>null</code>。</p>
+<h2 id="writebase64"><code>writeBase64()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.writeBase64(path: string, base64: string): void
+</code></pre>
+<p>寫入二進位的內容，取代原本的。</p>
+<h2 id="appendbase64"><code>appendBase64()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.appendBase64(path: string, base64: string): void
+</code></pre>
+<p>接在檔案後面，二進位。</p>
+<h2 id="size"><code>size()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.size(path: string): number | null
+</code></pre>
+<p>檔案的位元組數。不存在是 <code>null</code>。</p>
+<h2 id="exists"><code>exists()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.exists(path: string): boolean
+</code></pre>
+<p>檔案或資料夾存不存在。</p>
+<h2 id="list"><code>list()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.list(): string[]
+</code></pre>
+<p>全部的檔案，包括子資料夾裡的。</p>
+<h2 id="move"><code>move()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.move(from: string, to: string): void
+</code></pre>
+<p>移動或改名，取代目標。</p>
+<h2 id="remove"><code>remove()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.remove(path: string): void
+</code></pre>
+<p>刪除檔案或資料夾。不存在也不會有錯誤。</p><p class="next"><a href="/docs/subtasks/">← <code>indium.create</code></a><a href="/docs/media/"><code>indium.ffmpeg</code> →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#readtext">readText()</a></li><li><a href="#writetext">writeText()</a></li><li><a href="#appendtext">appendText()</a></li><li><a href="#readbase64">readBase64()</a></li><li><a href="#writebase64">writeBase64()</a></li><li><a href="#appendbase64">appendBase64()</a></li><li><a href="#size">size()</a></li><li><a href="#exists">exists()</a></li><li><a href="#list">list()</a></li><li><a href="#move">move()</a></li><li><a href="#remove">remove()</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/support/">支援</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/docs/">文件</a>
+    <a href="/store/">插件目錄</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium 是自由軟體，以 GNU GPL 第 3 版授權。iPhone、iPad、App Store 是 Apple Inc. 的商標。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

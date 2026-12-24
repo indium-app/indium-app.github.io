@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>indium.settings・Indium</title>
+<meta name="description" content="設定的值，和欄位的寫法。">
+<meta property="og:title" content="indium.settings・Indium">
+<meta property="og:description" content="設定的值，和欄位的寫法。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/settings/">
+<link rel="canonical" href="https://indium-app.github.io/docs/settings/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/#features">特色</a>
+    <a href="/#faq">常見問題</a>
+    <a href="/docs/" aria-current="page">文件</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/" aria-current=page><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="indiumsettings"><code>indium.settings</code></h1>
+<pre class="signature"><code class="language-ts">indium.settings: { [name: string]: any }
+</code></pre>
+<div class="table"><table><tbody><tr><td>可用</td><td>全部</td></tr><tr><td>宣告</td><td><code>plugin.json</code> 的 <code>settings</code></td></tr></tbody></table></div>
+<p>使用者在插件設定頁填的值。使用者存了新的設定，正在跑的程式從 <a href="/docs/events/#settings"><code>settings</code></a> 事件知道。</p>
+<pre><code class="language-json">"settings": [
+  { "name": "quality", "title": "畫質", "type": "select", "value": "1080",
+    "options": [ { "label": "1080p", "value": "1080" }, { "label": "720p", "value": "720" } ] },
+  { "name": "token", "title": "API 金鑰", "type": "secret", "required": true }
+]
+</code></pre>
+<pre><code class="language-js">const quality = indium.settings.quality;
+</code></pre>
+<h2 id="field"><code>Field</code></h2>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>程式裡的名稱</td></tr><tr><td><code>title</code></td><td><code>string</code></td><td></td></tr><tr><td><code>description</code></td><td><code>string?</code></td><td></td></tr><tr><td><code>type</code></td><td><code>string</code></td><td>見下面</td></tr><tr><td><code>value</code></td><td><code>any?</code></td><td>預設值</td></tr><tr><td><code>options</code></td><td><code>{ label, value }[]?</code></td><td>選單</td></tr><tr><td><code>required</code></td><td><code>boolean?</code></td><td><code>settings</code> 裡沒填時，插件標成「需要設定」</td></tr><tr><td><code>advanced</code></td><td><code>boolean?</code></td><td>收在「顯示詳細資料」裡</td></tr><tr><td><code>account</code></td><td><code>string?</code></td><td><code>account</code> 型的<a href="/docs/accounts/#accounts">帳號</a> id</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th><code>type</code></th><th></th></tr></thead><tbody><tr><td><code>string</code>、<code>number</code>、<code>boolean</code></td><td>文字、數字、開關</td></tr><tr><td><code>select</code></td><td>選單</td></tr><tr><td><code>secret</code></td><td>密碼欄。<code>settings</code> 裡的值存在系統的鑰匙圈</td></tr><tr><td><code>account</code></td><td>登入的一列</td></tr><tr><td><code>action</code></td><td>按鈕。放在 <code>taskOptions</code>，按了送 <a href="/docs/engine/#onupdate"><code>onUpdate</code></a>，值是 <code>true</code></td></tr></tbody></table></div>
+<h2 id="位置">位置</h2>
+<p>同一種欄位，寫在 <code>plugin.json</code> 不同的地方。<code>newTask</code> 在 <a href="/docs/manifest/#engine"><code>engine</code></a> 或 <a href="/docs/manifest/#runtime"><code>runtime</code></a> 裡，其他的在最外層。</p>
+<div class="table"><table><thead><tr><th>位置</th><th>顯示在</th><th>讀取</th></tr></thead><tbody><tr><td><code>settings</code></td><td>插件設定頁</td><td><code>indium.settings</code></td></tr><tr><td><code>newTask</code></td><td>新增下載視窗，選了這個插件時</td><td><a href="/docs/engine/#onadd"><code>onAdd</code></a> 的 <code>options</code>、<a href="/docs/types/#taskdescriptor"><code>descriptor.options</code></a></td></tr><tr><td><code>taskOptions</code></td><td>任務詳細頁</td><td><code>descriptor.options</code>、<a href="/docs/engine/#onupdate"><code>onUpdate</code></a></td></tr><tr><td><code>taskInfo</code></td><td>任務詳細頁，只能看</td><td>用 <a href="/docs/report/#progress"><code>progress</code></a> 的 <code>info</code> 填</td></tr></tbody></table></div>
+<p><code>options</code> 裡不一定有預設值，例如使用者選「自動」時。程式裡寫 <code>options.quality ?? '1080'</code>。</p><p class="next"><a href="/docs/prompt/">← <code>indium.prompt</code></a><a href="/docs/accounts/"><code>indium.jar</code> →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#field">Field</a></li><li><a href="#位置">位置</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/support/">支援</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/docs/">文件</a>
+    <a href="/store/">插件目錄</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium 是自由軟體，以 GNU GPL 第 3 版授權。iPhone、iPad、App Store 是 Apple Inc. 的商標。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>indium.web・Indium</title>
+<meta name="description" content="開使用者看不到的網頁、操作它、接收它給的檔案。">
+<meta property="og:title" content="indium.web・Indium">
+<meta property="og:description" content="開使用者看不到的網頁、操作它、接收它給的檔案。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/web/">
+<link rel="canonical" href="https://indium-app.github.io/docs/web/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/#features">特色</a>
+    <a href="/#faq">常見問題</a>
+    <a href="/docs/" aria-current="page">文件</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/" aria-current=page><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="indiumweb"><code>indium.web</code></h1>
+<div class="table"><table><tbody><tr><td>可用</td><td>Task、UI、守護進程（任務的用 <a href="/docs/daemon/#task"><code>indium.task(id).web</code></a>）</td></tr><tr><td>權限</td><td><a href="/docs/permissions/#web"><code>web.navigate</code></a></td></tr></tbody></table></div>
+<p>使用者看不到的網頁，和插件的瀏覽器用同一份登入。程式結束時跟著關。</p>
+<div class="table summary"><table><tbody><tr><td><a href="#open"><code>open()</code></a></td><td>開一個網頁，載入完成才回來</td></tr><tr><td><a href="#pages"><code>pages()</code></a></td><td>目前全部的網頁</td></tr><tr><td><a href="#page"><code>Page</code></a></td><td>網頁</td></tr><tr><td><a href="#pageevent"><code>PageEvent</code></a></td><td>網頁的消息，送到 <a href="/docs/engine/#onpage"><code>indium.engine.onPage</code></a>；UI 是 <a href="/docs/events/#page"><code>page</code></a> 事件</td></tr></tbody></table></div>
+<h2 id="open"><code>open()</code></h2>
+<pre class="signature"><code class="language-ts">indium.web.open(options?: string | OpenOptions): Promise&lt;Page&gt;
+</code></pre>
+<p>開一個網頁，載入完成才回來。</p>
+<p><strong>參數</strong> <code>OpenOptions</code></p>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th>預設</th><th></th></tr></thead><tbody><tr><td><code>url</code></td><td><code>string</code></td><td>空白頁</td><td></td></tr><tr><td><code>until</code></td><td><code>'load' | 'domcontentloaded'</code></td><td><code>'load'</code></td><td>等到什麼時候</td></tr><tr><td><code>timeout</code></td><td><code>number</code></td><td><code>30</code></td><td>秒，1 到 300。算進處理函式的 60 秒</td></tr><tr><td><code>userAgent</code></td><td><code>string</code></td><td></td><td></td></tr><tr><td><code>record</code></td><td><code>'mse'</code></td><td></td><td>見 <a href="#page"><code>Page.record</code></a></td></tr></tbody></table></div>
+<p><strong>錯誤</strong></p>
+<div class="table"><table><thead><tr><th>丟出</th><th></th></tr></thead><tbody><tr><td><code>TypeError</code></td><td>不是 http 或 https</td></tr><tr><td><code>NetworkError</code></td><td>網頁載入失敗</td></tr><tr><td><code>AbortError</code></td><td>換頁被擋下、變成下載，或網頁關了</td></tr></tbody></table></div>
+<h2 id="pages"><code>pages()</code></h2>
+<pre class="signature"><code class="language-ts">indium.web.pages(): Promise&lt;Page[]&gt;
+</code></pre>
+<p>目前全部的網頁。</p>
+<h2 id="page"><code>Page</code></h2>
+<p>網頁。屬性是拿到它時的狀態。</p>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>id</code>、<code>title</code></td><td><code>string</code></td><td></td></tr><tr><td><code>url</code></td><td><code>string | null</code></td><td></td></tr><tr><td><code>loading</code></td><td><code>boolean</code></td><td></td></tr><tr><td><code>given</code></td><td><code>boolean</code></td><td>瀏覽器<a href="/docs/types/#分頁">交來的分頁</a></td></tr><tr><td><code>moved</code></td><td><code>boolean</code></td><td>已經交給子任務，不能關</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>函式</th><th>回傳</th><th></th></tr></thead><tbody><tr><td><code>navigate(url, { until?, timeout? }?)</code></td><td><code>Promise&lt;Page&gt;</code></td><td>錯誤和 <code>open()</code> 一樣</td></tr><tr><td><code>back()</code>、<code>forward()</code>、<code>reload()</code>、<code>stop()</code></td><td><code>Promise&lt;void&gt;</code></td><td></td></tr><tr><td><code>state()</code></td><td><code>Promise&lt;Page&gt;</code></td><td>最新的狀態</td></tr><tr><td><code>evaluate(script, arg?)</code></td><td><code>Promise&lt;any&gt;</code></td><td>和 <a href="/docs/browser/#tab"><code>Tab</code></a> 的一樣</td></tr><tr><td><code>addScript(script, { runAt? }?)</code></td><td><code>Promise&lt;void&gt;</code></td><td>之後每次換頁都執行。<code>runAt</code> 是 <code>'start'</code>（預設，網頁的程式之前）或 <code>'end'</code>。裡面可以用 <code>host.post(data)</code></td></tr><tr><td><code>record('mse', on?)</code></td><td><code>Promise&lt;void&gt;</code></td><td>網頁要用 MSE 播放時送 <code>mediaSource</code>。下一次載入開始生效。要宣告 <code>web.sniff</code> 的 <code>mse</code></td></tr><tr><td><code>close()</code></td><td><code>Promise&lt;void&gt;</code></td><td></td></tr></tbody></table></div>
+<p>網頁關掉後，丟出 <code>InvalidStateError</code>。</p>
+<h2 id="pageevent"><code>PageEvent</code></h2>
+<p>網頁的消息，送到 <a href="/docs/engine/#onpage"><code>indium.engine.onPage</code></a>；UI 是 <a href="/docs/events/#page"><code>page</code></a> 事件。每個都有 <code>type</code> 和 <code>page</code>。</p>
+<div class="table"><table><thead><tr><th><code>type</code></th><th>其他屬性</th><th>什麼時候</th></tr></thead><tbody><tr><td><code>navigation</code></td><td><code>state</code>：<code>committed</code>、<code>finished</code>、<code>failed</code>；<code>error</code></td><td>換頁</td></tr><tr><td><code>message</code></td><td><code>data</code>、<code>url</code>、<code>mainFrame</code></td><td>腳本呼叫 <code>host.post()</code></td></tr><tr><td><code>download</code></td><td><code>ref</code>、<code>url</code>、<code>method</code>、<code>name</code>、<code>size</code>、<code>mime</code>、<code>content</code>：<code>http</code>、<code>blob</code>、<code>data</code>、<code>other</code></td><td>網頁要下載檔案</td></tr><tr><td><code>mediaSource</code></td><td><code>ref</code>、<code>title</code>、<code>url</code></td><td>錄製打開時，網頁要播放</td></tr><tr><td><code>closed</code></td><td><code>by</code>：<code>program</code>、<code>page</code>、<code>user</code>、<code>task</code></td><td>網頁關了</td></tr></tbody></table></div>
+<p><a href="/docs/types/#代號">代號</a> <code>ref</code> 要在處理函式結束前交給 <a href="/docs/subtasks/#create"><code>indium.create</code></a>。沒有交出去，下載就取消，影片照常播。</p>
+<pre><code class="language-js">indium.engine.onPage(async (event) =&gt; {
+  if (event.type === 'download') await indium.create({ files: [{ ref: event.ref }] });
+});
+</code></pre>
+<h2 id="範例">範例</h2>
+<figure><figcaption>locker/plugin.json</figcaption><pre><code class="language-json">{
+  "id": "locker",
+  "name": "Locked Files",
+  "version": "1.0.0",
+  "author": "Your name",
+  "summary": "Downloads files from locker.example that ask for a password in the page.",
+  "type": "task",
+  "engine": {
+    "env": "js",
+    "entry": "engine.js",
+    "accepts": { "urls": ["*://locker.example/f/*"] },
+    "permissions": {
+      "network": ["locker.example", "*.locker.example"],
+      "web": { "navigate": ["locker.example"] }
+    }
+  }
+}
+</code></pre></figure>
+<figure><figcaption>locker/engine.js</figcaption><pre><code class="language-js">indium.engine.onStart(async (start) =&gt; {
+  const [child] = start.children;
+  if (child) return follow(child); // started again: a subtask has it already
+  const page = await indium.web.open({ url: start.descriptor.requests[0].url });
+  const locked = await page.evaluate(() =&gt; document.querySelector('#password') !== null);
+  let password = '';
+  if (locked) {
+    const answer = await indium.prompt.form({
+      title: 'This file has a password',
+      fields: [{ name: 'password', title: 'Password', type: 'secret', required: true }],
+    });
+    if (!answer) return indium.state({ failed: 'No password was entered.' });
+    password = answer.password;
+  }
+  await page.evaluate((password) =&gt; {
+    if (password) document.querySelector('#password').value = password;
+    document.querySelector('#download').click();
+  }, password);
+});
+
+// The file the page sends after the click arrives here.
+indium.engine.onPage(async (event) =&gt; {
+  if (event.type !== 'download') return;
+  try {
+    await indium.create({ files: [{ ref: event.ref, name: event.name }] });
+  } catch (error) {
+    indium.state({ failed: error.message });
+  }
+});
+
+indium.engine.onChild(({ child }) =&gt; follow(child));
+
+function follow(child) {
+  if (child.state === 'failed') return indium.state({ failed: child.error });
+  if (child.state !== 'completed') return indium.progress({ received: child.received, expected: child.expected });
+  indium.files(child.files);
+  indium.state('completed');
+}
+</code></pre></figure><p class="next"><a href="/docs/media/">← <code>indium.ffmpeg</code></a><a href="/docs/prompt/"><code>indium.prompt</code> →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#open">open()</a></li><li><a href="#pages">pages()</a></li><li><a href="#page">Page</a></li><li><a href="#pageevent">PageEvent</a></li><li><a href="#範例">範例</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/support/">支援</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/docs/">文件</a>
+    <a href="/store/">插件目錄</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium 是自由軟體，以 GNU GPL 第 3 版授權。iPhone、iPad、App Store 是 Apple Inc. 的商標。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

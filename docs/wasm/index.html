@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>WASM・Indium</title>
-<meta name="description" content="用 Go、Rust 或 C 寫引擎，編成 WebAssembly（WASI preview 1），和 Indium 用 JSON 訊息溝通。">
+<meta name="description" content="WebAssembly 寫的 Task：匯入的函式、收到的訊息、送出的要求。">
 <meta property="og:title" content="WASM・Indium">
-<meta property="og:description" content="用 Go、Rust 或 C 寫引擎，編成 WebAssembly（WASI preview 1），和 Indium 用 JSON 訊息溝通。">
+<meta property="og:description" content="WebAssembly 寫的 Task：匯入的函式、收到的訊息、送出的要求。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/wasm/">
 <link rel="canonical" href="https://indium-app.github.io/docs/wasm/">
@@ -26,49 +26,79 @@
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
 </header>
-<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><h2>開始</h2><ul><li><a href="/docs/">開始</a></li><li><a href="/docs/manifest/">plugin.json</a></li></ul><h2>做一個插件</h2><ul><li><a href="/docs/resolve/">解析連結</a></li><li><a href="/docs/ui/">操作畫面</a></li><li><a href="/docs/browser/">瀏覽器</a></li><li><a href="/docs/engine/">自己的引擎</a></li><li><a href="/docs/login/">登入</a></li></ul><h2>進階</h2><ul><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/wasm/" aria-current=page>WASM</a></li><li><a href="/docs/linux/">Linux 程式</a></li><li><a href="/docs/compat/">Gopeed 和使用者腳本</a></li></ul><h2>參考</h2><ul><li><a href="/docs/api/">JavaScript API</a></li><li><a href="/docs/permissions/">權限</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="wasm">WASM</h1>
-<p>引擎可以是一個 WebAssembly 模組。適合計算多的工作，例如解壓縮，或想用現成的 Go、Rust 程式庫。</p>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/wasm/" aria-current=page>WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="wasm">WASM</h1>
+<div class="table"><table><tbody><tr><td>可用</td><td>Task</td></tr><tr><td>宣告</td><td><code>engine.env: "wasm"</code></td></tr><tr><td>格式</td><td>WASI preview 1。Go：<code>GOOS=wasip1 GOARCH=wasm</code>；Rust：<code>wasm32-wasip1</code></td></tr><tr><td>檔案</td><td>任務資料夾掛在 <code>/task</code>。<code>add</code> 時沒有</td></tr><tr><td>連線</td><td>不能自己連，用<a href="#create">子任務</a></td></tr><tr><td>記憶體</td><td>1 GB</td></tr><tr><td>紀錄</td><td>stdout、stderr</td></tr></tbody></table></div>
 <pre><code class="language-json">"engine": {
   "env": "wasm",
   "entry": "unpack.wasm",
-  "permissions": { "transfers": true }
+  "permissions": { "network": ["files.example.com"] }
 }
 </code></pre>
-<ul><li>模組要是 <strong>WASI preview 1</strong>：Go 用 <code>GOOS=wasip1 GOARCH=wasm</code>，Rust 用 <code>wasm32-wasip1</code>。</li><li>每個任務跑一份。任務資料夾掛在 <code>/task</code>，只看得到它，用一般的檔案函式讀寫。</li><li>沒有網路。要抓檔案用委託傳輸，和 <a href="/docs/engine/#引擎怎麼活">JS 引擎</a>一樣。</li><li>記憶體最多 256 MB。iOS 上是直譯執行，比電腦上慢很多。</li><li>印到 stdout、stderr 的東西進插件的紀錄。</li></ul>
-<h2 id="四個函式">四個函式</h2>
-<p>模組從 <code>indium</code> 匯入這四個函式，訊息都是 UTF-8 的 JSON。<code>buf</code>、<code>cap</code> 是你準備的緩衝區和它的大小，回傳值是訊息的長度：</p>
-<div class="table"><table><thead><tr><th>函式</th><th>做什麼</th></tr></thead><tbody><tr><td><code>next(buf, cap)</code></td><td>等下一則訊息</td></tr><tr><td><code>poll(buf, cap)</code></td><td>一樣，但沒有訊息時馬上回 0</td></tr><tr><td><code>call(req, reqLen, buf, cap)</code></td><td>送一個要求，答案寫進 <code>buf</code>。失敗時答案是 <code>{"error": "…"}</code></td></tr><tr><td><code>result(buf, cap)</code></td><td>上一則放不下時（長度大於 <code>cap</code>），換大一點的緩衝區再拿一次</td></tr></tbody></table></div>
-<p>參數和回傳值都是 32 位元整數。</p>
-<h2 id="訊息">訊息</h2>
-<p>收到的 <code>type</code> 有 <code>start</code>、<code>update</code>、<code>stop</code>、<code>transfer</code>，內容和 <a href="/docs/engine/#事件">JS 引擎的事件</a>一樣。<code>transfer</code> 的種類寫在 <code>event</code>：<code>progress</code>、<code>finished</code>、<code>failed</code>。</p>
-<p>送出去的要求：</p>
-<pre><code class="language-json">{ "op": "transfer", "request": { "url": "https://…" }, "file": "archive.zip" }
-{ "op": "progress", "received": 1200, "expected": 5000, "phase": "解壓縮" }
-{ "op": "files", "files": [ { "path": "a.txt", "size": 10, "received": 10 } ] }
-{ "op": "save", "value": { "step": 3 } }
-{ "op": "state", "state": "completed" }
-{ "op": "state", "failed": "壓縮檔壞了" }
-{ "op": "log", "message": "…" }
-</code></pre>
-<p><code>transfer</code> 的答案是 <code>{ "id": "…" }</code>。</p>
-<h2 id="用-go-寫">用 Go 寫</h2>
-<p><code>Samples/indium-plugin-unpack</code> 的 <code>indium.go</code> 已經把這四個函式包好，複製過去就能用：</p>
-<pre><code class="language-go">func main() {
-	for {
-		m := Next()
-		switch m.Type {
-		case "start":
-			// 下載：Transfer(m.Descriptor.Requests[0], "input")，然後等 transfer 訊息
-			// 處理：讀 /task/input，寫 /task/output
-			// 結束：Files(...)、Completed()
-		case "stop":
-			return
-		}
+<p>iOS 上是直譯執行，比電腦慢很多。任務還沒完成就結束的模組，任務會失敗；只在等子任務時，抓完會再啟動。回報 <code>completed</code> 或 <code>failed</code> 之後要自己結束。</p>
+<p>Go 可以直接複製 <code>Samples/indium-plugin-unpack/indium.go</code>，以下都包好了。</p>
+<h2 id="匯入的函式">匯入的函式</h2>
+<p>模組 <code>indium</code>。參數和回傳值都是 <code>i32</code>，訊息是 UTF-8 的 JSON。<code>buf</code>、<code>cap</code> 是緩衝區和大小，回傳值是訊息的長度。</p>
+<div class="table"><table><thead><tr><th>函式</th><th></th></tr></thead><tbody><tr><td><code>next(buf, cap)</code></td><td>等下一則訊息</td></tr><tr><td><code>poll(buf, cap)</code></td><td>不等，沒有訊息是 0</td></tr><tr><td><code>call(req, reqLen, buf, cap)</code></td><td>送一個要求，答案寫進 <code>buf</code>。失敗是 <code>{ "error": "…" }</code></td></tr><tr><td><code>result(buf, cap)</code></td><td>長度大於 <code>cap</code> 時什麼都沒寫，用大一點的緩衝區再拿一次</td></tr></tbody></table></div>
+<pre><code class="language-go">for {
+	m := Next()
+	switch m.Type {
+	case "call": // m.Method == "add"：照原樣收就 Reply(m.ID, true)，然後 return
+	case "start": // m.Children 裡已經完成的直接處理，沒有才 Create(m.Descriptor.Requests[0], "input")
+	case "child": // m.Event == "finished": 讀 /task/input，寫結果，Files(...)，Completed()，然後 return
+	case "stop":
+		return
 	}
 }
 </code></pre>
-<p>等傳輸時就待在 <code>Next()</code>。App 進背景時模組可能被結束，下次的 <code>start</code> 會列出已經抓好的檔案，和 JS 引擎一樣。</p>
-<p>上架時要讓別人編得出一模一樣的檔案，見<a href="/docs/publish/#要編譯的插件">上架</a>。</p><p class="next"><a href="/docs/daemon/">← 守護進程</a><a href="/docs/linux/">Linux 程式 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#四個函式">四個函式</a></li><li><a href="#訊息">訊息</a></li><li><a href="#用-go-寫">用 Go 寫</a></li></ul></aside></div>
+<h2 id="收到的訊息">收到的訊息</h2>
+<p>不認得的請略過。</p>
+<div class="table"><table><thead><tr><th><code>type</code></th><th>內容</th></tr></thead><tbody><tr><td><code>call</code></td><td><code>id</code>、<code>method</code>：<code>add</code>、<code>params</code>：<a href="/docs/engine/#onadd"><code>onAdd</code></a> 的 <code>request</code>、<code>options</code>，加上 <code>settings</code>、<code>languages</code>、<code>language</code>、<code>texts</code>。用 <a href="#reply"><code>reply</code></a> 回答，<strong>一定要回答</strong>，之後就結束</td></tr><tr><td><code>start</code></td><td><a href="/docs/engine/#onstart"><code>StartEvent</code></a>，加上 <code>settings</code>、<code>languages</code>、<code>language</code>、<code>texts</code></td></tr><tr><td><code>update</code></td><td><a href="/docs/engine/#onupdate"><code>onUpdate</code></a></td></tr><tr><td><code>priority</code></td><td><a href="/docs/engine/#onpriority"><code>onPriority</code></a></td></tr><tr><td><code>stop</code></td><td><a href="/docs/engine/#onstop"><code>onStop</code></a></td></tr><tr><td><code>child</code></td><td><a href="/docs/engine/#onchild"><code>onChild</code></a>，種類在 <code>event</code></td></tr><tr><td><code>page</code></td><td><a href="/docs/web/#pageevent"><code>PageEvent</code></a>，種類在 <code>event</code></td></tr><tr><td><code>settings</code></td><td><a href="/docs/events/#settings"><code>settings</code>、<code>changed</code></a></td></tr><tr><td><code>answer</code></td><td><code>web</code>、<code>handle</code>、<code>prompt</code> 的答案：<code>id</code>、<code>result</code> 或 <code>error</code></td></tr><tr><td><code>ffmpeg</code></td><td><code>id</code>，<code>event</code> 是 <code>progress</code>、<code>finished</code>、<code>failed</code></td></tr></tbody></table></div>
+<h2 id="送出的要求">送出的要求</h2>
+<p>名稱在 <code>op</code>。</p>
+<div class="table"><table><thead><tr><th><code>op</code></th><th>其他屬性</th><th>答案</th></tr></thead><tbody><tr><td><code>progress</code>、<code>files</code>、<code>state</code>、<code>save</code>、<code>setFileName</code></td><td><a href="/docs/report/">回報</a>的屬性</td><td></td></tr><tr><td><code>log</code></td><td><code>level</code>、<code>message</code></td><td></td></tr><tr><td><a href="#reply"><code>reply</code></a></td><td><code>id</code>，<code>result</code> 或 <code>error</code></td><td></td></tr><tr><td><a href="#create"><code>create</code></a></td><td><a href="/docs/subtasks/#create"><code>SubtaskOptions</code></a></td><td><code>id</code></td></tr><tr><td><code>child</code></td><td><code>id</code>、<code>action</code>：<code>pause</code>、<code>resume</code>、<code>remove</code></td><td></td></tr><tr><td><a href="#ffmpeg"><code>ffmpeg</code></a>、<code>ffmpegStop</code>、<code>ffprobe</code></td><td><code>args</code>，或 <code>id</code></td><td>見下面</td></tr><tr><td><a href="#web"><code>web</code></a>、<a href="#handle"><code>handle</code></a>、<a href="#prompt"><code>prompt</code></a></td><td>見下面</td><td><code>id</code>，做完送 <code>answer</code></td></tr></tbody></table></div>
+<pre><code class="language-json">{ "op": "progress", "received": 1200, "expected": 5000, "phase": "解壓縮" }
+{ "op": "files", "files": [ { "path": "a.txt", "size": 10, "received": 10 } ] }
+{ "op": "state", "state": "completed" }
+{ "op": "state", "failed": "壓縮檔壞了" }
+{ "op": "save", "value": { "step": 3 } }
+{ "op": "setFileName", "name": "照片" }
+{ "op": "log", "level": "info", "message": "…" }
+</code></pre>
+<h3 id="reply"><code>reply</code></h3>
+<p>回答 <code>call</code>。<code>result</code> 是 <a href="/docs/engine/#onadd"><code>onAdd</code></a> 的回傳值，<code>error</code> 照原文顯示。要登入、要設定寫成 <code>needs</code>。</p>
+<pre><code class="language-json">{ "op": "reply", "id": 1, "result": true }
+{ "op": "reply", "id": 1, "result": { "name": "相簿", "files": [ { "name": "1.jpg", "request": "https://…" } ] } }
+{ "op": "reply", "id": 1, "result": { "needs": "login", "account": "site", "message": "…" } }
+{ "op": "reply", "id": 1, "error": "找不到相簿" }
+</code></pre>
+<h3 id="create"><code>create</code></h3>
+<pre><code class="language-json">{ "op": "create", "files": [ { "name": "input", "request": { "url": "https://…" } } ] }
+{ "op": "child", "id": "…", "action": "pause" }
+</code></pre>
+<p>網頁給的<a href="/docs/types/#代號">代號</a>寫成 <code>"request": { "url": "indium-ref:代號" }</code>，要在 10 秒內交出去。</p>
+<h3 id="ffmpeg"><code>ffmpeg</code></h3>
+<p>馬上回 <code>id</code>，之後送 <code>ffmpeg</code> 訊息。<code>ffprobe</code> 做完才回。檔名從任務資料夾算起。</p>
+<pre><code class="language-json">{ "op": "ffmpeg", "args": ["-i", "a.ts", "-c", "copy", "a.mp4"] }
+{ "op": "ffmpegStop", "id": "…" }
+{ "op": "ffprobe", "args": ["-show_streams", "a.mp4"] }
+</code></pre>
+<h3 id="web"><code>web</code></h3>
+<div class="table"><table><thead><tr><th><code>action</code></th><th>其他屬性</th><th>答案</th></tr></thead><tbody><tr><td><code>open</code></td><td><a href="/docs/web/#open"><code>OpenOptions</code></a></td><td><a href="/docs/web/#page"><code>Page</code></a> 的屬性</td></tr><tr><td><code>pages</code></td><td></td><td>全部的網頁</td></tr></tbody></table></div>
+<pre><code class="language-json">{ "op": "web", "action": "open", "url": "https://locker.example/f/1" }
+</code></pre>
+<h3 id="handle"><code>handle</code></h3>
+<p>對一個<a href="/docs/types/#代號">代號</a>呼叫它的方法：網頁的 <code>id</code>，或檔案的 <code>handle</code>。</p>
+<div class="table"><table><thead><tr><th></th><th><code>method</code></th><th>其他屬性</th></tr></thead><tbody><tr><td><a href="/docs/types/#pickedfile">檔案</a></td><td><code>read</code></td><td><code>offset</code>、<code>length</code>。答案是 base64</td></tr><tr><td></td><td><code>save</code></td><td><code>path</code></td></tr><tr><td><a href="/docs/web/#page">網頁</a></td><td><code>navigate</code></td><td><code>url</code>、<code>until</code>、<code>timeout</code></td></tr><tr><td></td><td><code>evaluate</code></td><td><code>body</code>、<code>arg</code></td></tr><tr><td></td><td><code>addScript</code></td><td><code>source</code>、<code>runAt</code></td></tr><tr><td></td><td><code>record</code></td><td><code>kind</code>、<code>on</code></td></tr><tr><td></td><td><code>state</code>、<code>back</code>、<code>forward</code>、<code>reload</code>、<code>stop</code>、<code>close</code></td><td></td></tr></tbody></table></div>
+<p>檔案在 <code>request.file</code> 和 <code>start.file</code> 是 <code>{ handle, name, size, type }</code>。</p>
+<pre><code class="language-json">{ "op": "handle", "handle": "f_1a2b3c4d", "method": "read", "offset": 0, "length": 65536 }
+{ "op": "handle", "handle": "…", "method": "evaluate", "body": "return document.title" }
+</code></pre>
+<h3 id="prompt"><code>prompt</code></h3>
+<div class="table"><table><thead><tr><th><code>action</code></th><th>其他屬性</th><th>答案</th></tr></thead><tbody><tr><td><code>ask</code></td><td><code>kind</code>：<code>form</code>、<code>files</code>、<code>web</code>、<code>page</code>，和<a href="/docs/prompt/">提問</a>的屬性</td><td><code>{ id, value }</code>，<code>files</code> 的是勾選的位置（從 0 算）；<code>web</code> 是 <code>{ id, page }</code>，之前答過的是 <code>{ id, value }</code>；取消是 <code>null</code></td></tr><tr><td><code>closed</code></td><td><code>id</code></td><td>使用者關掉網站時</td></tr><tr><td><code>end</code></td><td><code>id</code>、<code>value</code></td><td>看完網站，關掉它</td></tr></tbody></table></div>
+<pre><code class="language-json">{ "op": "prompt", "action": "ask", "kind": "form", "title": "密碼", "fields": [ { "name": "password", "title": "密碼", "type": "secret" } ] }
+{ "op": "prompt", "action": "ask", "kind": "files", "files": [ { "name": "a.mkv", "size": 1000 }, { "name": "b.mkv" } ] }
+</code></pre>
+<p>上架時別人要能編出一模一樣的檔案，見<a href="/docs/publish/#要編譯的插件">要編譯的插件</a>。</p><p class="next"><a href="/docs/daemon/">← <code>indium.daemon</code></a><a href="/docs/linux/">Linux →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#匯入的函式">匯入的函式</a></li><li><a href="#收到的訊息">收到的訊息</a></li><li><a href="#送出的要求">送出的要求</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

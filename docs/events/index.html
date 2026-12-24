@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>indium.on・Indium</title>
+<meta name="description" content="App 送來的事件：分頁、下載、找到的媒體、任務、設定。">
+<meta property="og:title" content="indium.on・Indium">
+<meta property="og:description" content="App 送來的事件：分頁、下載、找到的媒體、任務、設定。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/events/">
+<link rel="canonical" href="https://indium-app.github.io/docs/events/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/#features">特色</a>
+    <a href="/#faq">常見問題</a>
+    <a href="/docs/" aria-current="page">文件</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/" aria-current=page><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="indiumon"><code>indium.on()</code></h1>
+<pre class="signature"><code class="language-ts">indium.on(event: string, fn: (e: object) =&gt; any): void
+</code></pre>
+<p>註冊事件的處理函式。同一個事件只留最後註冊的。</p>
+<div class="table"><table><tbody><tr><td>可用</td><td>UI。<code>settings</code> 全部都有，<code>task</code> 還有守護進程</td></tr></tbody></table></div>
+<p><code>task</code> 和 <code>settings</code> 只送給正在跑的程式。其他事件會啟動 UI 的程式。每個事件都有 <code>type</code>，就是事件的名稱。</p>
+<div class="table summary"><table><tbody><tr><td><a href="#tabcreated"><code>tabCreated</code></a></td><td>開了新分頁</td></tr><tr><td><a href="#tabactivated"><code>tabActivated</code></a></td><td>切換了分頁</td></tr><tr><td><a href="#tabtransferred"><code>tabTransferred</code></a></td><td>分頁<a href="/docs/types/#分頁">交給任務</a>了</td></tr><tr><td><a href="#tabclosed"><code>tabClosed</code></a></td><td>分頁關了</td></tr><tr><td><a href="#navigation"><code>navigation</code></a></td><td>分頁換頁</td></tr><tr><td><a href="#toolbar"><code>toolbar</code></a></td><td>按了沒有面板的<a href="/docs/manifest/#browser">工具列按鈕</a></td></tr><tr><td><a href="#menu"><code>menu</code></a></td><td>按了長按連結選單裡<a href="/docs/permissions/#web">自己的項目</a></td></tr><tr><td><a href="#message"><code>message</code></a></td><td><a href="/docs/scripts/">腳本</a>呼叫了 <a href="/docs/scripts/#hostpost"><code>host.post()</code></a></td></tr><tr><td><a href="#download"><code>download</code></a></td><td>網頁要打開或下載一個回應</td></tr><tr><td><a href="#sniff"><code>sniff</code></a></td><td>找到影片或聲音</td></tr><tr><td><a href="#mediasource"><code>mediaSource</code></a></td><td><a href="/docs/browser/#record">錄製</a>打開時，網頁要用 MSE 播放</td></tr><tr><td><a href="#page"><code>page</code></a></td><td>UI 用 <a href="/docs/web/"><code>indium.web</code></a> 開的網頁有消息</td></tr><tr><td><a href="#task"><code>task</code></a></td><td>這個插件的任務換了狀態，或被刪掉</td></tr><tr><td><a href="#settings"><code>settings</code></a></td><td>使用者存了設定</td></tr></tbody></table></div>
+<h2 id="tabcreated"><code>tabCreated</code></h2>
+<p>開了新分頁。</p>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>tab</code></td><td><a href="/docs/browser/#tab"><code>Tab</code></a></td><td></td></tr><tr><td><code>reason</code></td><td><code>'user' | 'window' | 'link' | 'plugin'</code></td><td><code>window</code> 是網頁開的視窗</td></tr><tr><td><code>url</code></td><td><code>string | null</code></td><td></td></tr><tr><td><code>opener</code></td><td><code>Tab | null</code></td><td></td></tr></tbody></table></div>
+<h2 id="tabactivated"><code>tabActivated</code></h2>
+<p>切換了分頁。屬性：<code>tab</code>。</p>
+<h2 id="tabtransferred"><code>tabTransferred</code></h2>
+<p>分頁<a href="/docs/types/#分頁">交給任務</a>了。屬性：<code>tab</code>。</p>
+<h2 id="tabclosed"><code>tabClosed</code></h2>
+<p>分頁關了。</p>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>tab</code></td><td><a href="/docs/browser/#tab"><code>Tab</code></a></td><td></td></tr><tr><td><code>by</code></td><td><code>'user' | 'page' | 'plugin' | 'task'</code></td><td></td></tr></tbody></table></div>
+<h2 id="navigation"><code>navigation</code></h2>
+<p>分頁換頁。</p>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>tab</code></td><td><a href="/docs/browser/#tab"><code>Tab</code></a></td><td></td></tr><tr><td><code>state</code></td><td><code>'committed' | 'finished' | 'failed'</code></td><td></td></tr><tr><td><code>error</code></td><td><code>string</code></td><td><code>failed</code> 時才有</td></tr></tbody></table></div>
+<h2 id="toolbar"><code>toolbar</code></h2>
+<p>按了沒有面板的<a href="/docs/manifest/#browser">工具列按鈕</a>。</p>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>button</code></td><td><code>string</code></td><td>按鈕的 id</td></tr><tr><td><code>tab</code></td><td><code>Tab | null</code></td><td>目前的分頁</td></tr></tbody></table></div>
+<h2 id="menu"><code>menu</code></h2>
+<p>按了長按連結選單裡<a href="/docs/permissions/#web">自己的項目</a>。</p>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>item</code></td><td><code>string</code></td><td>項目的 id</td></tr><tr><td><code>url</code></td><td><code>string</code></td><td>連結</td></tr><tr><td><code>tab</code></td><td><a href="/docs/browser/#tab"><code>Tab</code></a></td><td></td></tr></tbody></table></div>
+<h2 id="message"><code>message</code></h2>
+<p><a href="/docs/scripts/">腳本</a>呼叫了 <a href="/docs/scripts/#hostpost"><code>host.post()</code></a>。</p>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>data</code></td><td><code>any</code></td><td></td></tr><tr><td><code>url</code></td><td><code>string | null</code></td><td>網頁或 iframe 的網址</td></tr><tr><td><code>mainFrame</code></td><td><code>boolean</code></td><td></td></tr><tr><td><code>tab</code></td><td><a href="/docs/browser/#tab"><code>Tab</code></a></td><td></td></tr></tbody></table></div>
+<h2 id="download"><code>download</code></h2>
+<p>網頁要打開或下載一個回應。<a href="/docs/permissions/#web"><code>web.downloads</code></a> 設成 <code>event</code> 時才送。</p>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>ref</code></td><td><code>string</code></td><td><a href="/docs/types/#代號">代號</a></td></tr><tr><td><code>asked</code></td><td><code>boolean</code></td><td>使用者或網頁明說要下載</td></tr><tr><td><code>by</code></td><td><code>'page' | 'user'</code></td><td></td></tr><tr><td><code>url</code>、<code>method</code></td><td><code>string</code></td><td></td></tr><tr><td><code>content</code></td><td><code>'http' | 'blob' | 'data' | 'other'</code></td><td></td></tr><tr><td><code>response</code></td><td><code>object</code></td><td><code>status</code>、<code>name</code>、<code>type</code>、<code>size</code>、<code>attachment</code>（標明是附件）、<code>canShow</code>（瀏覽器能顯示）</td></tr><tr><td><code>can</code></td><td><code>object</code></td><td><code>reissue</code>（能重新送出）、<code>resume</code>（能續傳）、<code>background</code>（能在背景下載）</td></tr><tr><td><code>tab</code></td><td><a href="/docs/browser/#tab"><code>Tab</code></a></td><td></td></tr></tbody></table></div>
+<p>用 <code>ref</code> 呼叫 <a href="/docs/tasks/#create"><code>tasks.create</code></a> 就下載；沒有呼叫，網頁照常打開。網頁在等，5 秒內沒有回答就照 <code>on</code> 的規則，代號也失效。</p>
+<pre><code class="language-js">indium.on('download', async (e) =&gt; {
+  const { attachment, canShow, type } = e.response;
+  if (e.asked || attachment || !canShow || type === 'application/pdf') {
+    await indium.tasks.create({ files: [{ ref: e.ref }] });
+  }
+});
+</code></pre>
+<h2 id="sniff"><code>sniff</code></h2>
+<p>找到影片或聲音。<a href="/docs/permissions/#web"><code>web.sniff</code></a> 有宣告的才送。</p>
+<p>屬性是 <a href="/docs/browser/#foundmedia"><code>FoundMedia</code></a> 的，加上 <code>tab</code>。</p>
+<pre><code class="language-js">indium.on('sniff', async (e) =&gt; {
+  const found = await e.tab.requests();
+  await indium.browser.setBadge('media', found.length);
+});
+</code></pre>
+<h2 id="mediasource"><code>mediaSource</code></h2>
+<p><a href="/docs/browser/#record">錄製</a>打開時，網頁要用 MSE 播放。</p>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>ref</code></td><td><code>string</code></td><td><a href="/docs/types/#代號">代號</a></td></tr><tr><td><code>title</code></td><td><code>string</code></td><td></td></tr><tr><td><code>url</code></td><td><code>string | null</code></td><td></td></tr><tr><td><code>tab</code></td><td><a href="/docs/browser/#tab"><code>Tab</code></a></td><td></td></tr></tbody></table></div>
+<p>用 <code>ref</code> 呼叫 <code>tasks.create</code> 就開始錄，分頁<a href="/docs/types/#分頁">變成任務的</a>。影片會等使用者回答；取消就照原本的方式播。錄製中不要換頁。</p>
+<pre><code class="language-js">indium.on('mediaSource', async (e) =&gt; {
+  await indium.tasks.create({ name: e.title, files: [{ ref: e.ref }] });
+});
+</code></pre>
+<h2 id="page"><code>page</code></h2>
+<p>UI 用 <a href="/docs/web/"><code>indium.web</code></a> 開的網頁有消息。屬性和 <a href="/docs/web/#pageevent"><code>PageEvent</code></a> 一樣，事件的種類在 <code>type</code>。</p>
+<h2 id="task"><code>task</code></h2>
+<p>這個插件的任務換了狀態，或被刪掉。進度不會送。</p>
+<p>屬性：<code>task</code>（<a href="/docs/tasks/#tasksummary"><code>TaskSummary</code></a>）。</p>
+<h2 id="settings"><code>settings</code></h2>
+<p>使用者存了設定。</p>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>settings</code></td><td><code>object</code></td><td>新的值，和 <code>indium.settings</code> 一樣</td></tr><tr><td><code>changed</code></td><td><code>string[]</code></td><td>改了的名稱</td></tr></tbody></table></div>
+<pre><code class="language-js">indium.on('settings', ({ settings, changed }) =&gt; {
+  if (changed.includes('quality')) indium.log(settings.quality);
+});
+</code></pre><p class="next"><a href="/docs/browser/">← <code>indium.browser</code></a><a href="/docs/engine/"><code>indium.engine</code> →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#tabcreated">tabCreated</a></li><li><a href="#tabactivated">tabActivated</a></li><li><a href="#tabtransferred">tabTransferred</a></li><li><a href="#tabclosed">tabClosed</a></li><li><a href="#navigation">navigation</a></li><li><a href="#toolbar">toolbar</a></li><li><a href="#menu">menu</a></li><li><a href="#message">message</a></li><li><a href="#download">download</a></li><li><a href="#sniff">sniff</a></li><li><a href="#mediasource">mediaSource</a></li><li><a href="#page">page</a></li><li><a href="#task">task</a></li><li><a href="#settings">settings</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/support/">支援</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/docs/">文件</a>
+    <a href="/store/">插件目錄</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium 是自由軟體，以 GNU GPL 第 3 版授權。iPhone、iPad、App Store 是 Apple Inc. 的商標。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

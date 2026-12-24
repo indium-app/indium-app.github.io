@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Linux 程式・Indium</title>
-<meta name="description" content="把一個 arm64 的 Linux 程式放進插件，Indium 在自己的容器裡跑它，用本機連線溝通。">
-<meta property="og:title" content="Linux 程式・Indium">
-<meta property="og:description" content="把一個 arm64 的 Linux 程式放進插件，Indium 在自己的容器裡跑它，用本機連線溝通。">
+<title>Linux・Indium</title>
+<meta name="description" content="Linux 程式寫的守護進程：環境變數、通訊格式、防火牆。">
+<meta property="og:title" content="Linux・Indium">
+<meta property="og:description" content="Linux 程式寫的守護進程：環境變數、通訊格式、防火牆。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/linux/">
 <link rel="canonical" href="https://indium-app.github.io/docs/linux/">
@@ -26,42 +26,50 @@
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
 </header>
-<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><h2>開始</h2><ul><li><a href="/docs/">開始</a></li><li><a href="/docs/manifest/">plugin.json</a></li></ul><h2>做一個插件</h2><ul><li><a href="/docs/resolve/">解析連結</a></li><li><a href="/docs/ui/">操作畫面</a></li><li><a href="/docs/browser/">瀏覽器</a></li><li><a href="/docs/engine/">自己的引擎</a></li><li><a href="/docs/login/">登入</a></li></ul><h2>進階</h2><ul><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/" aria-current=page>Linux 程式</a></li><li><a href="/docs/compat/">Gopeed 和使用者腳本</a></li></ul><h2>參考</h2><ul><li><a href="/docs/api/">JavaScript API</a></li><li><a href="/docs/permissions/">權限</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="linux-程式">Linux 程式</h1>
-<p>守護進程也可以是一個真的 Linux 程式。Indium 在 App 裡模擬一個 arm64 的 Linux，讓它在自己的容器裡跑。</p>
-<p>適合把現成的工具包進來。它是模擬的，所以比較慢，而且 <strong>App 要開著才會跑</strong>；能用 <a href="/docs/engine/">JS</a> 或 <a href="/docs/wasm/">WASM</a> 做的就不要用它。</p>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/" aria-current=page>Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="linux">Linux</h1>
+<div class="table"><table><tbody><tr><td>可用</td><td><a href="/docs/daemon/">守護進程</a></td></tr><tr><td>宣告</td><td><a href="/docs/manifest/#runtime"><code>runtime.env: "linux"</code></a></td></tr><tr><td>程式</td><td><code>linux/arm64</code>。Go：<code>CGO_ENABLED=0 GOOS=linux GOARCH=arm64</code></td></tr><tr><td>背景</td><td>App 要開著</td></tr></tbody></table></div>
+<p>Indium 在 App 裡模擬 arm64 的 Linux，每個插件一個容器。比 JS 和 WASM 慢。</p>
 <pre><code class="language-json">"type": "daemon",
-"accepts": { "schemes": ["mfetch"] },
 "runtime": {
   "env": "linux",
+  "accepts": { "schemes": ["mfetch"] },
   "image": "alpine:3.22.8",
   "overlay": "overlay.zip",
   "init": "/opt/my-tool/daemon",
   "args": [],
   "port": 7310,
   "ui": { "serve": "runtime", "start": "/" },
+  "parameters": ["firewall"],
   "permissions": { "network": ["*"], "sockets": ["tcp"] }
 }
 </code></pre>
-<div class="table"><table><thead><tr><th>欄位</th><th>說明</th></tr></thead><tbody><tr><td><code>image</code></td><td>基底映像。目前只有 <code>alpine:3.22.8</code>，第一次用到時下載（約 4 MB）</td></tr><tr><td><code>overlay</code></td><td>插件包裡的 zip、tar 或 tar.gz，蓋在映像上面。你的程式放在這裡，記得給執行權限</td></tr><tr><td><code>init</code>、<code>args</code></td><td>要跑的程式和參數，以 root 執行</td></tr><tr><td><code>port</code></td><td>你的程式聽的埠，只在容器裡看得到</td></tr><tr><td><code>ui</code></td><td><code>serve: "runtime"</code> 表示畫面也由你的程式回答</td></tr></tbody></table></div>
-<p>程式要是 <code>linux/arm64</code>，靜態連結最省事。Go 用 <code>CGO_ENABLED=0 GOOS=linux GOARCH=arm64</code>。</p>
-<h2 id="環境">環境</h2>
-<div class="table"><table><thead><tr><th>路徑或變數</th><th>內容</th></tr></thead><tbody><tr><td><code>INDIUM_PORT</code>、<code>INDIUM_TOKEN</code></td><td>要聽的埠，和確認對方是 Indium 的密碼</td></tr><tr><td><code>INDIUM_DATA</code>（<code>/indium/data</code>）</td><td>插件自己的資料夾，會留著</td></tr><tr><td><code>INDIUM_TASKS</code>（<code>/indium/tasks</code>）</td><td>每個在跑的任務是裡面的 <code>&lt;任務 id&gt;</code> 資料夾，檔案寫在這裡</td></tr></tbody></table></div>
-<p>其他寫進容器的東西，會留到插件更新為止。</p>
-<h2 id="溝通">溝通</h2>
-<p>你的程式聽 <code>127.0.0.1:$INDIUM_PORT</code>，60 秒內要準備好。Indium 連上來，每行一個 JSON：</p>
-<ol><li><p>第一行是 <code>{ "type": "hello", "token": "…" }</code>。<strong><code>token</code> 和 <code>INDIUM_TOKEN</code> 不一樣就斷線。</strong></p></li><li><p>之後 Indium 送來：</p>
-<div class="table"><table><thead><tr><th><code>type</code></th><th>內容</th></tr></thead><tbody><tr><td><code>tasks</code></td><td><code>tasks</code>：已經有的任務</td></tr><tr><td><code>event</code></td><td><code>event</code> 是 <code>start</code>、<code>update</code>、<code>stop</code> 或 <code>transfer</code>，<code>payload</code> 是內容，和 <a href="/docs/engine/#事件">JS 引擎</a>一樣多一個 <code>task</code>；<code>start</code> 還有 <code>folder</code></td></tr><tr><td><code>call</code></td><td><code>id</code>、<code>method</code>、<code>params</code>，要用同一個 <code>id</code> 回答。<code>add</code> 是新的連結（<code>params.input</code>、<code>params.options</code>）；<code>request</code> 是畫面的請求</td></tr></tbody></table></div></li><li><p>你的程式送出：</p>
-<pre><code class="language-json">{ "type": "reply", "id": 1, "result": { "name": "…", "files": [ { "name": "a.iso", "size": 100 } ] } }
-{ "type": "reply", "id": 2, "error": "找不到檔案" }
-{ "type": "op", "op": "progress", "args": { "task": "…", "received": 10, "expected": 100 } }
-{ "type": "op", "op": "files", "args": { "task": "…", "files": [ { "path": "a.iso", "size": 100, "received": 100 } ] } }
+<p>完整的例子是 <code>Samples/indium-plugin-linux-fetch</code>。</p>
+<h2 id="環境變數">環境變數</h2>
+<div class="table"><table><tbody><tr><td><code>INDIUM_PORT</code></td><td>要聽的埠，就是 <code>runtime.port</code></td></tr><tr><td><code>INDIUM_TOKEN</code></td><td>確認對方是 Indium 的密碼</td></tr><tr><td><code>INDIUM_DATA</code></td><td><code>/indium/data</code>，插件的資料夾，會留著</td></tr><tr><td><code>INDIUM_TASKS</code></td><td><code>/indium/tasks</code>，在跑的任務各有一個 <code>&lt;任務 id&gt;</code> 資料夾</td></tr></tbody></table></div>
+<p>其他地方寫的東西留到插件更新為止。</p>
+<h2 id="連線">連線</h2>
+<p>聽 <code>127.0.0.1:$INDIUM_PORT</code>，60 秒內要接受連線。每行一個 JSON，一行最多 32 MB。</p>
+<ul><li>埠和整台裝置共用：別的 App 也連得到，所以一定要檢查 <code>token</code>；別的插件用同一個埠會衝突，請挑少見的。</li><li>要結束時斷線，同時送 <code>SIGTERM</code>，5 秒後強制結束。App 進背景時，<code>stop</code> 之後馬上斷線。</li></ul>
+<h2 id="收到的訊息">收到的訊息</h2>
+<div class="table"><table><thead><tr><th><code>type</code></th><th>內容</th></tr></thead><tbody><tr><td><code>hello</code></td><td>第一行：<code>token</code>、<code>languages</code>、<code>language</code>、<code>texts</code>。<strong><code>token</code> 和 <code>INDIUM_TOKEN</code> 不同就斷線</strong></td></tr><tr><td><code>settings</code></td><td><a href="/docs/events/#settings"><code>settings</code>、<code>changed</code></a>。<code>hello</code> 之後送一次，使用者存設定時再送</td></tr><tr><td><code>tasks</code></td><td><code>tasks</code>，和 <a href="/docs/daemon/#ontasks"><code>onTasks</code></a> 一樣</td></tr><tr><td><code>event</code></td><td><code>event</code>：<code>start</code>、<code>update</code>、<code>priority</code>、<code>stop</code>、<code>child</code>、<code>page</code>。<code>payload</code> 和 <a href="/docs/engine/"><code>indium.engine</code></a> 的一樣；<code>start</code> 多了 <code>folder</code>（任務資料夾）和 <code>mark</code>，<code>update</code> 沒有 <code>files</code></td></tr><tr><td><code>call</code></td><td><code>id</code>、<code>method</code>、<code>params</code>。<code>add</code> 是 <a href="/docs/engine/#onadd"><code>onAdd</code></a>：<code>request</code>、<code>options</code>；<code>request</code> 是 <a href="/docs/operation/#onrequest"><code>onRequest</code></a>。都要用 <code>reply</code> 回答</td></tr><tr><td><code>reply</code></td><td><code>call</code> 的答案：<code>id</code>，<code>result</code> 或 <code>error</code></td></tr></tbody></table></div>
+<h2 id="送出的訊息">送出的訊息</h2>
+<div class="table"><table><thead><tr><th><code>type</code></th><th>其他屬性</th></tr></thead><tbody><tr><td><code>op</code></td><td><code>op</code>：<a href="/docs/report/">回報</a>的名稱；<code>args</code>：它的屬性，加上 <code>task</code></td></tr><tr><td><code>reply</code></td><td><code>id</code>，<code>result</code> 或 <code>error</code></td></tr><tr><td><code>call</code></td><td><code>id</code>；<code>method</code>：<code>create</code>、<code>child</code>、<code>web</code>、<code>handle</code>、<code>prompt</code>；<code>params</code>：和 <a href="/docs/wasm/#送出的要求">WASM 的要求</a>一樣，加上 <code>task</code>。<code>add</code> 時沒有 <code>task</code></td></tr><tr><td><code>log</code></td><td><code>level</code>、<code>message</code></td></tr></tbody></table></div>
+<p>沒有 <a href="/docs/tasks/"><code>indium.tasks</code></a>。</p>
+<pre><code class="language-json">{ "type": "op", "op": "progress", "args": { "task": "…", "received": 10, "expected": 100 } }
 { "type": "op", "op": "state", "args": { "task": "…", "state": "completed" } }
+{ "type": "reply", "id": 1, "result": { "files": [ { "name": "a.iso", "size": 100 } ] } }
+{ "type": "reply", "id": 1, "result": true }
+{ "type": "reply", "id": 2, "error": "找不到檔案" }
+{ "type": "call", "id": 7, "method": "create", "params": { "task": "…", "files": [ { "name": "a.iso", "request": "https://…" } ] } }
+{ "type": "call", "id": 8, "method": "handle", "params": { "task": "…", "handle": "f_1a2b3c4d", "method": "read", "offset": 0, "length": 65536 } }
 { "type": "log", "level": "info", "message": "…" }
-</code></pre></li></ol>
-<p><code>Samples/indium-plugin-linux-fetch</code> 是完整的 Go 範例，大約 500 行。</p>
+</code></pre>
 <h2 id="防火牆">防火牆</h2>
-<ul><li>容器裡自己連自己（127.0.0.1）都可以。</li><li>連到外面要 <code>network</code> 有 <code>"*"</code>，而且 <code>sockets</code> 有 <code>tcp</code> 或 <code>udp</code>。這裡看不到網域名稱，所以<strong>不能只開放某幾個網站</strong>，審查會比較嚴。</li><li>要讓別的裝置連進來，<code>sockets</code> 還要有 <code>listen</code>。</li><li>送往 5353（mDNS）的封包會擋下來。完整版可以在設定關掉這條。</li></ul>
-<p>程式和 GPL 的關係：你的程式是獨立的，用什麼授權都可以。但插件包裡如果有別人的 GPL 程式，還是要照它的授權提供原始碼。</p><p class="next"><a href="/docs/wasm/">← WASM</a><a href="/docs/compat/">Gopeed 和使用者腳本 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#環境">環境</a></li><li><a href="#溝通">溝通</a></li><li><a href="#防火牆">防火牆</a></li></ul></aside></div>
+<ul><li>容器裡自己連自己都可以。其他的要宣告 <code>sockets</code>：<code>tcp</code>、<code>udp</code>；要讓別的裝置連進來，還要 <code>listen</code>。</li><li>被擋的網域查不到，被擋的位址連線時得到 <code>EPERM</code>。</li><li><a href="/docs/daemon/#任務的防火牆">任務的防火牆</a>由程式遵守：替任務開的每個 socket，連線前標上 <code>start</code> 給的 <code>mark</code>，Indium 就照那個任務的規則擋。做不到的要自己照 <code>descriptor.firewall</code> 擋。</li></ul>
+<pre><code class="language-c">setsockopt(fd, SOL_SOCKET, SO_MARK, &amp;mark, sizeof mark);
+</code></pre>
+<h2 id="授權">授權</h2>
+<p>程式是獨立的，可以用任何授權。插件包裡別人的 GPL 程式，照它的授權提供原始碼。</p><p class="next"><a href="/docs/wasm/">← WASM</a><a href="/docs/gopeed/">Gopeed 擴充 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#環境變數">環境變數</a></li><li><a href="#連線">連線</a></li><li><a href="#收到的訊息">收到的訊息</a></li><li><a href="#送出的訊息">送出的訊息</a></li><li><a href="#防火牆">防火牆</a></li><li><a href="#授權">授權</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

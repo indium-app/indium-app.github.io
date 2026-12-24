@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>plugin.json・Indium</title>
-<meta name="description" content="plugin.json 的每一個欄位：插件的種類、認得的連結、各區的程式、設定欄位。">
+<meta name="description" content="plugin.json 的全部欄位。">
 <meta property="og:title" content="plugin.json・Indium">
-<meta property="og:description" content="plugin.json 的每一個欄位：插件的種類、認得的連結、各區的程式、設定欄位。">
+<meta property="og:description" content="plugin.json 的全部欄位。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/manifest/">
 <link rel="canonical" href="https://indium-app.github.io/docs/manifest/">
@@ -26,37 +26,57 @@
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
 </header>
-<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><h2>開始</h2><ul><li><a href="/docs/">開始</a></li><li><a href="/docs/manifest/" aria-current=page>plugin.json</a></li></ul><h2>做一個插件</h2><ul><li><a href="/docs/resolve/">解析連結</a></li><li><a href="/docs/ui/">操作畫面</a></li><li><a href="/docs/browser/">瀏覽器</a></li><li><a href="/docs/engine/">自己的引擎</a></li><li><a href="/docs/login/">登入</a></li></ul><h2>進階</h2><ul><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux 程式</a></li><li><a href="/docs/compat/">Gopeed 和使用者腳本</a></li></ul><h2>參考</h2><ul><li><a href="/docs/api/">JavaScript API</a></li><li><a href="/docs/permissions/">權限</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="pluginjson">plugin.json</h1>
-<p>每個插件的最上層都有這個檔案。不認得的欄位會被忽略。</p>
-<h2 id="基本資料">基本資料</h2>
-<div class="table"><table><thead><tr><th>欄位</th><th>必填</th><th>說明</th></tr></thead><tbody><tr><td><code>id</code></td><td>是</td><td>1–64 個小寫英文、數字、<code>.</code>、<code>_</code>、<code>-</code>。上架後不能改</td></tr><tr><td><code>name</code></td><td>是</td><td>顯示的名稱</td></tr><tr><td><code>version</code></td><td>是</td><td>用點分隔的數字，例如 <code>1.2.0</code>。更新要比舊的大</td></tr><tr><td><code>type</code></td><td></td><td><code>task</code>（預設）、<code>daemon</code> 或 <code>script</code></td></tr><tr><td><code>author</code>、<code>summary</code></td><td></td><td>作者和一行說明</td></tr><tr><td><code>description</code></td><td></td><td>比較長的說明，顯示在插件目錄的網頁上</td></tr><tr><td><code>homepage</code></td><td></td><td>https 網址</td></tr><tr><td><code>icon</code></td><td></td><td>插件資料夾裡的圖檔</td></tr><tr><td><code>minAppVersion</code></td><td></td><td>需要的最低 App 版本</td></tr></tbody></table></div>
-<h2 id="三種插件">三種插件</h2>
-<div class="table"><table><thead><tr><th><code>type</code></th><th>程式放在哪裡</th><th>什麼時候跑</th></tr></thead><tbody><tr><td><code>task</code></td><td><code>operation</code>（操作區）和 <code>engine</code>（引擎區），兩個都可以省略</td><td>操作區在有人用到時才跑；引擎區每個任務一份，任務結束就結束</td></tr><tr><td><code>daemon</code></td><td><code>runtime</code></td><td>整個插件一份，有事做時才跑。見<a href="/docs/daemon/">守護進程</a></td></tr><tr><td><code>script</code></td><td><code>operation.scripts</code></td><td>跑在別的插件的瀏覽器裡。見<a href="/docs/compat/#使用者腳本">使用者腳本</a></td></tr></tbody></table></div>
-<p>大部分的插件是 <code>task</code>。分成兩區的原因：操作區碰得到使用者（畫面、登入），引擎區只管把檔案抓下來，兩邊的權限分開給。</p>
-<h2 id="accepts認得哪些輸入"><code>accepts</code>：認得哪些輸入</h2>
-<pre><code class="language-json">"accepts": {
-  "urls": ["*://photos.example/album/*", "*://*.photos.example/set/*"],
-  "extensions": ["torrent"],
-  "schemes": ["ipfs"]
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/" aria-current=page>欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="pluginjson"><code>plugin.json</code></h1>
+<p>放在插件資料夾的最上層。不認得的欄位會被忽略；型別不對的不能安裝。</p>
+<div class="table"><table><thead><tr><th>欄位</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string</code></td><td>必填。1–64 個小寫英文、數字、<code>.</code>、<code>_</code>、<code>-</code>，開頭是英文或數字。上架後不能改</td></tr><tr><td><code>name</code></td><td><code>string</code></td><td>必填</td></tr><tr><td><code>version</code></td><td><code>string</code></td><td>必填。用點分隔的數字，例如 <code>1.2.0</code></td></tr><tr><td><code>type</code></td><td><code>string</code></td><td><a href="#type"><code>task</code>（預設）、<code>daemon</code>、<code>script</code></a></td></tr><tr><td><code>author</code>、<code>summary</code>、<code>description</code></td><td><code>string</code></td><td>作者、一行說明、插件目錄上的長說明</td></tr><tr><td><code>homepage</code></td><td><code>string</code></td><td>https 網址</td></tr><tr><td><code>icon</code></td><td><code>string</code></td><td>插件裡的圖檔</td></tr><tr><td><code>minAppVersion</code></td><td><code>string</code></td><td>需要的 App 版本，插件目錄會看</td></tr><tr><td><code>operation</code></td><td><a href="#operation"><code>Operation</code></a></td><td>UI</td></tr><tr><td><code>engine</code></td><td><a href="#engine"><code>Engine</code></a></td><td>Task</td></tr><tr><td><code>runtime</code></td><td><a href="#runtime"><code>Runtime</code></a></td><td>守護進程</td></tr><tr><td><code>settings</code>、<code>taskOptions</code>、<code>taskInfo</code></td><td><a href="/docs/settings/#field"><code>Field[]</code></a></td><td><a href="/docs/settings/#位置">欄位</a></td></tr><tr><td><code>accounts</code></td><td><a href="/docs/accounts/#accounts"><code>Account[]</code></a></td><td>登入的網站</td></tr><tr><td><code>language</code>、<code>defaultLanguage</code>、<code>locales</code></td><td></td><td><a href="/docs/locales/">多語言</a></td></tr><tr><td><code>compat</code></td><td><code>string</code></td><td>移植的插件：<code>gopeed@2</code>、<code>userscript@1</code></td></tr></tbody></table></div>
+<h2 id="type"><code>type</code></h2>
+<div class="table"><table><thead><tr><th>值</th><th>用到的區</th></tr></thead><tbody><tr><td><code>task</code></td><td><code>operation</code>、<code>engine</code>，可以只寫一個</td></tr><tr><td><code>daemon</code></td><td><code>runtime</code></td></tr><tr><td><code>script</code></td><td><code>operation.scripts</code>，<a href="/docs/scripts/#附加腳本">附加到別人的瀏覽器</a></td></tr></tbody></table></div>
+<h2 id="accepts"><code>accepts</code></h2>
+<p><a href="#engine"><code>engine</code></a> 和 <a href="#runtime"><code>runtime</code></a> 的欄位：使用者貼上哪些連結時，<a href="/docs/engine/#onadd">問這個插件</a>。</p>
+<div class="table"><table><thead><tr><th>欄位</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>urls</code></td><td><code>string[]</code></td><td><a href="#網址的樣式">網址的樣式</a></td></tr><tr><td><code>extensions</code></td><td><code>string[]</code></td><td>路徑的副檔名，例如 <code>torrent</code></td></tr><tr><td><code>schemes</code></td><td><code>string[]</code></td><td>自己的協定，例如 <code>ipfs</code></td></tr></tbody></table></div>
+<p>好幾個插件都認得時，<code>urls</code> 先，再來 <code>extensions</code>，最後 <code>schemes</code>；一樣的內建的先，再照來源和資料夾的名稱。</p>
+<pre><code class="language-json">"engine": {
+  "accepts": {
+    "urls": ["*://photos.example/album/*"],
+    "extensions": ["torrent"],
+    "schemes": ["ipfs"]
+  }
 }
 </code></pre>
-<ul><li><code>urls</code>：<code>&lt;scheme&gt;://&lt;主機&gt;&lt;路徑&gt;</code>。scheme 的 <code>*</code> 是 http 和 https；主機的 <code>*.photos.example</code> 包含 <code>photos.example</code> 自己；路徑的 <code>*</code> 是任何文字。<strong>只比路徑，不看 <code>?</code> 後面</strong>，所以 <code>/watch/*</code> 也認得 <code>/watch?v=1</code>。</li><li><code>extensions</code>：路徑的副檔名，不含點。</li><li><code>schemes</code>：自己的協定。</li></ul>
-<p>有好幾個插件都認得時，先問 <code>urls</code> 符合的，再問 <code>extensions</code>，最後 <code>schemes</code>。前一個沒有結果就問下一個。</p>
-<h2 id="一區的欄位">一區的欄位</h2>
-<p><code>operation</code>、<code>engine</code>、<code>runtime</code> 用同樣的格式：</p>
-<div class="table"><table><thead><tr><th>欄位</th><th>用在</th><th>說明</th></tr></thead><tbody><tr><td><code>env</code></td><td>全部</td><td><code>js</code>（預設）、<code>wasm</code>、<code>linux</code>；操作區只有網頁、沒有程式時寫 <code>web</code></td></tr><tr><td><code>entry</code></td><td>全部</td><td>程式的檔名</td></tr><tr><td><code>permissions</code></td><td>全部</td><td>這一區能做的事，見<a href="/docs/permissions/">權限</a></td></tr><tr><td><code>pages</code></td><td>操作區、守護進程</td><td>自己的畫面，見<a href="/docs/ui/">操作畫面</a></td></tr><tr><td><code>browser</code>、<code>scripts</code></td><td>操作區</td><td>瀏覽器和放進網頁的程式，見<a href="/docs/browser/">瀏覽器</a></td></tr><tr><td><code>accepts</code></td><td>引擎區</td><td>除了自己的插件交來的，還能下載哪些請求</td></tr><tr><td><code>image</code>、<code>overlay</code>、<code>init</code>、<code>args</code>、<code>port</code>、<code>ui</code></td><td>守護進程</td><td>Linux 程式用的，見 <a href="/docs/linux/">Linux 程式</a></td></tr></tbody></table></div>
-<h2 id="要使用者填的欄位">要使用者填的欄位</h2>
-<p>同樣的格式，放在不同的地方就出現在不同的畫面：</p>
-<div class="table"><table><thead><tr><th>欄位</th><th>出現在</th><th>程式從哪裡讀</th></tr></thead><tbody><tr><td><code>settings</code></td><td>插件的設定頁</td><td><code>indium.settings.名稱</code></td></tr><tr><td><code>newTask</code></td><td>新增下載視窗（使用者選了這個插件時）</td><td><code>onResolve</code> 的第二個參數</td></tr><tr><td><code>taskOptions</code></td><td>這個引擎的任務詳細頁</td><td><code>start.descriptor.options</code> 和 <code>onUpdate</code></td></tr><tr><td><code>taskInfo</code></td><td>任務詳細頁，只能看</td><td>引擎用 <code>indium.progress({ info })</code> 填</td></tr></tbody></table></div>
-<pre><code class="language-json">"settings": [
-  { "name": "quality", "title": "畫質", "type": "select", "value": "1080",
-    "options": [ { "label": "1080p", "value": "1080" }, { "label": "720p", "value": "720" } ] },
-  { "name": "token", "title": "API 金鑰", "type": "secret", "required": true,
-    "description": "在網站的帳號頁面產生" }
-]
+<h3 id="網址的樣式">網址的樣式</h3>
+<p><code>&lt;scheme&gt;://&lt;主機&gt;&lt;路徑&gt;</code></p>
+<ul><li>scheme 的 <code>*</code> 是 http 和 https。</li><li><code>*.photos.example</code> 包含 <code>photos.example</code>，<code>*</code> 是全部的主機。</li><li>路徑的 <code>*</code> 是任何文字。只比路徑，不比 <code>?</code> 後面。</li></ul>
+<h2 id="operation"><code>operation</code></h2>
+<p>UI。</p>
+<div class="table"><table><thead><tr><th>欄位</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>env</code></td><td><code>'js' | 'web'</code></td><td><code>web</code> 是沒有程式。預設 <code>js</code></td></tr><tr><td><code>entry</code></td><td><code>string</code></td><td>程式的檔名</td></tr><tr><td><code>permissions</code></td><td><a href="/docs/permissions/"><code>Permissions</code></a></td><td></td></tr><tr><td><code>pages</code></td><td><a href="#page"><code>Page[]</code></a></td><td>畫面，第一個是主畫面</td></tr><tr><td><code>browser</code></td><td><a href="#browser"><code>Browser</code></a></td><td>瀏覽器</td></tr><tr><td><code>scripts</code></td><td><a href="/docs/scripts/#pagescript"><code>PageScript[]</code></a></td><td>網頁腳本</td></tr></tbody></table></div>
+<h3 id="page"><code>Page</code></h3>
+<div class="table"><table><thead><tr><th>欄位</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>id</code>、<code>title</code></td><td><code>string</code></td><td></td></tr><tr><td><code>entry</code></td><td><code>string</code></td><td>插件裡的 HTML。用 <a href="/docs/operation/#onrequest"><code>/api/…</code></a> 找程式</td></tr><tr><td><code>url</code></td><td><code>string</code></td><td>一個網站，代替 <code>entry</code>。沒有網址列和分頁。只有 <code>operation</code> 可以用，不能和 <code>browser</code> 一起寫</td></tr></tbody></table></div>
+<p><code>url</code> 的畫面，下載、腳本、<a href="/docs/events/">事件</a>都和瀏覽器一樣。連到 <code>web.navigate</code> 以外的網站時，問使用者要不要用系統的瀏覽器打開。</p>
+<pre><code class="language-json">"operation": {
+  "env": "web",
+  "pages": [ { "id": "main", "title": "相簿", "url": "https://photos.example/" } ],
+  "permissions": { "web": { "navigate": ["*.photos.example"] } }
+}
 </code></pre>
-<div class="table"><table><thead><tr><th><code>type</code></th><th>畫面</th></tr></thead><tbody><tr><td><code>string</code></td><td>文字；有 <code>options</code> 時是選單</td></tr><tr><td><code>number</code>、<code>boolean</code>、<code>select</code></td><td>數字、開關、選單</td></tr><tr><td><code>secret</code></td><td>密碼欄，值存在系統的鑰匙圈</td></tr><tr><td><code>account</code></td><td>「登入」一列，<code>account</code> 寫帳號的 id，見<a href="/docs/login/">登入</a></td></tr><tr><td><code>action</code></td><td>按鈕，按了送 <code>true</code> 給引擎的 <code>onUpdate</code></td></tr></tbody></table></div>
-<p><code>value</code> 是預設值。<code>required</code> 的欄位沒填，插件會標「需要設定」。<code>advanced: true</code> 的欄位收在「顯示詳細資料」裡。</p><p class="next"><a href="/docs/">← 開始</a><a href="/docs/resolve/">解析連結 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#基本資料">基本資料</a></li><li><a href="#三種插件">三種插件</a></li><li><a href="#accepts認得哪些輸入">accepts：認得哪些輸入</a></li><li><a href="#一區的欄位">一區的欄位</a></li><li><a href="#要使用者填的欄位">要使用者填的欄位</a></li></ul></aside></div>
+<h3 id="browser"><code>Browser</code></h3>
+<div class="table"><table><thead><tr><th>欄位</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>title</code></td><td><code>string</code></td><td></td></tr><tr><td><code>home</code></td><td><code>string</code></td><td>新分頁打開的網頁</td></tr><tr><td><code>toolbar</code></td><td><code>object[]</code></td><td>按鈕：<code>id</code>、<code>icon</code>（SF Symbols 的名稱）、<code>title</code>、<code>panel</code>（插件裡的 HTML，從下面打開）。沒有 <code>panel</code> 就送 <a href="/docs/events/#toolbar"><code>toolbar</code></a> 事件</td></tr><tr><td><code>attach</code></td><td><code>object</code></td><td>開放別人的<a href="/docs/scripts/#附加腳本">附加腳本</a></td></tr></tbody></table></div>
+<h2 id="engine"><code>engine</code></h2>
+<p>Task。</p>
+<div class="table"><table><thead><tr><th>欄位</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>env</code></td><td><code>'js' | 'wasm'</code></td><td>預設 <code>js</code></td></tr><tr><td><code>entry</code></td><td><code>string</code></td><td>程式的檔名</td></tr><tr><td><code>permissions</code></td><td><a href="/docs/permissions/"><code>Permissions</code></a></td><td></td></tr><tr><td><code>accepts</code></td><td><a href="#accepts"><code>Accepts</code></a></td><td>認得的連結。不寫就只收自己的 UI 交來的，和使用者在新增下載視窗選的</td></tr><tr><td><code>parameters</code></td><td><a href="#parameters"><code>Parameter[]</code></a></td><td>一個任務要收什麼</td></tr><tr><td><code>newTask</code></td><td><a href="/docs/settings/#field"><code>Field[]</code></a></td><td>新增下載視窗的<a href="/docs/settings/#位置">欄位</a></td></tr></tbody></table></div>
+<h3 id="parameters"><code>parameters</code></h3>
+<p>一個任務收一個或幾個網址，<strong>或</strong>一個檔案，<strong>或</strong>一個分頁。</p>
+<div class="table"><table><thead><tr><th>值</th><th></th></tr></thead><tbody><tr><td><code>"url"</code></td><td>一個網址</td></tr><tr><td><code>"url[]"</code></td><td>可以有好幾個網址。使用者一次貼好幾行時，能合併成一個任務</td></tr><tr><td><code>"method"</code>、<code>"headers"</code>、<code>"cookie"</code>、<code>"body"</code></td><td>請求的其他部分</td></tr><tr><td><code>"proxy"</code>、<code>"fingerprint"</code>、<code>"skipVerify"</code></td><td>沒列時，填了這些的請求不會交給這個插件</td></tr><tr><td><code>{ "file": string[] }</code></td><td><a href="/docs/types/#pickedfile">使用者選的檔案</a>，寫副檔名，不含點</td></tr><tr><td><code>"webview"</code></td><td>瀏覽器<a href="/docs/types/#分頁">交來的分頁</a></td></tr><tr><td><code>"firewall"</code></td><td><a href="/docs/daemon/#任務的防火牆">任務的防火牆</a>。守護進程一定要有</td></tr></tbody></table></div>
+<ul><li>不寫是 <code>["url", "method", "headers", "cookie", "body"]</code>。</li><li>沒列的不會出現在新增下載視窗，也不會交給程式。</li><li>只寫 <code>file</code> 或 <code>webview</code> 時不收網址。</li><li>寫了別的名稱不能安裝。</li></ul>
+<pre><code class="language-json">"engine": {
+  "entry": "engine.js",
+  "parameters": ["url[]", "headers", "cookie", { "file": ["linklist"] }]
+}
+</code></pre>
+<h2 id="runtime"><code>runtime</code></h2>
+<p><a href="/docs/daemon/">守護進程</a>。</p>
+<div class="table"><table><thead><tr><th>欄位</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>env</code></td><td><code>'js' | 'linux'</code></td><td>預設 <code>js</code></td></tr><tr><td><code>entry</code></td><td><code>string</code></td><td>程式的檔名</td></tr><tr><td><code>permissions</code></td><td><a href="/docs/permissions/"><code>Permissions</code></a></td><td></td></tr><tr><td><code>accepts</code>、<code>parameters</code>、<code>newTask</code></td><td></td><td>和 <a href="#engine"><code>engine</code></a> 的一樣。<code>parameters</code> 一定要有 <code>firewall</code></td></tr><tr><td><code>pages</code></td><td><a href="#page"><code>Page[]</code></a></td><td>畫面</td></tr></tbody></table></div>
+<p><a href="/docs/linux/"><code>linux</code></a> 的欄位：</p>
+<div class="table"><table><thead><tr><th>欄位</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>image</code></td><td><code>string</code></td><td>目前只有 <code>alpine:3.22.8</code>，第一次用到時下載</td></tr><tr><td><code>overlay</code></td><td><code>string</code></td><td>插件裡的 zip，蓋在映像上面。程式放在這裡，要有執行權限</td></tr><tr><td><code>init</code>、<code>args</code></td><td><code>string</code>、<code>string[]</code></td><td>要跑的程式和參數</td></tr><tr><td><code>port</code></td><td><code>number</code></td><td>程式<a href="/docs/linux/#連線">聽的埠</a></td></tr><tr><td><code>ui</code></td><td><code>object</code></td><td><code>serve: "runtime"</code>：畫面也由程式回答；<code>start</code> 是第一頁</td></tr></tbody></table></div><p class="next"><a href="/docs/">← 概觀</a><a href="/docs/permissions/">權限和防火牆 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#type">type</a></li><li><a href="#accepts">accepts</a></li><li><a href="#operation">operation</a></li><li><a href="#engine">engine</a></li><li><a href="#runtime">runtime</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>
