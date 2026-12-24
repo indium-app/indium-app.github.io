@@ -1,6 +1,6 @@
 {
-  "expiresAt" : "2027-01-23T16:45:55Z",
-  "generatedAt" : "2026-12-24T16:45:55Z",
+  "expiresAt" : "2027-01-23T16:53:17Z",
+  "generatedAt" : "2026-12-24T16:53:17Z",
   "market" : {
     "homepage" : "https://github.com/indium-app/indium-app-website",
     "id" : "official",
@@ -68,8 +68,108 @@
       },
       "summary" : "瀏覽網頁時找出影片和音訊（HLS、DASH、MP4 等），點一下就加入下載。網頁上的下載連結也直接交給背景下載。",
       "version" : "0.1.0"
+    },
+    {
+      "author" : "Indium",
+      "bundle" : {
+        "sha256" : "2c2b4dfda603f1543910a1b16ae3baf1a3481908ce3fc3e85fbe56f022f0a455",
+        "size" : 25600,
+        "urls" : [
+          "https://github.com/indium-app/indium-app-website/releases/download/store-webdownload-0.4.0/2c2b4dfda603f1543910a1b16ae3baf1a3481908ce3fc3e85fbe56f022f0a455.tar"
+        ]
+      },
+      "envs" : [
+        "js"
+      ],
+      "icon" : "icons/3456200d5e4b62044f8748750a5062369f6bfdf5c19b1f881ba4489508fbc740.png",
+      "id" : "webdownload",
+      "language" : "en",
+      "locales" : {
+        "de" : {
+          "name" : "Web-Downloads",
+          "summary" : "Dateien von Webseiten laden"
+        },
+        "es" : {
+          "name" : "Descargas web",
+          "summary" : "Descarga archivos de páginas web"
+        },
+        "fr" : {
+          "name" : "Téléchargements web",
+          "summary" : "Télécharger les fichiers des pages web"
+        },
+        "it" : {
+          "name" : "Download dal web",
+          "summary" : "Scarica file dalle pagine web"
+        },
+        "ja" : {
+          "name" : "Webダウンロード",
+          "summary" : "Webページのファイルをダウンロード"
+        },
+        "ko" : {
+          "name" : "웹 다운로드",
+          "summary" : "웹 페이지의 파일 다운로드"
+        },
+        "pt-BR" : {
+          "name" : "Downloads da web",
+          "summary" : "Baixe arquivos de páginas da web"
+        },
+        "ru" : {
+          "name" : "Веб-загрузки",
+          "summary" : "Загрузка файлов с веб-страниц"
+        },
+        "zh-Hans" : {
+          "name" : "网页下载",
+          "summary" : "下载网页文件"
+        },
+        "zh-Hant" : {
+          "name" : "網頁下載",
+          "summary" : "下載網頁檔案"
+        }
+      },
+      "minAppVersion" : "0.4",
+      "name" : "Web Downloads",
+      "permissions" : {
+        "cookies" : "read",
+        "cookiesAdjustable" : true,
+        "engines" : [
+          "builtin/http",
+          "builtin/webobj"
+        ],
+        "network" : [
+
+        ],
+        "sockets" : [
+
+        ],
+        "storage" : false,
+        "tasks" : true,
+        "web" : {
+          "downloads" : {
+            "page" : "event",
+            "user" : "event"
+          },
+          "linkMenu" : [
+            "download"
+          ],
+          "navigate" : [
+            "*"
+          ]
+        }
+      },
+      "release" : {
+        "authorKey" : "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB7GexMWcvkp2f8GTvtlPYPjAqhfkamGDYKOlxRECBpa",
+        "commit" : "dHJlZSA5YjliYmY2N2Y1NzQ0NTU3Nzc0NWNkOWZmMmY0OGE3NjhlMWM3Yzg1CnBhcmVudCA5YWExMDk3MzYyZTViMWUxZDAwYTJmMmZkODVkNjgzMjM3ZTI1MTA2CmF1dGhvciBIdUpLIDwxNTkwNzQ0NCtIdUpLQHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbT4gMTc5ODEzMDQ2MiArMDgwMApjb21taXR0ZXIgSHVKSyA8MTU5MDc0NDQrSHVKS0B1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+IDE3OTgxMzA0NjIgKzA4MDAKZ3Bnc2lnIC0tLS0tQkVHSU4gU1NIIFNJR05BVFVSRS0tLS0tCiBVMU5JVTBsSEFBQUFBUUFBQURNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFBZ0hzWjdFeFp5K1NuWi93Wk8rMlU5ZytNQ3FGCiArUnFZWU5nbzZYRkVRSUdsb0FBQUFEWjJsMEFBQUFBQUFBQUFaemFHRTFNVElBQUFCVEFBQUFDM056YUMxbFpESTFOVEU1CiBBQUFBUUd4L3VYRmRPMEt3OW0zSkZXR0hXQVA4cVZER3dZSmJCM0tMWVNxZG5vVCtFeEdxUzMxbnRYc3dHZEx6QjJKQzlECiBkbWVkdjk1Vmt2YzN0TDdMK0Jld1E9CiAtLS0tLUVORCBTU0ggU0lHTkFUVVJFLS0tLS0KClJlbGVhc2UgV2ViIERvd25sb2FkcyAwLjQuMAoKQnVuZGxlLURpZ2VzdDogc2hhMjU2OjJjMmI0ZGZkYTYwM2YxNTQzOTEwYTFiMTZhZTNiYWYxYTM0ODE5MDhjZTNmYzNlODVmYmU1NmYwMjJmMGE0NTUK",
+        "origin" : "build"
+      },
+      "source" : {
+        "commit" : "d73568284fa0c7a03e864506be0c4eddab7836e2",
+        "path" : "App/PreinstalledPlugins/webdownload",
+        "repo" : "https://github.com/HuJK/indium-download-manager"
+      },
+      "summary" : "Download files from web pages",
+      "version" : "0.4.0"
     }
   ],
   "schema" : 1,
-  "serial" : 8
+  "serial" : 9
 }
