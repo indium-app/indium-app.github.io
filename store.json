@@ -1,6 +1,6 @@
 {
-  "expiresAt" : "2027-01-24T05:44:31Z",
-  "generatedAt" : "2026-12-25T05:44:31Z",
+  "expiresAt" : "2027-01-24T05:52:06Z",
+  "generatedAt" : "2026-12-25T05:52:06Z",
   "market" : {
     "homepage" : "https://github.com/indium-app/indium-app-website",
     "id" : "official",
@@ -307,5 +307,5 @@
     }
   ],
   "schema" : 1,
-  "serial" : 18
+  "serial" : 19
 }

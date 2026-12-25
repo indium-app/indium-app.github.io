@@ -84,9 +84,7 @@
 <p>網頁要用 MSE 播放，或這樣播放的影片要進全螢幕，看<a href="/docs/browser/#record">錄製</a>的設定。</p>
 <div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>ref</code></td><td><code>string</code></td><td><a href="/docs/types/#代號">代號</a></td></tr><tr><td><code>title</code></td><td><code>string</code></td><td></td></tr><tr><td><code>url</code></td><td><code>string | null</code></td><td></td></tr><tr><td><code>tab</code></td><td><a href="/docs/browser/#tab"><code>Tab</code></a></td><td></td></tr><tr><td><code>duration</code></td><td><code>number | null</code></td><td>影片長度，秒。還沒開始播是 <code>null</code>；直播的不準</td></tr><tr><td><code>currentTime</code></td><td><code>number | null</code></td><td>播到哪裡，秒</td></tr></tbody></table></div>
 <p>用 <code>ref</code> 呼叫 <code>tasks.create</code> 就開始錄，分頁<a href="/docs/types/#分頁">變成任務的</a>。影片會等使用者回答；取消就照原本的方式播，或進全螢幕。錄製中不要換頁。</p>
-<p><code>tasks.create</code> 的 <code>options</code>：</p>
-<div class="table"><table><thead><tr><th>選項</th><th>預設</th><th></th></tr></thead><tbody><tr><td><code>from</code></td><td>自動</td><td>開始，秒或 <code>'1:02:03'</code>。自動：兩小時以內從頭；更長的，從目前位置前 10 分鐘</td></tr><tr><td><code>to</code></td><td>播完</td><td>結束</td></tr><tr><td><code>next</code></td><td><code>4</code></td><td>播完後等幾秒，網頁接著播的也下載。<code>0</code> 不等，<code>-1</code> 或 <code>'inf'</code> 一直等</td></tr></tbody></table></div>
-<p>範圍只用在影片，不用在前面的廣告。網站給不了那麼前面的，就從它給得出的最早的地方開始。</p>
+<p><code>options</code> 可以寫範圍和連播，看 <a href="/docs/types/#內建引擎的選項"><code>builtin/webmse</code> 的選項</a>。</p>
 <pre><code class="language-js">indium.on('mediaSource', async (e) =&gt; {
   await indium.tasks.create({ name: e.title, files: [{ ref: e.ref }] });
 });
