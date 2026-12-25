@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>打包和安裝・Indium</title>
+<meta name="description" content="資料夾裡放什麼，怎麼裝到 App，怎麼做成一個檔案。">
+<meta property="og:title" content="打包和安裝・Indium">
+<meta property="og:description" content="資料夾裡放什麼，怎麼裝到 App，怎麼做成一個檔案。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/package/">
+<link rel="canonical" href="https://indium-app.github.io/docs/package/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/#features">特色</a>
+    <a href="/#faq">常見問題</a>
+    <a href="/docs/" aria-current="page">文件</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/" aria-current=page>打包和安裝</a></li><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 5 打包</p><h1 id="打包和安裝">打包和安裝</h1><p class="lead">資料夾裡放什麼，怎麼裝到 App，怎麼做成一個檔案。</p>
+<p>插件包就是插件的資料夾。</p>
+<pre><code class="language-text">my-plugin/
+  plugin.json          一定要有
+  engine.js            engine.entry
+  ui.js                operation.entry
+  ui/index.html        pages[].entry
+  count.js             scripts[].file
+  icon.png             icon
+  locales/en.json      翻譯
+  plugin.wasm          WASM 的 entry
+  overlay.zip          Linux 的 overlay
+</code></pre>
+<p><code>plugin.json</code> 裡的路徑都從這個資料夾算起。原始碼和工具的檔案放在裡面也可以，上架時用 <a href="/docs/publish/#要編譯的插件"><code>include</code></a> 只留要用的。</p>
+<h2 id="每種-runtime-要放什麼">每種 runtime 要放什麼</h2>
+<div class="table"><table><thead><tr><th></th><th>要先編譯</th><th>放進去的</th></tr></thead><tbody><tr><td><a href="/docs/js/">JavaScript</a></td><td>不用。用到 npm 套件時<a href="/docs/js/#接上-app">打包成一個檔案</a></td><td><code>.js</code></td></tr><tr><td><a href="/docs/wasm/">WASM</a></td><td><code>cargo build</code> 或 <code>componentize-go</code></td><td>一個 <code>.wasm</code></td></tr><tr><td><a href="/docs/linux/">Linux</a></td><td>編成 <code>linux/arm64</code></td><td>裝著程式的 <code>overlay.zip</code></td></tr></tbody></table></div>
+<h2 id="裝到-app-測試">裝到 App 測試</h2>
+<p>用資料夾安裝，步驟在<a href="/docs/start/#安裝">第一個插件</a>。</p>
+<p>要常常改時，在電腦上開<a href="https://github.com/HuJK/indium-download-manager/tree/main/Samples/dev-server">開發用的插件目錄</a>，在 App 裡按更新。</p>
+<ul><li>每次改都把 <code>version</code> 加大。</li><li><code>id</code> 相同就是更新，設定和資料會留著。</li><li>紀錄在插件設定頁最下面。</li></ul>
+<h2 id="做成一個檔案">做成一個檔案</h2>
+<pre><code class="language-sh">market-tool pack ./my-plugin my-plugin.tar
+</code></pre>
+<p>一樣的檔案，做出來的一定一模一樣。上架不用自己做這一步。<a href="/docs/publish/#第一次準備">安裝 <code>market-tool</code></a>。</p>
+<h2 id="上架前">上架前</h2>
+<ul><li>權限只留用到的，<code>network</code> 列得出主機就不要寫 <code>*</code>。</li><li>有 <code>icon</code>、<code>summary</code>，和至少一種<a href="/docs/locales/">翻譯</a>。</li><li>守護進程<a href="/docs/daemon/#任務的防火牆">遵守任務的防火牆</a>。</li></ul>
+<p>然後<a href="/docs/publish/">一個指令上架</a>。</p><p class="next"><a href="/docs/compat/">← 相容格式</a><a href="/docs/publish/">上架插件 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#每種-runtime-要放什麼">每種 runtime 要放什麼</a></li><li><a href="#裝到-app-測試">裝到 App 測試</a></li><li><a href="#做成一個檔案">做成一個檔案</a></li><li><a href="#上架前">上架前</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/support/">支援</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/docs/">文件</a>
+    <a href="/store/">插件目錄</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium 是自由軟體，以 GNU GPL 第 3 版授權。iPhone、iPad、App Store 是 Apple Inc. 的商標。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

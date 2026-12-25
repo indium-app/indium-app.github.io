@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Linux・Indium</title>
-<meta name="description" content="Linux 程式寫的守護進程：環境變數、連線、防火牆。">
+<meta name="description" content="env: &quot;linux&quot;。arm64 的 Linux 容器，跑你的程式或現成的程式。">
 <meta property="og:title" content="Linux・Indium">
-<meta property="og:description" content="Linux 程式寫的守護進程：環境變數、連線、防火牆。">
+<meta property="og:description" content="env: &quot;linux&quot;。arm64 的 Linux 容器，跑你的程式或現成的程式。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/linux/">
 <link rel="canonical" href="https://indium-app.github.io/docs/linux/">
@@ -26,46 +26,124 @@
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
 </header>
-<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li><li><a href="/docs/architecture/">架構</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/net/"><code>indium.net</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/handle/">handle</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/interface/">介面</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/" aria-current=page>Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="linux">Linux</h1>
-<div class="table"><table><tbody><tr><td>可用</td><td><a href="/docs/daemon/">守護進程</a></td></tr><tr><td>宣告</td><td><a href="/docs/manifest/#runtime"><code>runtime.env: "linux"</code></a></td></tr><tr><td>程式</td><td><code>linux/arm64</code>。Go：<code>CGO_ENABLED=0 GOOS=linux GOARCH=arm64</code></td></tr><tr><td>函式</td><td><a href="/docs/interface/">介面</a></td></tr><tr><td>背景</td><td>App 要開著</td></tr></tbody></table></div>
-<p>Indium 在 App 裡模擬 arm64 的 Linux，每個插件一個容器。比 JS 和 WASM 慢。</p>
-<pre><code class="language-json">"type": "daemon",
-"runtime": {
-  "env": "linux",
-  "accepts": { "schemes": ["mfetch"] },
-  "image": "alpine:3.22.8",
-  "overlay": "overlay.zip",
-  "init": "/opt/my-tool/daemon",
-  "args": [],
-  "port": 7310,
-  "ui": { "serve": "runtime", "start": "/" },
-  "parameters": ["firewall"],
-  "permissions": { "network": ["*"], "sockets": ["tcp"] }
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/" aria-current=page>Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 4 Runtime</p><h1 id="linux">Linux</h1><p class="lead">env: &quot;linux&quot;。arm64 的 Linux 容器，跑你的程式或現成的程式。</p>
+<div class="table"><table><tbody><tr><td>可以寫</td><td><a href="/docs/daemon/">守護進程</a></td></tr><tr><td>宣告</td><td><a href="/docs/manifest/#runtime"><code>runtime</code></a>：<code>image</code>、<code>overlay</code>、<code>init</code>、<code>port</code></td></tr><tr><td>程式</td><td><code>linux/arm64</code></td></tr><tr><td>紀錄</td><td>stdout、stderr、<code>log.write</code></td></tr><tr><td>背景</td><td>App 要開著</td></tr></tbody></table></div>
+<p>App 裡模擬 arm64 的 Linux，每個插件一個容器。比 JS 和 WASM 慢。</p>
+<h2 id="接上-app">接上 App</h2>
+<ol><li>把程式放進 <code>overlay</code>，一個 zip 或 tar，蓋在 <code>image</code> 上面。</li><li>App 啟動容器，執行 <code>init</code>。</li><li>你的程式用 <code>AF_VSOCK</code> <a href="#連線">聽 <code>$INDIUM_PORT</code></a>。App 連進來。</li><li>之後兩邊在這條連線上<a href="#格式">一行送一個 JSON</a>：App 呼叫你的 <a href="/docs/runtime/#app-呼叫你的"><code>engine.*</code>、<code>daemon.*</code></a>，你呼叫 App 的<a href="/docs/runtime/#你的程式呼叫的">函式</a>。</li></ol>
+<p>要包現成的程式，寫一支小程式做第 3、4 步，由它啟動現成的那支。</p>
+<h2 id="範例">範例</h2>
+<p>和<a href="/docs/start/">第一個插件</a>一樣，用 Go 寫：</p>
+<figure><figcaption>hello-linux/plugin.json</figcaption><pre><code class="language-json">{
+  "id": "hello-linux",
+  "name": "Hello (Linux)",
+  "version": "1.0.0",
+  "type": "daemon",
+  "runtime": {
+    "env": "linux",
+    "image": "alpine:3.22.8",
+    "overlay": "overlay.zip",
+    "init": "/opt/hello",
+    "port": 7311,
+    "accepts": { "schemes": ["hello"] },
+    "parameters": ["url", "firewall"]
+  }
 }
+</code></pre></figure>
+<figure><figcaption>hello-linux/go.mod</figcaption><pre><code class="language-mod">module hello
+
+go 1.25
+
+require golang.org/x/sys v0.50.0
+</code></pre></figure>
+<figure><figcaption>hello-linux/main.go</figcaption><pre><code class="language-go">package main
+
+import (
+	"bufio"
+	"encoding/json"
+	"log"
+	"net/url"
+	"os"
+	"path/filepath"
+	"strconv"
+
+	"golang.org/x/sys/unix"
+)
+
+type object map[string]any
+
+// One line of JSON, in either direction.
+type message struct {
+	Type   string `json:"type"`
+	ID     int    `json:"id,omitempty"`
+	Method string `json:"method,omitempty"`
+	Params any    `json:"params,omitempty"`
+	Result any    `json:"result,omitempty"`
+}
+
+type params struct {
+	Offer struct{ URL string }
+	Begin struct {
+		Task, Folder string
+		Files        []struct{ Name string }
+	}
+}
+
+func main() {
+	app := connect()
+	lines, out := bufio.NewScanner(app), json.NewEncoder(app)
+	lines.Buffer(nil, 32&lt;&lt;20)
+	for lines.Scan() {
+		var p params
+		m := message{Params: &amp;p}
+		if err := json.Unmarshal(lines.Bytes(), &amp;m); err != nil {
+			log.Fatal(err) // what it prints is in the plug-in's log
+		}
+		if m.Type != "call" {
+			continue
+		}
+		switch m.Method {
+		case "engine.add": // hello://world was pasted: say which files are in it
+			link, _ := url.Parse(p.Offer.URL)
+			files := []object{{"name": link.Host + ".txt"}}
+			out.Encode(message{Type: "reply", ID: m.ID, Result: object{"files": object{"files": files}}})
+		case "engine.start": // the user agreed: make the files in the task's folder
+			name := p.Begin.Files[0].Name
+			if err := os.WriteFile(filepath.Join(p.Begin.Folder, name), []byte("Hello"), 0o644); err != nil {
+				log.Fatal(err)
+			}
+			call := func(method string, params object) { out.Encode(message{Type: "call", Method: method, Params: params}) }
+			call("report.files", object{"task": p.Begin.Task, "files": []object{{"path": name, "size": 5}}})
+			call("report.state", object{"task": p.Begin.Task, "state": "completed"})
+		}
+	}
+}
+
+// connect waits on the port of plugin.json until the app connects.
+func connect() *os.File {
+	port, _ := strconv.Atoi(os.Getenv("INDIUM_PORT"))
+	fd, err := unix.Socket(unix.AF_VSOCK, unix.SOCK_STREAM, 0)
+	if err == nil {
+		err = unix.Bind(fd, &amp;unix.SockaddrVM{CID: unix.VMADDR_CID_ANY, Port: uint32(port)})
+	}
+	if err == nil {
+		err = unix.Listen(fd, 1)
+	}
+	if err != nil {
+		log.Fatal(err)
+	}
+	conn, _, err := unix.Accept(fd)
+	if err != nil {
+		log.Fatal(err)
+	}
+	return os.NewFile(uintptr(conn), "app")
+}
+</code></pre></figure>
+<pre><code class="language-sh">go mod tidy
+CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -o opt/hello .
+zip -r overlay.zip opt
 </code></pre>
-<p>完整的例子是 <code>Samples/indium-plugin-linux-fetch</code>。</p>
-<h2 id="環境變數">環境變數</h2>
-<div class="table"><table><tbody><tr><td><code>INDIUM_PORT</code></td><td>要聽的 vsock 埠，就是 <code>runtime.port</code></td></tr><tr><td><code>INDIUM_DATA</code></td><td><code>/indium/data</code>，插件的資料夾</td></tr><tr><td><code>INDIUM_TASKS</code></td><td><code>/indium/tasks</code>，在跑的任務各有一個 <code>&lt;任務 id&gt;</code> 資料夾</td></tr></tbody></table></div>
-<h2 id="檔案">檔案</h2>
-<div class="table"><table><thead><tr><th></th><th>更新插件或映像之後</th><th>檔名</th></tr></thead><tbody><tr><td><code>/indium/data</code></td><td>留著</td><td><a href="/docs/fs/#檔名">磁碟能放的</a></td></tr><tr><td><code>/indium/tasks/&lt;任務 id&gt;</code></td><td>屬於任務</td><td><a href="/docs/fs/#檔名">磁碟能放的</a></td></tr><tr><td><a href="/docs/manifest/#runtime"><code>runtime.volumes</code></a> 的資料夾</td><td>留著</td><td>Linux 能用的都可以</td></tr><tr><td>其他地方</td><td>清掉，回到映像加 <code>overlay</code></td><td>Linux 能用的都可以</td></tr></tbody></table></div>
-<p>平常關掉再開，寫過的都還在。</p>
-<p><code>runtime.volumes</code> 的資料夾第一次用到時，先複製映像和 <code>overlay</code> 裡原有的檔案，之後就和映像無關。改了宣告、不再列出的會清掉。</p>
-<pre><code class="language-json">"runtime": { "volumes": ["/root/.config/rclone", "/var/lib/my-tool"] }
-</code></pre>
-<p><code>/indium</code> 下面的資料夾，名稱在 App 裡和磁碟上一模一樣：</p>
-<div class="table"><table><thead><tr><th>做了什麼</th><th>錯誤</th></tr></thead><tbody><tr><td>名稱有磁碟不能放的字元</td><td><code>EINVAL</code></td></tr><tr><td>名稱不是 UTF-8</td><td><code>EILSEQ</code></td></tr><tr><td>名稱太長</td><td><code>ENAMETOOLONG</code></td></tr><tr><td>檔案超過磁碟的上限</td><td><code>EFBIG</code></td></tr><tr><td>建立連結、管線、裝置</td><td><code>EPERM</code></td></tr></tbody></table></div>
-<p>磁碟的規則可以呼叫 <code>files.info</code>，也可以直接讀 <code>/sys/fs/indium/&lt;major&gt;:&lt;minor&gt;/</code>，編號是 <code>stat</code> 的 <code>st_dev</code>：</p>
-<div class="table"><table><thead><tr><th>檔案</th><th></th></tr></thead><tbody><tr><td><code>mode</code></td><td><code>direct</code>：名稱裡外一樣，放不下就拒絕。<code>escape</code>：Linux 能用的都可以</td></tr><tr><td><code>type</code>、<code>forbidden</code>、<code>max_name</code></td><td>和 <a href="/docs/fs/#info"><code>indium.fs.info()</code></a> 一樣</td></tr><tr><td><code>case_sensitive</code>、<code>normalized</code>、<code>reserved</code>、<code>sparse</code>、<code>permissions</code></td><td>同上，<code>1</code> 或 <code>0</code></td></tr><tr><td><code>names</code></td><td><code>utf8</code> 或 <code>bytes</code></td></tr><tr><td><code>max_file</code></td><td>同上，<code>0</code> 是沒有限制</td></tr></tbody></table></div>
-<h2 id="掛載">掛載</h2>
-<p>使用者選的檔案和資料夾是 <a href="/docs/handle/">handle</a>，用它的 <code>id</code> 掛載，之後就是一般的檔案：</p>
-<pre><code class="language-sh">mount -t indium d_1a2b3c4d /mnt/movies
-mount -t indium -o ro f_5e6f7a8b /mnt/picked
-umount /mnt/movies
-</code></pre>
-<pre><code class="language-c">mount("d_1a2b3c4d", "/mnt/movies", "indium", 0, NULL);
-</code></pre>
-<ul><li>檔案掛上去是一個資料夾，裡面只有那個檔案。</li><li>掛載點是已經存在的資料夾。</li><li>名稱的規則和 <code>/indium</code> 一樣。</li><li>使用者收回，或任務結束時自動卸下。已經打開的檔案可以用到關掉。</li></ul>
-<div class="table"><table><thead><tr><th></th><th>錯誤</th></tr></thead><tbody><tr><td>沒有這個 handle，或已經收回</td><td><code>ENOENT</code></td></tr><tr><td>硬碟沒接</td><td><code>ENXIO</code></td></tr><tr><td>只能讀，但沒有加 <code>ro</code>。<code>mount</code> 指令會自己加上再試</td><td><code>EROFS</code></td></tr><tr><td>那裡已經掛了</td><td><code>EBUSY</code></td></tr><tr><td>其他類型的檔案系統，或不是 root</td><td><code>EPERM</code></td></tr><tr><td><code>umount</code> 時還有檔案開著</td><td><code>EBUSY</code></td></tr><tr><td><code>umount</code> 的是 Indium 掛的</td><td><code>EPERM</code></td></tr></tbody></table></div>
+<p>大一點的例子是 <code>Samples/indium-plugin-linux-fetch</code>。</p>
 <h2 id="連線">連線</h2>
 <p>用 <code>AF_VSOCK</code> 聽 <code>$INDIUM_PORT</code>，60 秒內要接受連線。</p>
 <pre><code class="language-c">struct sockaddr_vm at = { .svm_family = AF_VSOCK, .svm_cid = VMADDR_CID_ANY, .svm_port = atoi(getenv("INDIUM_PORT")) };
@@ -73,10 +151,10 @@ int fd = socket(AF_VSOCK, SOCK_STREAM, 0);
 bind(fd, (struct sockaddr *)&amp;at, sizeof at);
 listen(fd, 1);
 </code></pre>
-<ul><li>只有 Indium 連得進來。埠是每個插件自己的，不會和別人衝突。</li><li>不能反過來連到 Indium：<code>connect</code> 得到 <code>ECONNRESET</code>。</li><li>要結束時斷線，同時送 <code>SIGTERM</code>，5 秒後強制結束。App 進背景時，<code>stop</code> 之後 2 秒斷線。</li></ul>
+<ul><li>只有 App 連得進來。埠是每個插件自己的，不會和別人衝突。</li><li>不能反過來連到 App：<code>connect</code> 得到 <code>ECONNRESET</code>。</li><li>要結束時斷線，同時送 <code>SIGTERM</code>，5 秒後強制結束。App 進背景時，<code>stop</code> 之後 2 秒斷線。</li></ul>
 <h2 id="格式">格式</h2>
 <p>每行一個 JSON，一行最多 32 MB。</p>
-<div class="table"><table><thead><tr><th><code>type</code></th><th>其他屬性</th><th></th></tr></thead><tbody><tr><td><code>hello</code></td><td><code>version</code></td><td>App 送的第一行</td></tr><tr><td><code>call</code></td><td><code>id</code>、<code>method</code>、<code>params</code></td><td>呼叫對方的<a href="/docs/interface/">函式</a>，兩邊都一樣</td></tr><tr><td><code>reply</code></td><td><code>id</code>，<code>result</code> 或 <code>error</code></td><td>回答 <code>call</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th><code>type</code></th><th>其他屬性</th><th></th></tr></thead><tbody><tr><td><code>hello</code></td><td><code>version</code></td><td>App 送的第一行</td></tr><tr><td><code>call</code></td><td><code>id</code>、<code>method</code>、<code>params</code></td><td>呼叫對方的<a href="/docs/runtime/#介面">函式</a>，兩邊都一樣</td></tr><tr><td><code>reply</code></td><td><code>id</code>，<code>result</code> 或 <code>error</code></td><td>回答 <code>call</code></td></tr></tbody></table></div>
 <ul><li>App 呼叫的 <code>engine.add</code>、<code>daemon.request</code> 一定要回答。其他的只有失敗時需要回答，<code>engine.start</code> 失敗就是任務失敗。</li><li>程式呼叫時不寫 <code>id</code>，App 就不回答，適合 <code>report.*</code>。</li><li>不認得的函式請略過。</li></ul>
 <pre><code class="language-json">{ "type": "call", "id": 1, "method": "engine.start", "params": { "begin": { "task": "…", "folder": "/indium/tasks/…", "mark": 7, "descriptor": { } } } }
 { "type": "call", "method": "report.progress", "params": { "task": "…", "progress": { "received": 10, "expected": 100 } } }
@@ -85,6 +163,33 @@ listen(fd, 1);
 { "type": "reply", "id": 1, "result": { "files": { "files": [ { "name": "a.iso", "size": 100 } ] } } }
 { "type": "reply", "id": 2, "error": { "name": "MessageError", "message": "找不到檔案" } }
 </code></pre>
+<h2 id="環境變數">環境變數</h2>
+<div class="table"><table><tbody><tr><td><code>INDIUM_PORT</code></td><td>要聽的 vsock 埠，就是 <code>runtime.port</code></td></tr><tr><td><code>INDIUM_DATA</code></td><td><code>/indium/data</code>，插件的資料夾</td></tr><tr><td><code>INDIUM_TASKS</code></td><td><code>/indium/tasks</code>，在跑的任務各有一個 <code>&lt;任務 id&gt;</code> 資料夾</td></tr><tr><td><code>INDIUM_SETTINGS</code></td><td><code>/indium/settings</code>，<a href="#設定">設定</a>，每個一個檔案</td></tr></tbody></table></div>
+<h2 id="檔案">檔案</h2>
+<div class="table"><table><thead><tr><th></th><th>更新插件或映像之後</th><th>檔名</th></tr></thead><tbody><tr><td><code>/indium/data</code></td><td>留著</td><td><a href="/docs/files/#檔名">磁碟能放的</a></td></tr><tr><td><code>/indium/tasks/&lt;任務 id&gt;</code></td><td>屬於任務</td><td><a href="/docs/files/#檔名">磁碟能放的</a></td></tr><tr><td><a href="/docs/manifest/#runtime"><code>runtime.volumes</code></a> 的資料夾</td><td>留著</td><td>Linux 能用的都可以</td></tr><tr><td>其他地方</td><td>清掉，回到映像加 <code>overlay</code></td><td>Linux 能用的都可以</td></tr></tbody></table></div>
+<p>平常關掉再開，寫過的都還在。</p>
+<p><code>runtime.volumes</code> 的資料夾第一次用到時，先複製映像和 <code>overlay</code> 裡原有的檔案，之後就和映像無關。改了宣告、不再列出的會清掉。</p>
+<pre><code class="language-json">"runtime": { "volumes": ["/root/.config/rclone", "/var/lib/my-tool"] }
+</code></pre>
+<p><code>/indium</code> 下面的資料夾，名稱在 App 裡和磁碟上一模一樣：</p>
+<div class="table"><table><thead><tr><th>做了什麼</th><th>錯誤</th></tr></thead><tbody><tr><td>名稱有磁碟不能放的字元</td><td><code>EINVAL</code></td></tr><tr><td>名稱不是 UTF-8</td><td><code>EILSEQ</code></td></tr><tr><td>名稱太長</td><td><code>ENAMETOOLONG</code></td></tr><tr><td>檔案超過磁碟的上限</td><td><code>EFBIG</code></td></tr><tr><td>建立連結、具名管線、裝置</td><td><code>EPERM</code></td></tr></tbody></table></div>
+<p>磁碟的規則可以呼叫 <code>files.info</code>，也可以直接讀 <code>/sys/fs/indium/&lt;major&gt;:&lt;minor&gt;/</code>，編號是 <code>stat</code> 的 <code>st_dev</code>：</p>
+<div class="table pairs"><table><thead><tr><th>檔案</th><th></th></tr></thead><tbody><tr><td><code>mode</code></td><td><code>direct</code>：名稱裡外一樣，放不下就拒絕。<code>escape</code>：Linux 能用的都可以</td></tr><tr><td><code>type</code>、<code>forbidden</code>、<code>max_name</code></td><td>和 <a href="/docs/files/#fsinfo"><code>indium.fs.info()</code></a> 一樣</td></tr><tr><td><code>case_sensitive</code>、<code>normalized</code>、<code>reserved</code>、<code>sparse</code>、<code>permissions</code></td><td>同上，<code>1</code> 或 <code>0</code></td></tr><tr><td><code>names</code></td><td><code>utf8</code> 或 <code>bytes</code></td></tr><tr><td><code>max_file</code></td><td>同上，<code>0</code> 是沒有限制</td></tr></tbody></table></div>
+<h2 id="設定">設定</h2>
+<p><code>/indium/settings/&lt;名稱&gt;</code> 是<a href="/docs/settings/">設定</a>的值，唯讀。不認得 <code>indium.wit</code> 的程式也能用：</p>
+<pre><code class="language-sh">exec my-tool --quality "$(cat "$INDIUM_SETTINGS/quality")"
+</code></pre>
+<ul><li>內容就是值，後面沒有換行。數字和開關是 <code>1080</code>、<code>true</code>，清單是 JSON。</li><li>使用者改了就換成新的，然後才送 <code>engine.settings</code>。讀到一半的程式讀完的是舊的。</li><li>沒有值就沒有檔案。</li><li><code>secret</code> 型的不在這裡，用 <code>context.settings</code> 拿。</li><li>名稱有 <code>/</code> 的沒有檔案。</li></ul>
+<h2 id="掛載">掛載</h2>
+<p>使用者選的檔案和資料夾是 <a href="/docs/types/#handle">handle</a>，用它的 <code>id</code> 掛載，之後就是一般的檔案：</p>
+<pre><code class="language-sh">mount -t indium d_1a2b3c4d /mnt/movies
+mount -t indium -o ro f_5e6f7a8b /mnt/picked
+umount /mnt/movies
+</code></pre>
+<pre><code class="language-c">mount("d_1a2b3c4d", "/mnt/movies", "indium", 0, NULL);
+</code></pre>
+<ul><li>檔案掛上去是一個資料夾，裡面只有那個檔案。</li><li>掛載點是已經存在的資料夾。</li><li>名稱的規則和 <code>/indium</code> 一樣。</li><li>使用者收回，或任務結束時自動卸下。已經打開的檔案可以用到關掉。</li></ul>
+<div class="table pairs"><table><thead><tr><th></th><th>錯誤</th></tr></thead><tbody><tr><td>沒有這個 handle，或已經收回</td><td><code>ENOENT</code></td></tr><tr><td>硬碟沒接</td><td><code>ENXIO</code></td></tr><tr><td>只能讀，但沒有加 <code>ro</code>。<code>mount</code> 指令會自己加上再試</td><td><code>EROFS</code></td></tr><tr><td>那裡已經掛了</td><td><code>EBUSY</code></td></tr><tr><td>其他類型的檔案系統，或不是 root</td><td><code>EPERM</code></td></tr><tr><td><code>umount</code> 時還有檔案開著</td><td><code>EBUSY</code></td></tr><tr><td><code>umount</code> 的是 App 掛的</td><td><code>EPERM</code></td></tr></tbody></table></div>
 <h2 id="影片編解碼">影片編解碼</h2>
 <p>宣告 <code>"devices": ["video"]</code> 之後有兩個 V4L2 裝置，用手機的硬體編解碼：</p>
 <div class="table"><table><thead><tr><th></th><th>送進去</th><th>拿出來</th></tr></thead><tbody><tr><td><code>/dev/video0</code> 解碼</td><td><code>H264</code>、<code>HEVC</code>、<code>VP90</code>、<code>VP80</code>、<code>MPG2</code>、<code>MPG4</code>，晶片支援時還有 <code>AV01</code></td><td><code>NV12</code>、<code>YU12</code>，10 位元的影片還有 <code>P010</code></td></tr><tr><td><code>/dev/video1</code> 編碼</td><td><code>NV12</code>、<code>YU12</code></td><td><code>H264</code>、<code>HEVC</code>、<code>VP80</code>、<code>VP90</code></td></tr></tbody></table></div>
@@ -94,11 +199,11 @@ listen(fd, 1);
 <h2 id="加密">加密</h2>
 <p>CPU 的 AES、PMULL、SHA-1、SHA-2、SHA-512、CRC32 指令都能用，<code>AT_HWCAP</code> 和 <code>/proc/cpuinfo</code> 看得到。OpenSSL、Go、Rust 的程式庫會自己用。</p>
 <h2 id="防火牆">防火牆</h2>
-<ul><li>容器裡自己連自己都可以。其他的要宣告 <code>sockets</code>：<code>tcp</code>、<code>udp</code>；要讓別的裝置連進來，還要 <code>listen</code>。</li><li>被擋的網域查不到，被擋的位址連線時得到 <code>EPERM</code>。</li><li><a href="/docs/daemon/#任務的防火牆">任務的防火牆</a>由程式遵守：替任務開的每個 socket，連線前標上 <code>begin.mark</code>，Indium 就照那個任務的規則擋。做不到的要自己照 <code>descriptor.firewall</code> 擋。</li></ul>
+<ul><li>容器裡自己連自己都可以。其他的要宣告 <code>sockets</code>：<code>tcp</code>、<code>udp</code>；要讓別的裝置連進來，還要 <code>listen</code>。</li><li>被擋的網域查不到，被擋的位址連線時得到 <code>EPERM</code>。</li><li><a href="/docs/daemon/#任務的防火牆">任務的防火牆</a>由程式遵守：替任務開的每個 socket，連線前標上 <code>begin.mark</code>，App 就照那個任務的規則擋。做不到的要自己照 <code>descriptor.firewall</code> 擋。</li></ul>
 <pre><code class="language-c">setsockopt(fd, SOL_SOCKET, SO_MARK, &amp;mark, sizeof mark);
 </code></pre>
 <h2 id="授權">授權</h2>
-<p>程式是獨立的，可以用任何授權。插件包裡別人的 GPL 程式，照它的授權提供原始碼。</p><p class="next"><a href="/docs/wasm/">← WASM</a><a href="/docs/gopeed/">Gopeed 擴充 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#環境變數">環境變數</a></li><li><a href="#檔案">檔案</a></li><li><a href="#掛載">掛載</a></li><li><a href="#連線">連線</a></li><li><a href="#格式">格式</a></li><li><a href="#影片編解碼">影片編解碼</a></li><li><a href="#加密">加密</a></li><li><a href="#防火牆">防火牆</a></li><li><a href="#授權">授權</a></li></ul></aside></div>
+<p>程式是獨立的，可以用任何授權。插件包裡別人的 GPL 程式，照它的授權提供原始碼。</p><p class="next"><a href="/docs/wasm/">← WASM</a><a href="/docs/compat/">相容格式 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#接上-app">接上 App</a></li><li><a href="#範例">範例</a></li><li><a href="#連線">連線</a></li><li><a href="#格式">格式</a></li><li><a href="#環境變數">環境變數</a></li><li><a href="#檔案">檔案</a></li><li><a href="#設定">設定</a></li><li><a href="#掛載">掛載</a></li><li><a href="#影片編解碼">影片編解碼</a></li><li><a href="#加密">加密</a></li><li><a href="#防火牆">防火牆</a></li><li><a href="#授權">授權</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

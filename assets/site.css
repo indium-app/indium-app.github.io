@@ -92,6 +92,7 @@ blockquote > :last-child { margin-bottom: 0; }
 .side ul, .toc ul { list-style: none; margin: 0; padding: 0; }
 .side a, .toc a { display: block; padding: 3px 0; color: var(--fg); }
 .toc a { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.side .under { padding-left: 14px; }
 .side a[aria-current] { color: var(--accent); font-weight: 600; }
 .next { display: flex; justify-content: space-between; gap: 16px; margin-top: 52px !important; padding-top: 18px; border-top: 1px solid var(--line); }
 @media (max-width: 1080px) { .docs { grid-template-columns: 200px minmax(0, 1fr); } .toc { display: none; } }
@@ -111,12 +112,122 @@ blockquote > :last-child { margin-bottom: 0; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
+/* The architecture on the first page: the plugin in the middle, the parts of the app around it, and what goes between them.
+   Blocks are "in-X", the arrows to them "at-X". Where there is no room for that, as on a phone, the plugin is on the left and the app's parts are under each other. */
+.map-box { container-type: inline-size; }
+.map { --you: #4c40e3; --app: #1a7a5e; position: relative; margin: 10px 0 26px; padding: 14px 18px 22px; border: 1.5px solid color-mix(in srgb, var(--app) 45%, transparent); border-radius: 18px;
+  display: grid; grid-template-columns: 124px minmax(98px, 1fr) minmax(224px, 240px) minmax(98px, 1fr) 124px; grid-template-rows: auto auto 46px repeat(3, minmax(92px, auto)) 58px auto; line-height: 1.4; }
+.map a { position: relative; color: var(--fg); }
+.map a:hover, .map a:focus-visible { z-index: 3; color: var(--hot, var(--accent)); text-decoration: none; }
+.map a b { font-weight: 600; } .map a:hover b, .map a:hover.run, .map a:hover.name { font-weight: 800; }
+.map code { background: none; padding: 0; font-size: .92em; }
+.map .app { position: absolute; left: 18px; top: 12px; font-weight: 700; color: var(--app); }
+.map .left, .map .right { grid-row: 3; align-self: end; text-align: center; font-size: 13px; color: var(--muted); padding-bottom: 5px; }
+.map .left { grid-column: 1; } .map .right { grid-column: 5; }
+.map .plugin { grid-area: 1 / 3 / 7 / 4; margin: -2px -14px -14px; border: 1.5px solid color-mix(in srgb, var(--you) 45%, transparent); border-radius: 16px; background: color-mix(in srgb, var(--you) 5%, transparent); }
+.map .name { --hot: var(--you); font-weight: 700; color: var(--you); }
+.map > .name { grid-area: 1 / 3; justify-self: start; padding: 4px 0 6px; }
+.map .block { --tint: var(--app); --hot: var(--tint); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 9px 6px; text-align: center;
+  border: 1.5px solid color-mix(in srgb, var(--tint) 50%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--tint) 10%, var(--bg)); }
+.map .you { --tint: var(--you); }
+.map .block span { font-size: 12.5px; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.map .block:hover, .map .block:focus-visible { border-color: var(--tint); background: color-mix(in srgb, var(--tint) 22%, var(--bg)); box-shadow: 0 0 0 1px var(--tint); }
+.map .in-screen, .map .in-task, .map .in-prompt, .map .in-network, .map .in-files, .map .in-speed { margin: 7px 0; }
+.map .in-declare { grid-area: 2 / 3; }
+.map .in-screen { grid-area: 4 / 1; } .map .in-task { grid-area: 5 / 1; } .map .in-prompt { grid-area: 6 / 1; }
+.map .in-network { grid-area: 4 / 5; } .map .in-files { grid-area: 5 / 5; } .map .in-speed { grid-area: 6 / 5; }
+.map .in-data { grid-area: 8 / 3; }
+.map .program { grid-area: 4 / 3 / 7 / 4; padding: 8px 10px 10px; border: 1.5px dashed color-mix(in srgb, var(--you) 60%, transparent); border-radius: 12px; background: var(--bg); display: grid; grid-template: auto 1fr 1fr / 1fr 1fr; gap: 8px; }
+.map .program p { grid-column: span 2; display: flex; align-items: baseline; gap: 10px; margin: 0; }
+.map .program .name { margin-right: auto; }
+.map .run { font: 12px/1.6 var(--mono); color: var(--muted); }
+
+.map .edge { display: grid; align-content: center; gap: 4px; padding: 0 5px; font-size: 13px; color: var(--muted); text-align: center; border-radius: 8px; }
+.map .edge b { font-weight: 400; } .map .edge:hover b { font-weight: 700; }
+.map .edge:hover, .map .edge:focus-visible { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.map .edge > span { display: grid; gap: 4px; } .map .out i { order: -1; }
+.map .edge i { position: relative; height: 2px; margin: 4px 0; background: currentColor; }
+.map .edge:hover i { box-shadow: 0 0 0 .5px currentColor; }
+/* Beside the frame of the plugin, which the arrows go through */
+.map .at-screen b, .map .at-task b, .map .at-prompt b { padding-right: 13px; }
+.map .at-network b, .map .at-files b, .map .at-speed b { padding-left: 13px; }
+.map .edge i::after { content: ""; position: absolute; right: -1px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.map .in i { transform: scaleX(var(--in, 1)); } .map .out i { transform: scaleX(calc(var(--in, 1) * -1)); }
+.map .at-screen { grid-area: 4 / 2; } .map .at-task { grid-area: 5 / 2; } .map .at-prompt { grid-area: 6 / 2; }
+.map .at-network { grid-area: 4 / 4; --in: -1; } .map .at-files { grid-area: 5 / 4; --in: -1; } .map .at-speed { grid-area: 6 / 4; --in: -1; }
+.map .at-start { grid-area: 3 / 3; } .map .at-data { grid-area: 7 / 3; }
+/* Up and down */
+.map .at-start, .map .at-data { display: flex; justify-content: center; gap: 22px; padding: 4px 0; justify-self: center; min-width: 150px; }
+.map .at-data { margin-top: 14px; }
+.map .at-start > span, .map .at-data > span { display: flex; align-items: center; gap: 8px; }
+.map .at-start i, .map .at-data i { align-self: stretch; order: 0; width: 2px; height: auto; margin: 0; }
+.map .at-start i { order: -1; }
+.map .at-data .out i { order: -1; }
+.map .at-start i::after, .map .at-data i::after { left: 50%; top: auto; bottom: -1px; margin: 0 0 0 -4.5px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.map .at-start i, .map .at-data .out i { transform: none; } .map .at-data .in i { transform: scaleY(-1); }
+
+/* One line about it, over it */
+@media (hover: hover) {
+  .map a::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); width: max-content; max-width: 350px; padding: 7px 11px; border-radius: 9px; background: var(--fg); color: var(--bg);
+    font: 13px/1.5 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; text-align: left; transform: translate(var(--tip, -50%), 4px); opacity: 0; pointer-events: none; transition: opacity .12s, transform .12s; }
+  .map a:hover::after, .map a:focus-visible::after { opacity: 1; transform: translate(var(--tip, -50%), 0); }
+  .map .in-screen, .map .in-task, .map .in-prompt, .map > .name { --tip: 0; } .map .in-network, .map .in-files, .map .in-speed { --tip: -100%; }
+  .map .in-screen::after, .map .in-task::after, .map .in-prompt::after, .map > .name::after { left: 0; }
+  .map .in-network::after, .map .in-files::after, .map .in-speed::after { left: 100%; }
+}
+@media (prefers-color-scheme: dark) { .map { --you: #a39bff; --app: #5dcaa5; } }
+@container (max-width: 700px) {
+  .map { grid-template-columns: 112px minmax(76px, 1fr) minmax(112px, 1.25fr); grid-template-rows: auto auto 44px repeat(4, minmax(80px, auto)) auto repeat(3, minmax(80px, auto)); padding: 12px 12px 22px; }
+  .map .app { left: auto; right: 14px; }
+  .map .plugin { grid-area: 1 / 1 / 12 / 2; margin: 0 -7px -14px; }
+  .map > .name { grid-area: 1 / 1; padding: 6px 2px; }
+  .map .in-declare { grid-area: 2 / 1; } .map .at-start { grid-area: 3 / 1; min-width: 0; }
+  .map .program { grid-area: 4 / 1 / 12 / 2; grid-template: auto repeat(4, 1fr) / 1fr; padding: 8px 6px 6px; }
+  .map .program p { grid-column: auto; flex-wrap: wrap; gap: 0 8px; } .map .program .name { width: 100%; }
+  .map .run { font-size: 11px; }
+  .map .left, .map .right { grid-column: 3; } .map .right { grid-row: 8; padding-top: 8px; }
+  .map .in-screen { grid-area: 4 / 3; } .map .in-task { grid-area: 5 / 3; } .map .in-prompt { grid-area: 6 / 3; } .map .in-data { grid-area: 7 / 3; margin: 7px 0; }
+  .map .in-network { grid-area: 9 / 3; } .map .in-files { grid-area: 10 / 3; } .map .in-speed { grid-area: 11 / 3; }
+  .map .edge { --in: -1; font-size: 12px; padding: 0 4px; }
+  .map .edge:not(.at-start) b { padding: 0 0 0 7px; }
+  .map .at-screen { grid-area: 4 / 2; } .map .at-task { grid-area: 5 / 2; } .map .at-prompt { grid-area: 6 / 2; }
+  .map .at-network { grid-area: 9 / 2; } .map .at-files { grid-area: 10 / 2; } .map .at-speed { grid-area: 11 / 2; }
+  .map .at-start { padding: 4px 0; }
+  .map .at-data { grid-area: 7 / 2; display: grid; align-content: center; justify-content: stretch; gap: 4px; justify-self: stretch; min-width: 0; margin: 0; }
+  .map .at-data > span { display: grid; align-items: stretch; gap: 4px; }
+  .map .at-data i { width: auto; height: 2px; margin: 4px 0; }
+  .map .at-data i::after { left: auto; right: -1px; top: 50%; bottom: auto; margin: -4.5px 0 0; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .map .at-data .in i { transform: scaleX(-1); }
+}
+
+/* Options and properties, as manuals list them */
+.docs dl { margin: 0 0 18px; }
+.docs dt { margin-top: 12px; overflow-wrap: anywhere; }
+.docs dl > dt:first-child { margin-top: 0; }
+.docs dt > code { font-weight: 600; }
+.docs dd { margin: 2px 0 0; padding-left: 1.6em; }
+.docs dt .type, .docs dt .type code { font: 13px/1.6 var(--mono); color: var(--muted); background: none; padding: 0; }
+.docs dt .type { margin-left: 6px; } .docs dt .type a code { color: var(--accent); }
+.docs dt .other { margin-left: 6px; font-size: 13.5px; color: var(--muted); }
+.docs .lead { margin: 0 0 20px; font-size: 17px; }
+.crumb { margin: 0 0 6px !important; font-size: 14px; color: var(--muted); }
+.call { margin: -8px 0 14px !important; font-size: 13.5px; color: var(--muted); }
+.call a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+
 /* Reference pages: a function's signature, and the names in the side menu */
 .signature { border-left: 3px solid var(--accent); border-radius: 4px 12px 12px 4px; }
 .docs h2:has(> code:only-child), .docs h1:has(> code:only-child) { font-family: var(--mono); }
 h1 > code, h2 > code, h3 > code, .side code, .toc code, .next code { background: none; padding: 0; font-size: .94em; }
 .docs .text h2 { padding-top: 26px; border-top: 1px solid var(--line); }
 .summary + h2 { margin-top: 32px; }
-.docs h1 + .table td:first-child { width: 9em; }
+.docs .lead + .table:has(thead) td:first-child:nth-last-child(2) { width: 50%; }
+.docs .lead + .table:not(:has(thead)) td:first-child:nth-last-child(2), .docs .lead + .table + .table:not(:has(thead)) td:first-child:nth-last-child(2) { width: 9.5em; }
 .docs .summary td:first-child { width: min(14em, 38%); }
-@media (max-width: 700px) { .docs td:last-child:nth-child(n+3) { min-width: 11em; } }
+@media (max-width: 700px) {
+  .docs td:last-child:nth-child(n+3) { min-width: 11em; }
+  .pairs thead { display: none; }
+  .pairs td { display: block; padding-right: 0; }
+  .pairs td:first-child { border-bottom: 0; padding-bottom: 0; }
+  .pairs td:last-child { padding-top: 2px; }
+  .pairs td code { white-space: normal; }
+}

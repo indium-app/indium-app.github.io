@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>回報・Indium</title>
-<meta name="description" content="Task 回報進度、檔案、狀態，和保存進度。">
+<meta name="description" content="告訴 App 進度、有哪些檔案、結束了沒，和留下進度。">
 <meta property="og:title" content="回報・Indium">
-<meta property="og:description" content="Task 回報進度、檔案、狀態，和保存進度。">
+<meta property="og:description" content="告訴 App 進度、有哪些檔案、結束了沒，和留下進度。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/report/">
 <link rel="canonical" href="https://indium-app.github.io/docs/report/">
@@ -26,45 +26,50 @@
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
 </header>
-<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li><li><a href="/docs/architecture/">架構</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/" aria-current=page><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/net/"><code>indium.net</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/handle/">handle</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/interface/">介面</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="回報">回報</h1>
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/" aria-current=page>回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 3 App</p><h1 id="回報">回報</h1><p class="lead">告訴 App 進度、有哪些檔案、結束了沒，和留下進度。</p>
 <div class="table"><table><tbody><tr><td>可用</td><td>Task。守護進程用 <a href="/docs/daemon/#task"><code>indium.task(id)</code></a></td></tr></tbody></table></div>
 <p>都是同步的，沒有回傳值。</p>
 <div class="table summary"><table><tbody><tr><td><a href="#progress"><code>progress()</code></a></td><td>回報進度</td></tr><tr><td><a href="#files"><code>files()</code></a></td><td>回報任務有哪些檔案</td></tr><tr><td><a href="#state"><code>state()</code></a></td><td>改變任務的狀態</td></tr><tr><td><a href="#save"><code>save()</code></a></td><td>保存進度，下次在 <code>start.saved</code></td></tr><tr><td><a href="#setfilename"><code>setFileName()</code></a></td><td>替任務取名字</td></tr><tr><td><a href="#film"><code>Film</code></a></td><td>一直變長或跳著抓的影片，單位是秒</td></tr></tbody></table></div>
 <h2 id="progress"><code>progress()</code></h2>
 <pre class="signature"><code class="language-ts">indium.progress(progress: Progress): void
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>report.progress</code></p>
 <p>回報進度。</p>
-<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>received</code></td><td><code>number</code></td><td>收到的位元組</td></tr><tr><td><code>expected</code></td><td><code>number</code></td><td>全部的位元組</td></tr><tr><td><code>rate</code>、<code>uploadRate</code></td><td><code>number</code></td><td>每秒的位元組</td></tr><tr><td><code>phase</code></td><td><code>string</code></td><td>正在做什麼</td></tr><tr><td><code>info</code></td><td><code>object</code></td><td><a href="/docs/settings/#位置"><code>taskInfo</code></a> 欄位的值</td></tr></tbody></table></div>
+<dl><dt><code>received</code> <span class="type"><code>number</code></span></dt><dd>收到的位元組</dd><dt><code>expected</code> <span class="type"><code>number</code></span></dt><dd>全部的位元組</dd><dt><code>rate</code>、<code>uploadRate</code> <span class="type"><code>number</code></span></dt><dd>每秒的位元組</dd><dt><code>phase</code> <span class="type"><code>string</code></span></dt><dd>正在做什麼</dd><dt><code>info</code> <span class="type"><code>object</code></span></dt><dd><a href="/docs/settings/#位置"><code>taskInfo</code></a> 欄位的值</dd></dl>
 <pre><code class="language-js">indium.progress({ received: 1200, expected: 5000, phase: '合併', info: { peers: 3 } });
 </code></pre>
 <h2 id="files"><code>files()</code></h2>
 <pre class="signature"><code class="language-ts">indium.files(files: FileReport[]): void
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>report.files</code></p>
 <p>回報任務有哪些檔案。每次都是全部。</p>
-<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>path</code></td><td><code>string</code></td><td>任務資料夾裡的位置，照磁碟上的名稱寫</td></tr><tr><td><code>size</code></td><td><code>number</code></td><td>確定才寫</td></tr><tr><td><code>received</code></td><td><code>number</code></td><td></td></tr><tr><td><code>ready</code></td><td><code>number | [number, number][]</code></td><td>已經能讀的部分：從頭算起的長度，或好幾段 <code>[開始, 結束]</code>。寫了就能邊下邊播</td></tr><tr><td><code>film</code></td><td><a href="#film"><code>Film</code></a></td><td>用時間播的影片</td></tr></tbody></table></div>
-<p>完成時留下哪些檔案，看 <a href="/docs/engine/#onstart"><code>start.kind</code></a>：</p>
+<dl><dt><code>path</code> <span class="type"><code>string</code></span></dt><dd>任務資料夾裡的位置，照磁碟上的名稱寫</dd><dt><code>size</code> <span class="type"><code>number</code></span></dt><dd>確定才寫</dd><dt><code>received</code> <span class="type"><code>number</code></span></dt><dd></dd><dt><code>ready</code> <span class="type"><code>number | [number, number][]</code></span></dt><dd>已經能讀的部分：從頭算起的長度，或好幾段 <code>[開始, 結束]</code>。寫了就能邊下邊播</dd><dt><code>film</code> <span class="type"><a href="#film"><code>Film</code></a></span></dt><dd>用時間播的影片</dd></dl>
+<p>完成時留下哪些檔案，看 <a href="/docs/engine/#engineonstart"><code>start.kind</code></a>：</p>
 <div class="table"><table><thead><tr><th><code>kind</code></th><th></th></tr></thead><tbody><tr><td><code>file</code></td><td>留下回報過的一個檔案</td></tr><tr><td><code>folder</code></td><td>整個資料夾都留下</td></tr><tr><td><code>unknown</code></td><td>回報了一個就是檔案，好幾個就是資料夾。沒回報的刪掉</td></tr></tbody></table></div>
 <pre><code class="language-js">indium.files([{ path: 'a.mp4', size: 9000000, received: 3000000, ready: [[0, 2000000], [8000000, 9000000]] }]);
 </code></pre>
 <h2 id="state"><code>state()</code></h2>
 <pre class="signature"><code class="language-ts">indium.state(state: State): void
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>report.state</code></p>
 <p>改變任務的狀態。</p>
-<div class="table"><table><thead><tr><th>值</th><th></th></tr></thead><tbody><tr><td><code>'running'</code></td><td>執行中</td></tr><tr><td><code>'completed'</code></td><td>完成。先回報 <code>files</code></td></tr><tr><td><code>'seeding'</code></td><td>下載完了，還在上傳</td></tr><tr><td><code>{ failed: string }</code></td><td>失敗</td></tr><tr><td><code>{ needsUser: string }</code></td><td>等使用者按繼續。要問問題用 <a href="/docs/prompt/"><code>indium.prompt</code></a></td></tr><tr><td><code>{ needsLogin: string | true, message?: string }</code></td><td>登入過期。使用者登入後自動再開始。值是<a href="/docs/accounts/#accounts">帳號</a>的 id，<code>true</code> 是第一個</td></tr></tbody></table></div>
+<div class="table pairs"><table><thead><tr><th>值</th><th></th></tr></thead><tbody><tr><td><code>'running'</code></td><td>執行中</td></tr><tr><td><code>'completed'</code></td><td>完成。先回報 <code>files</code></td></tr><tr><td><code>'seeding'</code></td><td>下載完了，還在上傳</td></tr><tr><td><code>{ failed: string }</code></td><td>失敗</td></tr><tr><td><code>{ needsUser: string }</code></td><td>等使用者按繼續。要問問題用 <a href="/docs/prompt/"><code>indium.prompt</code></a></td></tr><tr><td><code>{ needsLogin: string | true, message?: string }</code></td><td>登入過期。使用者登入後自動再開始。值是<a href="/docs/settings/#accounts">帳號</a>的 id，<code>true</code> 是第一個</td></tr></tbody></table></div>
 <p><code>completed</code>、<code>failed</code>、<code>needsLogin</code> 之後程式就結束。</p>
 <h2 id="save"><code>save()</code></h2>
 <pre class="signature"><code class="language-ts">indium.save(value: any): void
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>report.save</code></p>
 <p>保存進度，下次在 <code>start.saved</code>。要能轉成 JSON。</p>
 <h2 id="setfilename"><code>setFileName()</code></h2>
 <pre class="signature"><code class="language-ts">indium.setFileName(name: string): void
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>report.setFileName</code></p>
 <p>替任務取名字。使用者取過（<code>start.name</code> 不是 <code>null</code>）就不會改。完成之前都能用，資料夾只能取一次。</p>
 <h2 id="film"><code>Film</code></h2>
 <p>一直變長或跳著抓的影片，單位是秒。檔案要是分段的 MP4（fMP4），不寫 <code>size</code>。</p>
-<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>from</code>、<code>to</code></td><td><code>number</code></td><td>拿得到的範圍</td></tr><tr><td><code>live</code></td><td><code>boolean</code></td><td>直播</td></tr><tr><td><code>lost</code></td><td><code>[number, number][]</code></td><td>不會有了的部分。其他的缺口播放器會等</td></tr></tbody></table></div>
+<dl><dt><code>from</code>、<code>to</code> <span class="type"><code>number</code></span></dt><dd>拿得到的範圍</dd><dt><code>live</code> <span class="type"><code>boolean</code></span></dt><dd>直播</dd><dt><code>lost</code> <span class="type"><code>[number, number][]</code></span></dt><dd>不會有了的部分。其他的缺口播放器會等</dd></dl>
 <pre><code class="language-js">indium.files([{ path: 'a.mp4', ready: 52000000, film: { from: 0, to: 6000, live: false, lost: [[750, 756]] } }]);
-</code></pre><p class="next"><a href="/docs/engine/">← <code>indium.engine</code></a><a href="/docs/subtasks/"><code>indium.create</code> →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#progress">progress()</a></li><li><a href="#files">files()</a></li><li><a href="#state">state()</a></li><li><a href="#save">save()</a></li><li><a href="#setfilename">setFileName()</a></li><li><a href="#film">Film</a></li></ul></aside></div>
+</code></pre><p class="next"><a href="/docs/tasks/">← 建立任務</a><a href="/docs/subtasks/">子任務 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#progress">progress()</a></li><li><a href="#files">files()</a></li><li><a href="#state">state()</a></li><li><a href="#save">save()</a></li><li><a href="#setfilename">setFileName()</a></li><li><a href="#film">Film</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

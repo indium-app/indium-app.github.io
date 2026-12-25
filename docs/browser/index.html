@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>indium.browser・Indium</title>
-<meta name="description" content="插件的瀏覽器：分頁、工具列、錄製。">
-<meta property="og:title" content="indium.browser・Indium">
-<meta property="og:description" content="插件的瀏覽器：分頁、工具列、錄製。">
+<title>瀏覽器・Indium</title>
+<meta name="description" content="插件自己的瀏覽器：分頁、工具列、下載和找到的媒體。">
+<meta property="og:title" content="瀏覽器・Indium">
+<meta property="og:description" content="插件自己的瀏覽器：分頁、工具列、下載和找到的媒體。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/browser/">
 <link rel="canonical" href="https://indium-app.github.io/docs/browser/">
@@ -26,54 +26,64 @@
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
 </header>
-<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li><li><a href="/docs/architecture/">架構</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/" aria-current=page><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/net/"><code>indium.net</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/handle/">handle</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/interface/">介面</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="indiumbrowser"><code>indium.browser</code></h1>
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/" aria-current=page>瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 3 App</p><h1 id="瀏覽器">瀏覽器</h1><p class="lead">插件自己的瀏覽器：分頁、工具列、下載和找到的媒體。</p>
 <div class="table"><table><tbody><tr><td>可用</td><td>UI、守護進程</td></tr><tr><td>宣告</td><td><a href="/docs/manifest/#browser"><code>browser</code></a>，或<a href="/docs/manifest/#page">網址的畫面</a></td></tr><tr><td>權限</td><td><a href="/docs/permissions/#web"><code>web</code></a></td></tr></tbody></table></div>
-<p>網址列、分頁、下載數由 Indium 做。分頁的動靜見<a href="/docs/events/">事件</a>。</p>
-<div class="table summary"><table><tbody><tr><td><a href="#tabs"><code>tabs()</code></a></td><td>全部的分頁，包括已經交給任務的</td></tr><tr><td><a href="#open"><code>open()</code></a></td><td>開新分頁</td></tr><tr><td><a href="#present"><code>present()</code></a></td><td>關掉面板，讓瀏覽器回到前面</td></tr><tr><td><a href="#setbadge"><code>setBadge()</code></a></td><td>設定工具列按鈕上的標記，最多 4 個字</td></tr><tr><td><a href="#openpanel"><code>openPanel()</code></a></td><td>打開按鈕的面板</td></tr><tr><td><a href="#closepanel"><code>closePanel()</code></a></td><td>關掉面板</td></tr><tr><td><a href="#detect"><code>detect()</code></a></td><td>開關全螢幕偵測，回傳現在的值</td></tr><tr><td><a href="#record"><code>record()</code></a></td><td>開關 MSE 錄製，回傳現在的值</td></tr><tr><td><a href="#backgroundroute"><code>backgroundRoute()</code></a></td><td>下一次換頁由 Indium 在背景抓，給一定會變成下載的連結用</td></tr><tr><td><a href="#tab"><code>Tab</code></a></td><td>分頁</td></tr><tr><td><a href="#foundmedia"><code>FoundMedia</code></a></td><td><code>web.sniff</code> 找到的影片或聲音</td></tr></tbody></table></div>
-<h2 id="tabs"><code>tabs()</code></h2>
+<p>網址列、分頁、下載數由 App 做。你宣告按鈕和能去的網站，用 <a href="/docs/ui/#on"><code>indium.on()</code></a> 收事件。</p>
+<div class="table summary"><table><tbody><tr><td><a href="#browsertabs"><code>browser.tabs()</code></a></td><td>全部的分頁，包括已經交給任務的</td></tr><tr><td><a href="#browseropen"><code>browser.open()</code></a></td><td>開新分頁</td></tr><tr><td><a href="#browserpresent"><code>browser.present()</code></a></td><td>關掉面板，讓瀏覽器回到前面</td></tr><tr><td><a href="#browsersetbadge"><code>browser.setBadge()</code></a></td><td>設定工具列按鈕上的標記，最多 4 個字</td></tr><tr><td><a href="#browseropenpanel"><code>browser.openPanel()</code></a></td><td>打開按鈕的面板</td></tr><tr><td><a href="#browserclosepanel"><code>browser.closePanel()</code></a></td><td>關掉面板</td></tr><tr><td><a href="#browserdetect"><code>browser.detect()</code></a></td><td>開關全螢幕偵測，回傳現在的值</td></tr><tr><td><a href="#browserrecord"><code>browser.record()</code></a></td><td>開關 MSE 錄製，回傳現在的值</td></tr><tr><td><a href="#browserbackgroundroute"><code>browser.backgroundRoute()</code></a></td><td>下一次換頁由 App 在背景抓，給一定會變成下載的連結用</td></tr><tr><td><a href="#tab"><code>Tab</code></a></td><td>分頁</td></tr><tr><td><a href="#foundmedia"><code>FoundMedia</code></a></td><td><code>web.sniff</code> 找到的影片或聲音</td></tr></tbody></table></div>
+<h2 id="browsertabs"><code>browser.tabs()</code></h2>
 <pre class="signature"><code class="language-ts">indium.browser.tabs(): Promise&lt;Tab[]&gt;
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>browser.tabs</code></p>
 <p>全部的分頁，包括已經交給任務的。</p>
-<h2 id="open"><code>open()</code></h2>
+<h2 id="browseropen"><code>browser.open()</code></h2>
 <pre class="signature"><code class="language-ts">indium.browser.open(options?: { url?: string; active?: boolean }): Promise&lt;Tab&gt;
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>browser.open</code></p>
 <p>開新分頁。</p>
-<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th>預設</th><th></th></tr></thead><tbody><tr><td><code>url</code></td><td><code>string</code></td><td><code>browser.home</code></td><td>http 或 https</td></tr><tr><td><code>active</code></td><td><code>boolean</code></td><td><code>true</code></td><td>切換到它</td></tr></tbody></table></div>
+<dl><dt><code>url</code> <span class="type"><code>string</code></span> <span class="other">預設 <code>browser.home</code></span></dt><dd>http 或 https</dd><dt><code>active</code> <span class="type"><code>boolean</code></span> <span class="other">預設 <code>true</code></span></dt><dd>切換到它</dd></dl>
 <p>畫面是一個網站的插件沒有分頁可以開，丟出 <code>MessageError</code>。</p>
-<h2 id="present"><code>present()</code></h2>
+<h2 id="browserpresent"><code>browser.present()</code></h2>
 <pre class="signature"><code class="language-ts">indium.browser.present(): Promise&lt;void&gt;
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>browser.present</code></p>
 <p>關掉面板，讓瀏覽器回到前面。插件的畫面要開著。</p>
-<h2 id="setbadge"><code>setBadge()</code></h2>
+<h2 id="browsersetbadge"><code>browser.setBadge()</code></h2>
 <pre class="signature"><code class="language-ts">indium.browser.setBadge(button: string, text?: string | number): Promise&lt;void&gt;
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>browser.setBadge</code></p>
 <p>設定工具列按鈕上的標記，最多 4 個字。空的就拿掉。</p>
-<h2 id="openpanel"><code>openPanel()</code></h2>
+<h2 id="browseropenpanel"><code>browser.openPanel()</code></h2>
 <pre class="signature"><code class="language-ts">indium.browser.openPanel(button: string): Promise&lt;void&gt;
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>browser.openPanel</code></p>
 <p>打開按鈕的面板。瀏覽器要在畫面上。</p>
-<h2 id="closepanel"><code>closePanel()</code></h2>
+<h2 id="browserclosepanel"><code>browser.closePanel()</code></h2>
 <pre class="signature"><code class="language-ts">indium.browser.closePanel(): Promise&lt;void&gt;
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>browser.closePanel</code></p>
 <p>關掉面板。</p>
-<h2 id="detect"><code>detect()</code></h2>
+<h2 id="browserdetect"><code>browser.detect()</code></h2>
 <pre class="signature"><code class="language-ts">indium.browser.detect(kind: 'fullscreen', on?: boolean): Promise&lt;boolean | null&gt;
 </code></pre>
-<p>開關全螢幕偵測，回傳現在的值。不寫 <code>on</code> 只回傳。app 會記住；還沒設定過是 <code>null</code>。</p>
-<p>打開後，影片要進全螢幕時送 <a href="/docs/events/#fullscreen"><code>fullscreen</code></a> 事件，不管它播的是什麼。網站自己把播放器放大到整頁的不算。要宣告 <code>web.sniff</code> 的 <code>fullscreen</code>。改變時目前的網頁會重新載入。</p>
-<h2 id="record"><code>record()</code></h2>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>browser.detect</code></p>
+<p>開關全螢幕偵測，回傳現在的值。不寫 <code>on</code> 只回傳。App 會記住；還沒設定過是 <code>null</code>。</p>
+<p>打開後，影片要進全螢幕時送 <a href="#fullscreen"><code>fullscreen</code></a> 事件，不管它播的是什麼。網站自己把播放器放大到整頁的不算。要宣告 <code>web.sniff</code> 的 <code>fullscreen</code>。改變時目前的網頁會重新載入。</p>
+<h2 id="browserrecord"><code>browser.record()</code></h2>
 <pre class="signature"><code class="language-ts">indium.browser.record(kind: 'mse', on?: boolean): Promise&lt;boolean | null&gt;
 </code></pre>
-<p>開關 MSE 錄製，回傳現在的值。不寫 <code>on</code> 只回傳。app 會記住；還沒設定過是 <code>null</code>。</p>
-<p>打開後，網頁要用 MSE 播放時送 <a href="/docs/events/#mediasource"><code>mediaSource</code></a> 事件，回答之前影片不會播。要宣告 <code>web.sniff</code> 的 <code>mse</code>。改變時目前的網頁會重新載入。只支援 MP4 分段，不支援 DRM。</p>
-<h2 id="backgroundroute"><code>backgroundRoute()</code></h2>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>browser.record</code></p>
+<p>開關 MSE 錄製，回傳現在的值。不寫 <code>on</code> 只回傳。App 會記住；還沒設定過是 <code>null</code>。</p>
+<p>打開後，網頁要用 MSE 播放時送 <a href="#mediasource"><code>mediaSource</code></a> 事件，回答之前影片不會播。要宣告 <code>web.sniff</code> 的 <code>mse</code>。改變時目前的網頁會重新載入。只支援 MP4 分段，不支援 DRM。</p>
+<h2 id="browserbackgroundroute"><code>browser.backgroundRoute()</code></h2>
 <pre class="signature"><code class="language-ts">indium.browser.backgroundRoute(options?: { timeout?: number } | false): Promise&lt;boolean&gt;
 </code></pre>
-<p>下一次換頁由 Indium 在背景抓，給一定會變成下載的連結用。</p>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>browser.backgroundRoute</code></p>
+<p>下一次換頁由 App 在背景抓，給一定會變成下載的連結用。</p>
 <p><code>timeout</code> 是有效的秒數，5 到 600，預設 60。<code>false</code> 取消。要宣告 <code>web.downloads</code> 或 <code>web.sniff</code>，沒有就丟出 <code>MessageError</code>。</p>
 <h2 id="tab"><code>Tab</code></h2>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>tab.navigate</code>、<code>tab.back</code>、<code>tab.forward</code>、<code>tab.reload</code>、<code>tab.stop</code>、<code>tab.activate</code>、<code>tab.close</code>、<code>tab.state</code>、<code>tab.requests</code>、<code>tab.evaluate</code></p>
 <p>分頁。屬性是拿到它時的狀態，<a href="#tab"><code>state()</code></a> 給最新的。</p>
-<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>kind</code>、<code>id</code>、<code>title</code></td><td><code>string</code></td><td><code>kind</code> 是 <code>tab</code>，見 <a href="/docs/handle/">handle</a></td></tr><tr><td><code>url</code></td><td><code>string | null</code></td><td></td></tr><tr><td><code>loading</code>、<code>active</code></td><td><code>boolean</code></td><td></td></tr><tr><td><code>progress</code></td><td><code>number</code></td><td>載入進度，0 到 1</td></tr><tr><td><code>discarded</code></td><td><code>boolean</code></td><td>網頁還沒載入（App 重開後還原的分頁）。<code>activate()</code> 或 <code>navigate()</code> 之後才能 <code>evaluate</code></td></tr><tr><td><code>task</code></td><td><code>boolean</code></td><td>已經<a href="/docs/types/#分頁">交給任務</a></td></tr></tbody></table></div>
+<dl><dt><code>kind</code>、<code>id</code>、<code>title</code> <span class="type"><code>string</code></span></dt><dd><code>kind</code> 是 <code>tab</code>，見 <a href="/docs/types/#handle">handle</a></dd><dt><code>url</code> <span class="type"><code>string | null</code></span></dt><dd></dd><dt><code>loading</code>、<code>active</code> <span class="type"><code>boolean</code></span></dt><dd></dd><dt><code>progress</code> <span class="type"><code>number</code></span></dt><dd>載入進度，0 到 1</dd><dt><code>discarded</code> <span class="type"><code>boolean</code></span></dt><dd>網頁還沒載入（App 重開後還原的分頁）。<code>activate()</code> 或 <code>navigate()</code> 之後才能 <code>evaluate</code></dd><dt><code>task</code> <span class="type"><code>boolean</code></span></dt><dd>已經<a href="/docs/types/#分頁">交給任務</a></dd></dl>
 <div class="table"><table><thead><tr><th>函式</th><th>回傳</th><th></th></tr></thead><tbody><tr><td><code>navigate(url: string)</code></td><td><code>Promise&lt;void&gt;</code></td><td></td></tr><tr><td><code>back()</code>、<code>forward()</code>、<code>reload()</code>、<code>stop()</code></td><td><code>Promise&lt;void&gt;</code></td><td></td></tr><tr><td><code>activate()</code>、<code>close()</code></td><td><code>Promise&lt;void&gt;</code></td><td>切換、關掉。交給任務的分頁不行</td></tr><tr><td><code>state()</code></td><td><code>Promise&lt;Tab&gt;</code></td><td></td></tr><tr><td><code>requests()</code></td><td><code>Promise&lt;FoundMedia[]&gt;</code></td><td>這一頁<a href="#foundmedia">找到的媒體</a>，舊的在前。換頁後重新算</td></tr><tr><td><code>evaluate(script, arg?)</code></td><td><code>Promise&lt;any&gt;</code></td><td>在網頁裡執行</td></tr></tbody></table></div>
 <p>分頁關掉後，丟出 <code>InvalidStateError</code>。</p>
 <p><strong><code>evaluate</code></strong> 的 <code>script</code> 是函式，或一段函式的內容（用 <code>arg</code> 拿參數）。函式會轉成文字送進網頁，看不到外面的變數。<code>arg</code> 和結果都要能轉成 JSON。它看得到網頁的內容，看不到網頁自己的變數；要看得到，宣告 <a href="/docs/permissions/#web"><code>web.script: "page"</code></a>。</p>
@@ -82,7 +92,77 @@ await tab.evaluate((selector) =&gt; document.querySelector(selector).click(), '#
 </code></pre>
 <h2 id="foundmedia"><code>FoundMedia</code></h2>
 <p><code>web.sniff</code> 找到的影片或聲音。</p>
-<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>ref</code></td><td><code>string</code></td><td><a href="/docs/types/#代號">代號</a>。分頁關掉前都能用</td></tr><tr><td><code>media</code></td><td><code>'hls' | 'dash' | 'video' | 'audio'</code></td><td></td></tr><tr><td><code>url</code></td><td><code>string</code></td><td></td></tr><tr><td><code>response</code></td><td><code>{ type?: string; size?: number }</code></td><td></td></tr><tr><td><code>playing</code></td><td><code>boolean</code></td><td>網頁正在播它。只有 <code>requests()</code> 有，要宣告 <code>web.sniff</code> 的 <code>fullscreen</code></td></tr></tbody></table></div>
+<dl><dt><code>ref</code> <span class="type"><code>string</code></span></dt><dd><a href="/docs/types/#代號">代號</a>。分頁關掉前都能用</dd><dt><code>media</code> <span class="type"><code>'hls' | 'dash' | 'video' | 'audio'</code></span></dt><dd></dd><dt><code>url</code> <span class="type"><code>string</code></span></dt><dd></dd><dt><code>response</code> <span class="type"><code>{ type?: string; size?: number }</code></span></dt><dd></dd><dt><code>playing</code> <span class="type"><code>boolean</code></span></dt><dd>網頁正在播它。只有 <code>requests()</code> 有，要宣告 <code>web.sniff</code> 的 <code>fullscreen</code></dd></dl>
+<h2 id="事件">事件</h2>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>daemon.browser</code></p>
+<p>用 <a href="/docs/ui/#on"><code>indium.on(名稱, 處理函式)</code></a> 註冊。沒在跑的程式會被啟動。</p>
+<div class="table pairs"><table><thead><tr><th>事件</th><th></th></tr></thead><tbody><tr><td><a href="#tabcreated"><code>tabCreated</code></a>、<a href="#tabactivated"><code>tabActivated</code></a>、<a href="#tabtransferred"><code>tabTransferred</code></a>、<a href="#tabclosed"><code>tabClosed</code></a></td><td>分頁</td></tr><tr><td><a href="#navigation"><code>navigation</code></a></td><td>換頁</td></tr><tr><td><a href="#toolbar"><code>toolbar</code></a>、<a href="#menu"><code>menu</code></a></td><td>使用者按了按鈕、長按選單</td></tr><tr><td><a href="#message"><code>message</code></a></td><td>網頁腳本送來的</td></tr><tr><td><a href="#download"><code>download</code></a></td><td>網頁要下載</td></tr><tr><td><a href="#sniff"><code>sniff</code></a>、<a href="#fullscreen"><code>fullscreen</code></a>、<a href="#mediasource"><code>mediaSource</code></a></td><td>影片和聲音</td></tr><tr><td><a href="#openapp"><code>openApp</code></a></td><td>網頁要打開別的 App</td></tr></tbody></table></div>
+<h3 id="tabcreated"><code>tabCreated</code></h3>
+<p>開了新分頁。</p>
+<dl><dt><code>tab</code> <span class="type"><a href="/docs/browser/#tab"><code>Tab</code></a></span></dt><dd></dd><dt><code>reason</code> <span class="type"><code>'user' | 'window' | 'link' | 'plugin'</code></span></dt><dd><code>window</code> 是網頁開的視窗</dd><dt><code>url</code> <span class="type"><code>string | null</code></span></dt><dd></dd><dt><code>opener</code> <span class="type"><code>Tab | null</code></span></dt><dd></dd></dl>
+<h3 id="tabactivated"><code>tabActivated</code></h3>
+<p>切換了分頁。屬性：<code>tab</code>。</p>
+<h3 id="tabtransferred"><code>tabTransferred</code></h3>
+<p>分頁<a href="/docs/types/#分頁">交給任務</a>了。屬性：<code>tab</code>。</p>
+<h3 id="tabclosed"><code>tabClosed</code></h3>
+<p>分頁關了。</p>
+<dl><dt><code>tab</code> <span class="type"><a href="/docs/browser/#tab"><code>Tab</code></a></span></dt><dd></dd><dt><code>by</code> <span class="type"><code>'user' | 'page' | 'plugin' | 'task'</code></span></dt><dd></dd></dl>
+<h3 id="navigation"><code>navigation</code></h3>
+<p>分頁換頁。</p>
+<dl><dt><code>tab</code> <span class="type"><a href="/docs/browser/#tab"><code>Tab</code></a></span></dt><dd></dd><dt><code>state</code> <span class="type"><code>'committed' | 'finished' | 'failed'</code></span></dt><dd></dd><dt><code>error</code> <span class="type"><code>string</code></span></dt><dd><code>failed</code> 時才有</dd></dl>
+<h3 id="toolbar"><code>toolbar</code></h3>
+<p>按了沒有面板的<a href="/docs/manifest/#browser">工具列按鈕</a>。</p>
+<dl><dt><code>button</code> <span class="type"><code>string</code></span></dt><dd>按鈕的 id</dd><dt><code>tab</code> <span class="type"><code>Tab | null</code></span></dt><dd>目前的分頁</dd></dl>
+<h3 id="menu"><code>menu</code></h3>
+<p>按了長按連結選單裡<a href="/docs/permissions/#web">自己的項目</a>。</p>
+<dl><dt><code>item</code> <span class="type"><code>string</code></span></dt><dd>項目的 id</dd><dt><code>url</code> <span class="type"><code>string</code></span></dt><dd>連結</dd><dt><code>tab</code> <span class="type"><a href="/docs/browser/#tab"><code>Tab</code></a></span></dt><dd></dd></dl>
+<h3 id="message"><code>message</code></h3>
+<p><a href="/docs/scripts/">腳本</a>呼叫了 <a href="/docs/scripts/#hostpost"><code>host.post()</code></a>。</p>
+<dl><dt><code>data</code> <span class="type"><code>any</code></span></dt><dd></dd><dt><code>url</code> <span class="type"><code>string | null</code></span></dt><dd>網頁或 iframe 的網址</dd><dt><code>mainFrame</code> <span class="type"><code>boolean</code></span></dt><dd></dd><dt><code>tab</code> <span class="type"><a href="/docs/browser/#tab"><code>Tab</code></a></span></dt><dd></dd></dl>
+<h3 id="download"><code>download</code></h3>
+<p>網頁要打開或下載一個回應。<a href="/docs/permissions/#web"><code>web.downloads</code></a> 設成 <code>event</code> 時才送。</p>
+<dl><dt><code>ref</code> <span class="type"><code>string</code></span></dt><dd><a href="/docs/types/#代號">代號</a></dd><dt><code>asked</code> <span class="type"><code>boolean</code></span></dt><dd>使用者或網頁明說要下載</dd><dt><code>by</code> <span class="type"><code>'page' | 'user'</code></span></dt><dd></dd><dt><code>url</code>、<code>method</code> <span class="type"><code>string</code></span></dt><dd></dd><dt><code>content</code> <span class="type"><code>'http' | 'blob' | 'data' | 'other'</code></span></dt><dd></dd><dt><code>response</code> <span class="type"><code>object</code></span></dt><dd><code>status</code>、<code>name</code>、<code>type</code>、<code>size</code>、<code>attachment</code>（標明是附件）、<code>canShow</code>（瀏覽器能顯示）</dd><dt><code>can</code> <span class="type"><code>object</code></span></dt><dd><code>reissue</code>（能重新送出）、<code>resume</code>（能續傳）、<code>background</code>（能在背景下載）</dd><dt><code>tab</code> <span class="type"><a href="/docs/browser/#tab"><code>Tab</code></a></span></dt><dd></dd></dl>
+<p>用 <code>ref</code> 呼叫 <a href="/docs/tasks/#taskscreate"><code>tasks.create</code></a> 就下載；沒有呼叫，網頁照常打開。網頁在等，5 秒內沒有回答就照 <code>on</code> 的規則，代號也失效。</p>
+<pre><code class="language-js">indium.on('download', async (e) =&gt; {
+  const { attachment, canShow, type } = e.response;
+  if (e.asked || attachment || !canShow || type === 'application/pdf') {
+    await indium.tasks.create({ files: [{ ref: e.ref }] });
+  }
+});
+</code></pre>
+<h3 id="openapp"><code>openApp</code></h3>
+<p>網頁要去別的網站，或 App 自己的網址。<a href="/docs/permissions/#web"><code>web.openApps</code></a> 設成 <code>event</code> 時才送。</p>
+<dl><dt><code>url</code> <span class="type"><code>string</code></span></dt><dd></dd><dt><code>tab</code> <span class="type"><a href="/docs/browser/#tab"><code>Tab</code></a></span></dt><dd></dd></dl>
+<p>回傳 <code>true</code>，有 App 認得就跳過去。其他的都留在網頁裡開。網頁在等，5 秒內沒有回答就不跳。</p>
+<pre><code class="language-js">indium.on('openApp', ({ url }) =&gt; url.startsWith('https://maps.apple.com/'));
+</code></pre>
+<h3 id="sniff"><code>sniff</code></h3>
+<p>找到影片或聲音。<a href="/docs/permissions/#web"><code>web.sniff</code></a> 有宣告的才送。</p>
+<p>屬性是 <a href="/docs/browser/#foundmedia"><code>FoundMedia</code></a> 的，加上 <code>tab</code>。</p>
+<pre><code class="language-js">indium.on('sniff', async (e) =&gt; {
+  const found = await e.tab.requests();
+  await indium.browser.setBadge('media', found.length);
+});
+</code></pre>
+<h3 id="fullscreen"><code>fullscreen</code></h3>
+<p>影片要進全螢幕，<a href="#browserdetect">偵測</a>打開時才送。影片會停下來等。</p>
+<dl><dt><code>ref</code> <span class="type"><code>string</code></span></dt><dd><a href="/docs/types/#代號">代號</a></dd><dt><code>media</code> <span class="type"><code>'hls' | 'dash' | 'video' | 'audio' | 'mse'</code></span></dt><dd></dd><dt><code>url</code> <span class="type"><code>string | null</code></span></dt><dd>影片的網址。MSE 和網頁自己做的檔案（<code>blob:</code>）是 <code>null</code></dd><dt><code>title</code> <span class="type"><code>string</code></span></dt><dd>網頁的標題</dd><dt><code>response</code> <span class="type"><code>{ type?: string; size?: number }</code></span></dt><dd></dd><dt><code>duration</code> <span class="type"><code>number | null</code></span></dt><dd>影片長度，秒。直播的不準</dd><dt><code>currentTime</code> <span class="type"><code>number | null</code></span></dt><dd>播到哪裡，秒</dd><dt><code>tab</code> <span class="type"><a href="/docs/browser/#tab"><code>Tab</code></a></span></dt><dd></dd></dl>
+<p>用 <code>ref</code> 呼叫 <code>tasks.create</code>，使用者同意就下載這個影片，影片停在原地。取消、或沒有建立任務，就進全螢幕。</p>
+<p><code>mse</code> 的會從目前位置接手，分頁<a href="/docs/types/#分頁">變成任務的</a>；<code>options</code> 可以寫範圍和連播，看 <a href="/docs/types/#內建引擎的選項"><code>builtin/webmse</code> 的選項</a>。</p>
+<p>攝影機、視訊通話和 DRM 的影片不送，直接進全螢幕。</p>
+<pre><code class="language-js">indium.on('fullscreen', async (e) =&gt; {
+  await indium.tasks.create({ files: [{ ref: e.ref, name: `${e.title}.mp4` }] });
+});
+</code></pre>
+<h3 id="mediasource"><code>mediaSource</code></h3>
+<p>網頁要用 MSE 播放，<a href="#browserrecord">錄製</a>打開時才送。</p>
+<dl><dt><code>ref</code> <span class="type"><code>string</code></span></dt><dd><a href="/docs/types/#代號">代號</a></dd><dt><code>title</code> <span class="type"><code>string</code></span></dt><dd></dd><dt><code>url</code> <span class="type"><code>string | null</code></span></dt><dd></dd><dt><code>tab</code> <span class="type"><a href="/docs/browser/#tab"><code>Tab</code></a></span></dt><dd></dd></dl>
+<p>用 <code>ref</code> 呼叫 <code>tasks.create</code> 就開始錄，分頁<a href="/docs/types/#分頁">變成任務的</a>。影片會等使用者回答；取消就照原本的方式播。錄製中不要換頁。</p>
+<p><code>options</code> 可以寫範圍和連播，看 <a href="/docs/types/#內建引擎的選項"><code>builtin/webmse</code> 的選項</a>。</p>
+<pre><code class="language-js">indium.on('mediaSource', async (e) =&gt; {
+  await indium.tasks.create({ name: e.title, files: [{ ref: e.ref }] });
+});
+</code></pre>
 <h2 id="範例">範例</h2>
 <figure><figcaption>pictures/plugin.json</figcaption><pre><code class="language-json">{
   "id": "pictures",
@@ -130,7 +210,7 @@ indium.on('toolbar', async (e) =&gt; {
     files: urls.map((url) =&gt; ({ request: { url, headers: { Referer: e.tab.url } } })),
   });
 });
-</code></pre></figure><p class="next"><a href="/docs/tasks/">← <code>indium.tasks</code></a><a href="/docs/events/"><code>indium.on</code> →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#tabs">tabs()</a></li><li><a href="#open">open()</a></li><li><a href="#present">present()</a></li><li><a href="#setbadge">setBadge()</a></li><li><a href="#openpanel">openPanel()</a></li><li><a href="#closepanel">closePanel()</a></li><li><a href="#detect">detect()</a></li><li><a href="#record">record()</a></li><li><a href="#backgroundroute">backgroundRoute()</a></li><li><a href="#tab">Tab</a></li><li><a href="#foundmedia">FoundMedia</a></li><li><a href="#範例">範例</a></li></ul></aside></div>
+</code></pre></figure><p class="next"><a href="/docs/screen/">← 畫面</a><a href="/docs/web/">背景網頁 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#browsertabs">browser.tabs()</a></li><li><a href="#browseropen">browser.open()</a></li><li><a href="#browserpresent">browser.present()</a></li><li><a href="#browsersetbadge">browser.setBadge()</a></li><li><a href="#browseropenpanel">browser.openPanel()</a></li><li><a href="#browserclosepanel">browser.closePanel()</a></li><li><a href="#browserdetect">browser.detect()</a></li><li><a href="#browserrecord">browser.record()</a></li><li><a href="#browserbackgroundroute">browser.backgroundRoute()</a></li><li><a href="#tab">Tab</a></li><li><a href="#foundmedia">FoundMedia</a></li><li><a href="#事件">事件</a></li><li><a href="#範例">範例</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

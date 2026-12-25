@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>WASM・Indium</title>
-<meta name="description" content="WebAssembly 寫的 Task 和守護進程：編譯、檔案、連線。">
+<meta name="description" content="env: &quot;wasm&quot;。WASI 0.3 的 component，用 Rust、Go 或其他語言寫。">
 <meta property="og:title" content="WASM・Indium">
-<meta property="og:description" content="WebAssembly 寫的 Task 和守護進程：編譯、檔案、連線。">
+<meta property="og:description" content="env: &quot;wasm&quot;。WASI 0.3 的 component，用 Rust、Go 或其他語言寫。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/wasm/">
 <link rel="canonical" href="https://indium-app.github.io/docs/wasm/">
@@ -26,25 +26,37 @@
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
 </header>
-<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li><li><a href="/docs/architecture/">架構</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/net/"><code>indium.net</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/handle/">handle</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/interface/">介面</a></li><li><a href="/docs/wasm/" aria-current=page>WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="wasm">WASM</h1>
-<div class="table"><table><tbody><tr><td>可用</td><td>Task、<a href="/docs/daemon/">守護進程</a></td></tr><tr><td>宣告</td><td><code>env: "wasm"</code>、<code>entry</code></td></tr><tr><td>格式</td><td>WASI 0.3 的 component，底下也可以用 0.2。Rust：<code>wasm32-wasip3</code>；<a href="#go">Go</a>：<code>componentize-go</code></td></tr><tr><td>函式</td><td><a href="/docs/interface/">介面</a></td></tr><tr><td>記憶體</td><td>1 GB</td></tr><tr><td>紀錄</td><td>stdout、stderr、<code>log.write</code></td></tr></tbody></table></div>
-<pre><code class="language-json">"engine": {
-  "env": "wasm",
-  "entry": "unpack.wasm",
-  "permissions": { "network": ["files.example.com"] }
-}
-</code></pre>
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/" aria-current=page>WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 4 Runtime</p><h1 id="wasm">WASM</h1><p class="lead">env: &quot;wasm&quot;。WASI 0.3 的 component，用 Rust、Go 或其他語言寫。</p>
+<div class="table"><table><tbody><tr><td>可以寫</td><td><a href="/docs/engine/">Task</a>、<a href="/docs/daemon/">守護進程</a></td></tr><tr><td>宣告</td><td><code>env: "wasm"</code>、<code>entry</code></td></tr><tr><td>格式</td><td>WASI 0.3 的 component，底下也可以用 0.2</td></tr><tr><td>記憶體</td><td>1 GB</td></tr><tr><td>紀錄</td><td>stdout、stderr、<code>log.write</code></td></tr></tbody></table></div>
 <p>iOS 上是直譯執行，比電腦慢很多。沒有執行緒。</p>
-<p>完整的例子是 <code>Samples/indium-plugin-unpack</code>。</p>
-<h2 id="編譯">編譯</h2>
-<ol><li>把 <a href="https://github.com/HuJK/indium-download-manager/blob/main/Wasm/wit/indium.wit"><code>indium.wit</code></a> 複製到 <code>wit/</code>。</li><li>選一個 world：Task 是 <code>task-program</code>，守護進程是 <code>daemon-program</code>。</li><li>編譯，把 <code>.wasm</code> 放進插件的資料夾。</li></ol>
-<pre><code class="language-toml">[lib]
+<h2 id="接上-app">接上 App</h2>
+<ol><li>把 <a href="https://github.com/HuJK/indium-download-manager/blob/main/Wasm/wit/indium.wit"><code>indium.wit</code></a> 複製到 <code>wit/</code>，用它產生型別。</li><li>選一個 world：Task 是 <code>task-program</code>，守護進程是 <code>daemon-program</code>。</li><li>寫出 world 要的<a href="/docs/runtime/#app-呼叫你的">每一個函式</a>，App 會呼叫它們。不需要的留空。</li><li>呼叫<a href="/docs/runtime/#你的程式呼叫的">匯入的函式</a>做事。</li><li>編譯，把 <code>.wasm</code> 放進插件的資料夾，檔名寫在 <code>entry</code>。</li></ol>
+<h2 id="範例">範例</h2>
+<p>和<a href="/docs/start/">第一個插件</a>一樣，用 Rust 寫：</p>
+<figure><figcaption>hello-wasm/plugin.json</figcaption><pre><code class="language-json">{
+  "id": "hello-wasm",
+  "name": "Hello (WASM)",
+  "version": "1.0.0",
+  "type": "task",
+  "engine": {
+    "env": "wasm",
+    "entry": "hello.wasm",
+    "accepts": { "schemes": ["hello"] }
+  }
+}
+</code></pre></figure>
+<figure><figcaption>hello-wasm/Cargo.toml</figcaption><pre><code class="language-toml">[package]
+name = "hello"
+version = "1.0.0"
+edition = "2024"
+
+[lib]
 crate-type = ["cdylib"]
 
 [dependencies]
 wit-bindgen = { version = "0.64", features = ["async"] }
-</code></pre>
-<pre><code class="language-rust">wit_bindgen::generate!({ world: "task-program", path: "wit", generate_all });
+</code></pre></figure>
+<figure><figcaption>hello-wasm/src/lib.rs</figcaption><pre><code class="language-rs">wit_bindgen::generate!({ world: "task-program", path: "wit", generate_all });
 
 use exports::indium::plugin::engine::*;
 use indium::plugin::report;
@@ -52,24 +64,45 @@ use indium::plugin::report;
 struct Plugin;
 
 impl Guest for Plugin {
-    async fn add(_: Offer, _: Vec&lt;(String, Any)&gt;) -&gt; Result&lt;Answer, Error&gt; {
-        Ok(Answer::AsIs)
+    // hello://world was pasted: say which files are in it.
+    async fn add(offer: Offer, _: Vec&lt;(String, Any)&gt;) -&gt; Result&lt;Answer, Error&gt; {
+        let url = offer.url.unwrap_or_default();
+        let name = url.trim_start_matches("hello://").trim_end_matches('/');
+        let file = FileSpec { name: Some(format!("{name}.txt")), path: None, size: None, request: None, ref_: None, labels: vec![] };
+        Ok(Answer::Files(Listing { name: None, files: vec![file] }))
     }
+
+    // The user agreed: make the files in the task's folder.
     async fn start(begin: Begin) -&gt; Result&lt;(), Error&gt; {
-        std::fs::write(format!("{}/hello.txt", begin.folder), "hello").unwrap();
+        let name = &amp;begin.files[0].name;
+        std::fs::write(format!("{}/{name}", begin.folder), "Hello").map_err(failed)?;
+        let file = report::File { path: name.clone(), size: Some(5), received: None, ready: None, film: None };
+        report::files(&amp;begin.task, &amp;[file]);
         report::state(&amp;begin.task, &amp;report::TaskStatus::Completed);
         Ok(())
     }
-    // update、child、page、priority、stop、settings：不需要的留空
+
+    // Every function has to be there; what is not needed does nothing.
+    async fn update(_: String, _: Change, _: Vec&lt;TaskFile&gt;) -&gt; Result&lt;(), Error&gt; { Ok(()) }
+    async fn child(_: String, _: ChildNews, _: Subtask) -&gt; Result&lt;(), Error&gt; { Ok(()) }
+    async fn page(_: Option&lt;String&gt;, _: WebPage, _: PageDetail) -&gt; Result&lt;(), Error&gt; { Ok(()) }
+    async fn priority(_: String, _: Vec&lt;WantedFile&gt;) -&gt; Result&lt;(), Error&gt; { Ok(()) }
+    async fn stop(_: String, _: StopReason) {}
+    async fn settings(_: Vec&lt;(String, Any)&gt;, _: Vec&lt;String&gt;) {}
+}
+
+fn failed(error: std::io::Error) -&gt; Error {
+    Error { name: "Error".into(), message: error.to_string() }
 }
 
 export!(Plugin);
-</code></pre>
+</code></pre></figure>
 <pre><code class="language-sh">rustup target add wasm32-wasip3
 cargo build --release --target wasm32-wasip3
+cp target/wasm32-wasip3/release/hello.wasm .
 </code></pre>
-<p>world 裡的函式都要有。上架時別人要能編出一模一樣的檔案，見<a href="/docs/publish/#要編譯的插件">要編譯的插件</a>。</p>
-<h3 id="go">Go</h3>
+<p>大一點的例子是 <code>Samples/indium-plugin-unpack</code>。上架時別人要能編出一模一樣的檔案，見<a href="/docs/publish/#要編譯的插件">要編譯的插件</a>。</p>
+<h2 id="go">Go</h2>
 <p>用 <a href="https://github.com/bytecodealliance/componentize-go"><code>componentize-go</code></a>，要 Go 1.27.1 以上：</p>
 <pre><code class="language-sh">componentize-go -d wit -w task-program bindings
 componentize-go -d wit -w task-program build -o plugin.wasm
@@ -103,21 +136,21 @@ func Start(begin Begin) (out Done) {
 <h2 id="執行">執行</h2>
 <ul><li>函式之間只在 <code>await</code> 時輪流。長時間計算要偶爾讓一下，不然聽不到 <code>stop</code>：Rust 是 <code>wit_bindgen::yield_async().await</code>，Go 是 <code>async.Yield()</code>。</li><li><code>stop</code> 之後 5 秒還沒結束的，會被強制結束。</li><li>當掉或 <code>panic</code> 時任務失敗，原因在紀錄裡。</li></ul>
 <h2 id="檔案">檔案</h2>
-<div class="table"><table><thead><tr><th>路徑</th><th></th></tr></thead><tbody><tr><td><code>/task</code></td><td>Task 的任務資料夾。<code>add</code> 時沒有</td></tr><tr><td><code>/data</code></td><td>守護進程自己的資料夾，會留著</td></tr><tr><td><code>/tasks/&lt;任務 id&gt;</code></td><td>守護進程的任務資料夾，任務在跑時才有</td></tr><tr><td><code>/mnt/&lt;handle 的 id&gt;</code></td><td>掛載的 <a href="/docs/handle/">handle</a></td></tr></tbody></table></div>
+<div class="table pairs"><table><thead><tr><th>路徑</th><th></th></tr></thead><tbody><tr><td><code>/task</code></td><td>Task 的任務資料夾。<code>add</code> 時沒有</td></tr><tr><td><code>/data</code></td><td>守護進程自己的資料夾，會留著</td></tr><tr><td><code>/tasks/&lt;任務 id&gt;</code></td><td>守護進程的任務資料夾，任務在跑時才有</td></tr><tr><td><code>/mnt/&lt;handle 的 id&gt;</code></td><td>掛載的 <a href="/docs/types/#handle">handle</a></td></tr></tbody></table></div>
 <p><code>begin.folder</code> 就是任務資料夾的位置。</p>
 <p><code>files.mount(id)</code> 掛載使用者選的檔案或資料夾，回傳路徑，之後用 <code>std::fs</code> 或 <code>os</code> 讀寫。檔案是 <code>/mnt/&lt;id&gt;/&lt;檔名&gt;</code>。<code>files.unmount(id)</code> 提早拿掉。</p>
 <pre><code class="language-rust">let folder = prompt::folder(Some(task), false, false, question).await?.unwrap();
 let at = files::mount(folder.id).await?;
 for entry in std::fs::read_dir(&amp;at)? { … }
 </code></pre>
-<p>磁碟<a href="/docs/fs/#檔名">放不下的名稱</a>得到 <code>invalid</code>，可以先用 <code>files.info</code> 查。不能建立連結，得到 <code>not-permitted</code>。</p>
+<p>磁碟<a href="/docs/files/#檔名">放不下的名稱</a>得到 <code>invalid</code>，可以先用 <code>files.info</code> 查。不能建立連結，得到 <code>not-permitted</code>。</p>
 <h2 id="加密">加密</h2>
 <pre><code class="language-wit">digest: func(hash: string, data: list&lt;u8&gt;) -&gt; result&lt;list&lt;u8&gt;, error&gt;;
 hmac: func(hash: string, key: list&lt;u8&gt;, data: list&lt;u8&gt;) -&gt; result&lt;list&lt;u8&gt;, error&gt;;
 encrypt: func(cipher: cipher, data: list&lt;u8&gt;) -&gt; result&lt;list&lt;u8&gt;, error&gt;;
 decrypt: func(cipher: cipher, data: list&lt;u8&gt;) -&gt; result&lt;list&lt;u8&gt;, error&gt;;
 </code></pre>
-<p><a href="/docs/interface/">介面</a>的 <code>crypto</code>，由 App 用 CPU 的指令算。自己帶的實作是直譯執行，慢幾百倍。</p>
+<p><a href="/docs/runtime/">介面</a>的 <code>crypto</code>，由 App 用 CPU 的指令算。自己帶的實作是直譯執行，慢幾百倍。</p>
 <div class="table"><table><thead><tr><th><code>cipher</code></th><th></th></tr></thead><tbody><tr><td><code>name</code></td><td><code>AES-CBC</code>（PKCS #7 補齊）、<code>AES-CTR</code>、<code>AES-GCM</code>（最後 16 bytes 是 tag）</td></tr><tr><td><code>key</code></td><td>16、24 或 32 bytes</td></tr><tr><td><code>iv</code></td><td>16 bytes，<code>AES-GCM</code> 至少 12 bytes。<code>AES-CTR</code> 是第一個計數器</td></tr><tr><td><code>counter-length</code></td><td><code>AES-CTR</code> 的計數器有幾個 bit，預設 128</td></tr><tr><td><code>additional-data</code></td><td><code>AES-GCM</code> 一起驗證的資料</td></tr></tbody></table></div>
 <p><code>hash</code> 是 <code>SHA-1</code>、<code>SHA-256</code>、<code>SHA-384</code> 或 <code>SHA-512</code>。解不開時的錯誤是 <code>OperationError</code>。</p>
 <pre><code class="language-rust">use indium::plugin::crypto::{Cipher, decrypt};
@@ -126,8 +159,8 @@ let cipher = Cipher { name: "AES-CBC".into(), key, iv, counter_length: None, add
 let plain = decrypt(&amp;cipher, &amp;data)?;
 </code></pre>
 <h2 id="連線">連線</h2>
-<div class="table"><table><tbody><tr><td><code>http.fetch</code></td><td>和 JS 的 <a href="/docs/fetch/"><code>fetch</code></a> 一樣，有登入、代理和指紋</td></tr><tr><td><code>wasi:http</code></td><td>標準的 HTTP client，0.2 和 0.3</td></tr><tr><td><code>wasi:sockets</code></td><td>底層連線，0.2 和 0.3，Rust 是 <code>std::net</code>。要宣告 <a href="/docs/permissions/"><code>sockets</code></a></td></tr><tr><td><code>wasi:tls@0.3.0-draft</code></td><td>在 socket 上由 App 做 TLS，程式只看到明文，憑證由系統判斷。這是 WASI 的草案，正式版出來會跟著換</td></tr></tbody></table></div>
-<p>全部都要經過<a href="/docs/permissions/#防火牆">防火牆</a>。<code>wasi:sockets</code> 只照插件的規則；守護進程替任務連線時用 <code>http.fetch</code>，給它 <code>task</code>。</p><p class="next"><a href="/docs/interface/">← 介面</a><a href="/docs/linux/">Linux →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#編譯">編譯</a></li><li><a href="#執行">執行</a></li><li><a href="#檔案">檔案</a></li><li><a href="#加密">加密</a></li><li><a href="#連線">連線</a></li></ul></aside></div>
+<div class="table pairs"><table><tbody><tr><td><code>http.fetch</code></td><td>和 JS 的 <a href="/docs/network/"><code>fetch</code></a> 一樣，有登入、代理和指紋</td></tr><tr><td><code>wasi:http</code></td><td>標準的 HTTP client，0.2 和 0.3</td></tr><tr><td><code>wasi:sockets</code></td><td>底層連線，0.2 和 0.3，Rust 是 <code>std::net</code>。要宣告 <a href="/docs/permissions/"><code>sockets</code></a></td></tr><tr><td><code>wasi:tls@0.3.0-draft</code></td><td>在 socket 上由 App 做 TLS，程式只看到明文，憑證由系統判斷。這是 WASI 的草案，正式版出來會跟著換</td></tr></tbody></table></div>
+<p>全部都要經過<a href="/docs/permissions/#防火牆">防火牆</a>。<code>wasi:sockets</code> 只照插件的規則；守護進程替任務連線時用 <code>http.fetch</code>，給它 <code>task</code>。</p><p class="next"><a href="/docs/js/">← JavaScript</a><a href="/docs/linux/">Linux →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#接上-app">接上 App</a></li><li><a href="#範例">範例</a></li><li><a href="#go">Go</a></li><li><a href="#執行">執行</a></li><li><a href="#檔案">檔案</a></li><li><a href="#加密">加密</a></li><li><a href="#連線">連線</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>indium.engine・Indium</title>
-<meta name="description" content="要不要收一個網址、裡面有哪些檔案，和任務收到的消息。">
-<meta property="og:title" content="indium.engine・Indium">
-<meta property="og:description" content="要不要收一個網址、裡面有哪些檔案，和任務收到的消息。">
+<title>Task・Indium</title>
+<meta name="description" content="解析連結、下載。每個任務一份。">
+<meta property="og:title" content="Task・Indium">
+<meta property="og:description" content="解析連結、下載。每個任務一份。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/engine/">
 <link rel="canonical" href="https://indium-app.github.io/docs/engine/">
@@ -26,28 +26,32 @@
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
 </header>
-<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li><li><a href="/docs/architecture/">架構</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/" aria-current=page><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/net/"><code>indium.net</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/handle/">handle</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/interface/">介面</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="indiumengine"><code>indium.engine</code></h1>
-<div class="table"><table><tbody><tr><td>可用</td><td>Task、守護進程（除了 <code>onAdd</code>，每個事件多一個 <code>task</code>，是任務的 id）</td></tr><tr><td>宣告</td><td><a href="/docs/manifest/#engine"><code>engine</code></a> 或 <a href="/docs/manifest/#runtime"><code>runtime</code></a></td></tr></tbody></table></div>
-<p>每個函式註冊一個處理函式。</p>
-<ul><li>處理函式丟出錯誤，任務就失敗；<a href="/docs/runtime/#messageerror"><code>MessageError</code></a> 照原文顯示。<code>onPage</code>、<code>onStop</code> 的錯誤只寫進紀錄。</li><li>前一個結束才呼叫下一個，<code>onPage</code> 除外。不要在 <code>onStart</code> 裡等子任務完成。</li><li>一個處理函式最久 60 秒，等使用者和 FFmpeg 的時間不算。<code>onAdd</code> 沒有限制。</li></ul>
-<div class="table summary"><table><tbody><tr><td><a href="#onadd"><code>onAdd()</code></a></td><td>回答要不要收一個網址或檔案，裡面有哪些檔案</td></tr><tr><td><a href="#onstart"><code>onStart()</code></a></td><td>任務開始、繼續，或程式重新啟動</td></tr><tr><td><a href="#onupdate"><code>onUpdate()</code></a></td><td>使用者改了 <a href="/docs/settings/#位置"><code>taskOptions</code></a>，或任務的內容換了</td></tr><tr><td><a href="#onchild"><code>onChild()</code></a></td><td><a href="/docs/subtasks/">子任務</a>有消息</td></tr><tr><td><a href="#onpage"><code>onPage()</code></a></td><td>任務的<a href="/docs/web/">網頁</a>有消息，見 <a href="/docs/web/#pageevent"><code>PageEvent</code></a></td></tr><tr><td><a href="#onpriority"><code>onPriority()</code></a></td><td>有人在播任務裡的檔案，說明先後順序</td></tr><tr><td><a href="#onstop"><code>onStop()</code></a></td><td>要停了</td></tr><tr><td><a href="#addrequest"><code>AddRequest</code></a></td><td>網址或檔案，一次一種</td></tr><tr><td><a href="#wantedfile"><code>WantedFile</code></a></td><td>型別</td></tr></tbody></table></div>
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/" aria-current=page>Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 2 程式</p><h1 id="task">Task</h1><p class="lead">解析連結、下載。每個任務一份。</p>
+<div class="table"><table><thead><tr><th>你拿到</th><th>你給</th></tr></thead><tbody><tr><td>網址或檔案、選項</td><td>裡面有哪些檔案</td></tr><tr><td>開始、改了選項、要停了</td><td>進度、檔案、結果</td></tr><tr><td>子任務、網頁、播放位置的消息</td><td></td></tr></tbody></table></div>
+<div class="table"><table><tbody><tr><td>宣告</td><td><a href="/docs/manifest/#engine"><code>engine</code></a></td></tr><tr><td>runtime</td><td><a href="/docs/js/"><code>js</code></a>、<a href="/docs/wasm/"><code>wasm</code></a></td></tr><tr><td>可以用</td><td><a href="/docs/report/">回報</a>、<a href="/docs/subtasks/">子任務</a>、<a href="/docs/prompt/">提問</a>、<a href="/docs/web/">背景網頁</a>、<a href="/docs/storage/">資料</a>、<a href="/docs/network/">網路</a>、<a href="/docs/files/">檔案</a>、<a href="/docs/media/">加速</a></td></tr></tbody></table></div>
+<p>App 呼叫這些函式，你用 <code>indium.engine</code> 註冊。需要的才寫。<a href="/docs/daemon/">守護進程</a>也用這一組，每個事件多一個 <code>task</code>，是任務的 id。</p>
+<div class="table summary"><table><tbody><tr><td><a href="#engineonadd"><code>engine.onAdd()</code></a></td><td>回答要不要收一個網址或檔案，裡面有哪些檔案</td></tr><tr><td><a href="#engineonstart"><code>engine.onStart()</code></a></td><td>任務開始、繼續，或程式重新啟動</td></tr><tr><td><a href="#engineonupdate"><code>engine.onUpdate()</code></a></td><td>使用者改了 <a href="/docs/settings/#位置"><code>taskOptions</code></a>，或任務的內容換了</td></tr><tr><td><a href="#engineonchild"><code>engine.onChild()</code></a></td><td><a href="/docs/subtasks/">子任務</a>有消息</td></tr><tr><td><a href="#engineonpage"><code>engine.onPage()</code></a></td><td>任務的<a href="/docs/web/">背景網頁</a>有消息，見 <a href="/docs/web/#pageevent"><code>PageEvent</code></a></td></tr><tr><td><a href="#engineonpriority"><code>engine.onPriority()</code></a></td><td>有人在播任務裡的檔案，說明先後順序</td></tr><tr><td><a href="#engineonstop"><code>engine.onStop()</code></a></td><td>要停了</td></tr><tr><td><a href="#addrequest"><code>AddRequest</code></a></td><td>網址或檔案，一次一種</td></tr><tr><td><a href="#wantedfile"><code>WantedFile</code></a></td><td>型別</td></tr></tbody></table></div>
+<p>處理函式的規則：</p>
+<ul><li>丟出錯誤，任務就失敗。<a href="/docs/js/#messageerror"><code>MessageError</code></a> 照原文顯示。<code>onPage</code>、<code>onStop</code> 的錯誤只寫進紀錄。</li><li>前一個結束才呼叫下一個，<code>onPage</code> 除外。不要在 <code>onStart</code> 裡等子任務完成。</li><li>一個最久 60 秒，等使用者和 FFmpeg 的時間不算。<code>onAdd</code> 沒有限制。</li></ul>
 <h2 id="生命週期">生命週期</h2>
 <p><code>onAdd</code> 在任務建立之前，用另一個執行環境，回答完就結束。</p>
-<p>每個任務一個執行環境，任務結束時消失。<strong>中間隨時可能被結束，之後再啟動</strong>，例如 App 進背景。</p>
-<ol><li>啟動，執行 <code>entry</code>，呼叫 <code>onStart</code>。</li><li>有消息時呼叫其他的處理函式。</li><li>回報 <code>completed</code>、<code>failed</code> 或 <code>needsLogin</code>，或使用者暫停、刪除時結束。</li></ol>
-<p>用 <a href="/docs/report/#save"><code>indium.save()</code></a> 隨時留下進度。大檔案用<a href="/docs/subtasks/">子任務</a>抓：App 在背景時子任務會繼續，回到前景再啟動程式。啟動時已經完成的子任務只出現在 <code>start.children</code>，不會再送 <code>onChild</code>。</p>
-<h2 id="onadd"><code>onAdd()</code></h2>
+<p>每個任務一個執行環境：</p>
+<ol><li>啟動，執行 <code>entry</code>，呼叫 <code>onStart</code>。</li><li>有消息時呼叫其他的函式。</li><li>回報 <code>completed</code>、<code>failed</code> 或 <code>needsLogin</code>，或使用者暫停、刪除時結束。</li></ol>
+<p><strong>中間隨時可能被結束，之後再從第 1 步開始</strong>，例如 App 進背景。所以：</p>
+<ul><li>用 <a href="/docs/report/#save"><code>indium.save()</code></a> 隨時留下進度，下次在 <code>start.saved</code>。</li><li>大檔案用<a href="/docs/subtasks/">子任務</a>抓。App 在背景時子任務會繼續。</li><li>啟動時已經完成的子任務只出現在 <code>start.children</code>，不會再送 <code>onChild</code>。</li></ul>
+<h2 id="engineonadd"><code>engine.onAdd()</code></h2>
 <pre class="signature"><code class="language-ts">indium.engine.onAdd(fn: (request: AddRequest, options: object) =&gt; Answer): void
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>engine.add</code></p>
 <p>回答要不要收一個網址或檔案，裡面有哪些檔案。使用者貼上<a href="/docs/manifest/#accepts">認得</a>的連結、選了<a href="/docs/manifest/#parameters">認得</a>的檔案，或在新增下載視窗選了這個插件時呼叫，一次一行。</p>
 <p><strong>參數</strong></p>
-<div class="table"><table><thead><tr><th>名稱</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>request</code></td><td><a href="#addrequest"><code>AddRequest</code></a></td><td>網址或檔案</td></tr><tr><td><code>options</code></td><td><code>object</code></td><td><a href="/docs/settings/#位置"><code>newTask</code></a> 欄位的值</td></tr></tbody></table></div>
+<dl><dt><code>request</code> <span class="type"><a href="#addrequest"><code>AddRequest</code></a></span></dt><dd>網址或檔案</dd><dt><code>options</code> <span class="type"><code>object</code></span></dt><dd><a href="/docs/settings/#位置"><code>newTask</code></a> 欄位的值</dd></dl>
 <p><strong>回傳</strong> <code>Answer</code></p>
-<div class="table"><table><thead><tr><th>值</th><th>結果</th></tr></thead><tbody><tr><td><code>null</code></td><td>不收，問下一個認得的插件</td></tr><tr><td><code>true</code></td><td>照原樣收，下載的就是 <code>request</code>。沒有註冊 <code>onAdd</code> 也一樣</td></tr><tr><td><code>{ name?, files }</code></td><td><code>files</code> 是<a href="/docs/types/#filespec">檔案</a>的清單，使用者可以勾選。只有一個檔案，又沒有 <code>name</code> 和 <code>path</code> 時，就是那個檔案；其他的做成叫 <code>name</code> 的資料夾</td></tr><tr><td><a href="/docs/accounts/#needslogin"><code>indium.needsLogin()</code></a></td><td>打開登入視窗，登入後再問一次</td></tr><tr><td><a href="/docs/accounts/#needssettings"><code>indium.needsSettings()</code></a></td><td>打開插件的設定頁</td></tr></tbody></table></div>
+<div class="table pairs"><table><thead><tr><th>值</th><th>結果</th></tr></thead><tbody><tr><td><code>null</code></td><td>不收，問下一個認得的插件</td></tr><tr><td><code>true</code></td><td>照原樣收，下載的就是 <code>request</code>。沒有註冊 <code>onAdd</code> 也一樣</td></tr><tr><td><code>{ name?, files }</code></td><td><code>files</code> 是<a href="/docs/types/#filespec">檔案</a>的清單，使用者可以勾選。只有一個檔案，又沒有 <code>name</code> 和 <code>path</code> 時，就是那個檔案；其他的做成叫 <code>name</code> 的資料夾</td></tr><tr><td><a href="/docs/storage/#needslogin"><code>indium.needsLogin()</code></a></td><td>打開登入視窗，登入後再問一次</td></tr><tr><td><a href="/docs/storage/#needssettings"><code>indium.needsSettings()</code></a></td><td>打開插件的設定頁</td></tr></tbody></table></div>
 <p><strong>錯誤</strong></p>
-<div class="table"><table><thead><tr><th>丟出</th><th>結果</th></tr></thead><tbody><tr><td><a href="/docs/runtime/#messageerror"><code>MessageError</code></a></td><td>照原文顯示，不問別的插件</td></tr><tr><td>其他</td><td>問下一個一樣精確的插件，都失敗時顯示第一個錯誤</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>丟出</th><th>結果</th></tr></thead><tbody><tr><td><a href="/docs/js/#messageerror"><code>MessageError</code></a></td><td>照原文顯示，不問別的插件</td></tr><tr><td>其他</td><td>問下一個一樣精確的插件，都失敗時顯示第一個錯誤</td></tr></tbody></table></div>
 <p><strong>備註</strong></p>
-<ul><li>可以連線、<a href="/docs/web/">開網頁</a>、<a href="/docs/prompt/">問使用者</a>。任務還不存在，不能用 <a href="/docs/fs/"><code>indium.fs</code></a>、<a href="/docs/report/">回報</a>、<a href="/docs/subtasks/"><code>indium.create</code></a>。</li><li>使用者關掉視窗時，程式就結束。</li><li>檔案沒寫 <code>request</code> 時，就是傳進來的那個。</li><li><code>onStart</code> 要用的資料寫在檔案的 <code>request</code> 和 <code>labels</code>，在 <a href="/docs/types/#taskdescriptor"><code>descriptor.requests</code></a> 原樣拿到。</li><li>使用者填的代理、指紋、不檢查憑證，自動用在 <code>fetch</code> 和回傳的檔案。</li></ul>
+<ul><li>可以連線、<a href="/docs/web/">開網頁</a>、<a href="/docs/prompt/">問使用者</a>。任務還不存在，不能用 <a href="/docs/files/"><code>indium.fs</code></a>、<a href="/docs/report/">回報</a>、<a href="/docs/subtasks/"><code>indium.create</code></a>。</li><li>使用者關掉視窗時，程式就結束。</li><li>檔案沒寫 <code>request</code> 時，就是傳進來的那個。</li><li><code>onStart</code> 要用的資料寫在檔案的 <code>request</code> 和 <code>labels</code>，在 <a href="/docs/types/#taskdescriptor"><code>descriptor.requests</code></a> 原樣拿到。</li><li>使用者填的代理、指紋、不檢查憑證，自動用在 <code>fetch</code> 和回傳的檔案。</li></ul>
 <p><strong>範例</strong></p>
 <pre><code class="language-js">indium.engine.onAdd(async (request, options) =&gt; {
   const album = await (await fetch(request.url + '.json')).json();
@@ -57,12 +61,13 @@
   };
 });
 </code></pre>
-<h2 id="onstart"><code>onStart()</code></h2>
+<h2 id="engineonstart"><code>engine.onStart()</code></h2>
 <pre class="signature"><code class="language-ts">indium.engine.onStart(fn: (start: StartEvent) =&gt; void): void
 </code></pre>
-<p>任務開始、繼續，或程式重新啟動。沒有註冊時，Indium 把使用者選的檔案各開一個<a href="/docs/subtasks/">子任務</a>，加總進度和結果。</p>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>engine.start</code></p>
+<p>任務開始、繼續，或程式重新啟動。沒有註冊時，App 把使用者選的檔案各開一個<a href="/docs/subtasks/">子任務</a>，加總進度和結果。</p>
 <p><strong>參數</strong> <code>StartEvent</code></p>
-<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>task</code></td><td><code>string</code></td><td>任務的 id</td></tr><tr><td><code>descriptor</code></td><td><a href="/docs/types/#taskdescriptor"><code>TaskDescriptor</code></a></td><td>要下載什麼</td></tr><tr><td><code>files</code></td><td><code>{ name, path, size }[]</code></td><td>每個檔案的位置。使用者可能改過檔名，以這裡為準</td></tr><tr><td><code>kind</code></td><td><code>'file' | 'folder' | 'unknown'</code></td><td><a href="/docs/report/#files">結果的樣子</a></td></tr><tr><td><code>name</code></td><td><code>string | null</code></td><td>使用者取的名字</td></tr><tr><td><code>saved</code></td><td><code>any</code></td><td>上次 <code>indium.save()</code> 存的，沒有是 <code>null</code></td></tr><tr><td><code>children</code></td><td><a href="/docs/subtasks/#subtask"><code>Subtask[]</code></a></td><td>已經有的子任務</td></tr><tr><td><code>pages</code></td><td><a href="/docs/web/#page"><code>Page[]</code></a></td><td>已經有的網頁</td></tr><tr><td><code>priority</code></td><td><a href="#wantedfile"><code>WantedFile[]</code></a></td><td>已經在播的檔案</td></tr><tr><td><code>file</code></td><td><a href="/docs/types/#pickedfile"><code>PickedFile</code></a><code> | null</code></td><td>使用者選的檔案</td></tr><tr><td><code>choose</code></td><td><code>boolean</code></td><td>使用者沒等到清單就建立了任務，要自己選。拿到清單後呼叫 <a href="/docs/prompt/#files"><code>indium.prompt.files()</code></a></td></tr></tbody></table></div>
+<dl><dt><code>task</code> <span class="type"><code>string</code></span></dt><dd>任務的 id</dd><dt><code>descriptor</code> <span class="type"><a href="/docs/types/#taskdescriptor"><code>TaskDescriptor</code></a></span></dt><dd>要下載什麼</dd><dt><code>files</code> <span class="type"><code>{ name, path, size }[]</code></span></dt><dd>每個檔案的位置。使用者可能改過檔名，以這裡為準</dd><dt><code>kind</code> <span class="type"><code>'file' | 'folder' | 'unknown'</code></span></dt><dd><a href="/docs/report/#files">結果的樣子</a></dd><dt><code>name</code> <span class="type"><code>string | null</code></span></dt><dd>使用者取的名字</dd><dt><code>saved</code> <span class="type"><code>any</code></span></dt><dd>上次 <code>indium.save()</code> 存的，沒有是 <code>null</code></dd><dt><code>children</code> <span class="type"><a href="/docs/subtasks/#subtask"><code>Subtask[]</code></a></span></dt><dd>已經有的子任務</dd><dt><code>pages</code> <span class="type"><a href="/docs/web/#page"><code>Page[]</code></a></span></dt><dd>已經有的網頁</dd><dt><code>priority</code> <span class="type"><a href="#wantedfile"><code>WantedFile[]</code></a></span></dt><dd>已經在播的檔案</dd><dt><code>file</code> <span class="type"><a href="/docs/files/#pickedfile"><code>PickedFile</code></a><code> | null</code></span></dt><dd>使用者選的檔案</dd><dt><code>choose</code> <span class="type"><code>boolean</code></span></dt><dd>使用者沒等到清單就建立了任務，要自己選。拿到清單後呼叫 <a href="/docs/prompt/#promptfiles"><code>indium.prompt.files()</code></a></dd></dl>
 <p><strong>範例</strong></p>
 <pre><code class="language-js">indium.engine.onStart(async ({ descriptor, files, children }) =&gt; {
   const [child] = children;
@@ -71,34 +76,39 @@
   if (child?.state === 'failed') indium.state({ failed: child.error });
 });
 </code></pre>
-<h2 id="onupdate"><code>onUpdate()</code></h2>
+<h2 id="engineonupdate"><code>engine.onUpdate()</code></h2>
 <pre class="signature"><code class="language-ts">indium.engine.onUpdate(fn: (update: { options: object } | { descriptor: TaskDescriptor }) =&gt; void): void
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>engine.update</code></p>
 <p>使用者改了 <a href="/docs/settings/#位置"><code>taskOptions</code></a>，或任務的內容換了。沒在跑的任務不會收到，下次在 <code>start.descriptor</code> 裡。</p>
-<h2 id="onchild"><code>onChild()</code></h2>
+<h2 id="engineonchild"><code>engine.onChild()</code></h2>
 <pre class="signature"><code class="language-ts">indium.engine.onChild(fn: (event: { type: string; child: Subtask }) =&gt; void): void
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>engine.child</code></p>
 <p><a href="/docs/subtasks/">子任務</a>有消息。</p>
 <div class="table"><table><thead><tr><th><code>type</code></th><th></th></tr></thead><tbody><tr><td><code>progress</code></td><td>進度</td></tr><tr><td><code>finished</code></td><td>完成，檔案已經在任務資料夾</td></tr><tr><td><code>failed</code></td><td>失敗，原因在 <code>child.error</code></td></tr><tr><td><code>state</code></td><td>其他的狀態改變，例如<a href="/docs/subtasks/#登入過期">要登入</a></td></tr></tbody></table></div>
-<h2 id="onpage"><code>onPage()</code></h2>
+<h2 id="engineonpage"><code>engine.onPage()</code></h2>
 <pre class="signature"><code class="language-ts">indium.engine.onPage(fn: (event: PageEvent) =&gt; void): void
 </code></pre>
-<p>任務的<a href="/docs/web/">網頁</a>有消息，見 <a href="/docs/web/#pageevent"><code>PageEvent</code></a>。</p>
-<h2 id="onpriority"><code>onPriority()</code></h2>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>engine.page</code></p>
+<p>任務的<a href="/docs/web/">背景網頁</a>有消息，見 <a href="/docs/web/#pageevent"><code>PageEvent</code></a>。</p>
+<h2 id="engineonpriority"><code>engine.onPriority()</code></h2>
 <pre class="signature"><code class="language-ts">indium.engine.onPriority(fn: (event: { files: WantedFile[] }) =&gt; void): void
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>engine.priority</code></p>
 <p>有人在播任務裡的檔案，說明先後順序。</p>
-<ul><li>只影響先後，不影響結果。先抓這裡列的，再回來補其他的；還有缺就不能說完成。</li><li>每次都是全部。這次沒列的就不急了，空的表示沒有人在播。</li><li>沒有註冊時，檔案照原本的順序下載。</li><li>子任務抓的檔案，位置和檔名跟任務的一樣時，由 Indium 處理。</li></ul>
-<h2 id="onstop"><code>onStop()</code></h2>
+<ul><li>只影響先後，不影響結果。先抓這裡列的，再回來補其他的；還有缺就不能說完成。</li><li>每次都是全部。這次沒列的就不急了，空的表示沒有人在播。</li><li>沒有註冊時，檔案照原本的順序下載。</li><li>子任務抓的檔案，位置和檔名跟任務的一樣時，由 App 處理。</li></ul>
+<h2 id="engineonstop"><code>engine.onStop()</code></h2>
 <pre class="signature"><code class="language-ts">indium.engine.onStop(fn: (stop: { reason: 'pause' | 'background' | 'cancel' }) =&gt; void): void
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>engine.stop</code></p>
 <p>要停了。有 5 秒收尾，進背景時 2 秒。</p>
 <p>這時回報已經沒有作用，包括 <code>indium.save()</code>。進背景時子任務還在抓的，不會收到。</p>
 <h2 id="addrequest"><code>AddRequest</code></h2>
 <p>網址或檔案，一次一種。</p>
-<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>url</code></td><td><code>string</code></td><td></td></tr><tr><td><code>method</code>、<code>headers</code>、<code>body</code>、<code>proxy</code>、<code>fingerprint</code>、<code>skipVerify</code></td><td></td><td>和 <a href="/docs/types/#requestspec"><code>RequestSpec</code></a> 一樣。只有 <a href="/docs/manifest/#parameters"><code>parameters</code></a> 列的</td></tr><tr><td><code>file</code></td><td><a href="/docs/types/#pickedfile"><code>PickedFile</code></a></td><td>使用者選的檔案，代替 <code>url</code> 和其他的</td></tr><tr><td><code>name</code></td><td><code>string?</code></td><td>網頁或插件給的檔名；檔案的名稱</td></tr><tr><td><code>size</code></td><td><code>number?</code></td><td>位元組</td></tr></tbody></table></div>
+<dl><dt><code>url</code> <span class="type"><code>string</code></span></dt><dd></dd><dt><code>method</code>、<code>headers</code>、<code>body</code>、<code>proxy</code>、<code>fingerprint</code>、<code>skipVerify</code></dt><dd>和 <a href="/docs/types/#requestspec"><code>RequestSpec</code></a> 一樣。只有 <a href="/docs/manifest/#parameters"><code>parameters</code></a> 列的</dd><dt><code>file</code> <span class="type"><a href="/docs/files/#pickedfile"><code>PickedFile</code></a></span></dt><dd>使用者選的檔案，代替 <code>url</code> 和其他的</dd><dt><code>name</code> <span class="type"><code>string?</code></span></dt><dd>網頁或插件給的檔名；檔案的名稱</dd><dt><code>size</code> <span class="type"><code>number?</code></span></dt><dd>位元組</dd></dl>
 <h2 id="wantedfile"><code>WantedFile</code></h2>
-<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>path</code></td><td><code>string</code></td><td></td></tr><tr><td><code>rank</code></td><td><code>number</code></td><td><code>1</code> 正在播，<code>2</code> 接著要播</td></tr><tr><td><code>ranges</code></td><td><code>[number, number][]</code></td><td>接下來要用的位元組，不含結束，急的在前。可能包括已經有的，也可能超過結尾</td></tr><tr><td><code>times</code></td><td><code>[number, number][]</code></td><td>同一件事，單位是秒，照影片自己的時間。不知道多大的檔案看這個</td></tr></tbody></table></div>
+<dl><dt><code>path</code> <span class="type"><code>string</code></span></dt><dd></dd><dt><code>rank</code> <span class="type"><code>number</code></span></dt><dd><code>1</code> 正在播，<code>2</code> 接著要播</dd><dt><code>ranges</code> <span class="type"><code>[number, number][]</code></span></dt><dd>接下來要用的位元組，不含結束，急的在前。可能包括已經有的，也可能超過結尾</dd><dt><code>times</code> <span class="type"><code>[number, number][]</code></span></dt><dd>同一件事，單位是秒，照影片自己的時間。不知道多大的檔案看這個</dd></dl>
 <pre><code class="language-js">[{ path: 'a.mp4', rank: 1, ranges: [[3000000, 7194304]], times: [] },
  { path: 'b.mp4', rank: 2, ranges: [[0, 4194304]], times: [] }]
 </code></pre>
@@ -174,7 +184,7 @@ function joinWhenReady() {
   indium.files([{ path: target, size, received: size }]);
   indium.state('completed');
 }
-</code></pre></figure><p class="next"><a href="/docs/events/">← <code>indium.on</code></a><a href="/docs/report/"><code>indium.progress</code> 等 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#生命週期">生命週期</a></li><li><a href="#onadd">onAdd()</a></li><li><a href="#onstart">onStart()</a></li><li><a href="#onupdate">onUpdate()</a></li><li><a href="#onchild">onChild()</a></li><li><a href="#onpage">onPage()</a></li><li><a href="#onpriority">onPriority()</a></li><li><a href="#onstop">onStop()</a></li><li><a href="#addrequest">AddRequest</a></li><li><a href="#wantedfile">WantedFile</a></li><li><a href="#範例">範例</a></li></ul></aside></div>
+</code></pre></figure><p class="next"><a href="/docs/ui/">← UI</a><a href="/docs/daemon/">守護進程 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#生命週期">生命週期</a></li><li><a href="#engineonadd">engine.onAdd()</a></li><li><a href="#engineonstart">engine.onStart()</a></li><li><a href="#engineonupdate">engine.onUpdate()</a></li><li><a href="#engineonchild">engine.onChild()</a></li><li><a href="#engineonpage">engine.onPage()</a></li><li><a href="#engineonpriority">engine.onPriority()</a></li><li><a href="#engineonstop">engine.onStop()</a></li><li><a href="#addrequest">AddRequest</a></li><li><a href="#wantedfile">WantedFile</a></li><li><a href="#範例">範例</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

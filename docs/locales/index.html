@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>indium.texts・Indium</title>
-<meta name="description" content="插件的翻譯，和使用者的語言。">
-<meta property="og:title" content="indium.texts・Indium">
-<meta property="og:description" content="插件的翻譯，和使用者的語言。">
+<title>多語言・Indium</title>
+<meta name="description" content="一種語言一個檔案：locales/&lt;語言&gt;.json。">
+<meta property="og:title" content="多語言・Indium">
+<meta property="og:description" content="一種語言一個檔案：locales/&lt;語言&gt;.json。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/locales/">
 <link rel="canonical" href="https://indium-app.github.io/docs/locales/">
@@ -26,26 +26,9 @@
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
 </header>
-<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li><li><a href="/docs/architecture/">架構</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/" aria-current=page><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/net/"><code>indium.net</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/handle/">handle</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/interface/">介面</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="多語言">多語言</h1>
-<div class="table"><table><tbody><tr><td>可用</td><td>全部</td></tr><tr><td>宣告</td><td><code>plugin.json</code> 的 <code>language</code>、<code>defaultLanguage</code>，和 <code>locales/&lt;語言&gt;.json</code></td></tr></tbody></table></div>
-<div class="table summary"><table><tbody><tr><td><a href="#texts"><code>texts</code></a></td><td>目前語言的句子，原文對譯文</td></tr><tr><td><a href="#language"><code>language</code></a></td><td>選到的語言</td></tr><tr><td><a href="#languages"><code>languages</code></a></td><td>使用者的語言，喜歡的在前</td></tr></tbody></table></div>
-<h2 id="texts"><code>texts</code></h2>
-<pre class="signature"><code class="language-ts">indium.texts: { [text: string]: string }
-</code></pre>
-<p>目前語言的句子，原文對譯文。原文的語言是空的。</p>
-<pre><code class="language-js">const t = (text) =&gt; indium.texts[text] ?? text;
-throw new MessageError(t('找不到這本相簿。'));
-</code></pre>
-<h2 id="language"><code>language</code></h2>
-<pre class="signature"><code class="language-ts">indium.language: string | null
-</code></pre>
-<p>選到的語言。是原文，又沒有寫 <code>language</code> 時是 <code>null</code>。</p>
-<h2 id="languages"><code>languages</code></h2>
-<pre class="signature"><code class="language-ts">indium.languages: string[]
-</code></pre>
-<p>使用者的語言，喜歡的在前。插件自己的畫面用 <code>navigator.language</code>。</p>
-<h2 id="語言檔">語言檔</h2>
-<p>語言用 BCP 47 的寫法，不限種類。<code>plugin.json</code> 用一種語言寫，其他的各放一個 <code>locales/&lt;語言&gt;.json</code>。</p>
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/" aria-current=page>多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 1 宣告</p><h1 id="多語言">多語言</h1><p class="lead">一種語言一個檔案：locales/&lt;語言&gt;.json。</p>
+<div class="table"><table><tbody><tr><td>可用</td><td>全部</td></tr><tr><td>宣告</td><td><code>language</code>、<code>defaultLanguage</code>，和 <code>locales/&lt;語言&gt;.json</code></td></tr></tbody></table></div>
+<p><code>plugin.json</code> 用一種語言寫，其他的各放一個檔案。語言用 BCP 47 的寫法，不限種類。</p>
 <pre><code class="language-json">{ "name": "範例", "language": "zh-Hant", "defaultLanguage": "en" }
 </code></pre>
 <p><code>locales/en.json</code>：</p>
@@ -58,10 +41,29 @@ throw new MessageError(t('找不到這本相簿。'));
   "texts": { "找不到這本相簿。": "This album wasn't found." }
 }
 </code></pre>
-<div class="table"><table><thead><tr><th>屬性</th><th></th></tr></thead><tbody><tr><td><code>name</code>、<code>summary</code>、<code>description</code></td><td></td></tr><tr><td><code>settings</code>、<code>newTask</code>、<code>taskOptions</code>、<code>taskInfo</code></td><td>欄位的 <code>name</code> 對 <code>title</code>、<code>description</code>、<code>options</code>（選項的 <code>value</code> 對文字）</td></tr><tr><td><code>accounts</code>、<code>pages</code>、<code>linkMenu</code></td><td>id 對文字</td></tr><tr><td><code>browser</code></td><td><code>title</code>，和 <code>toolbar</code>（按鈕的 id 對文字）</td></tr><tr><td><code>texts</code></td><td>程式裡的句子</td></tr></tbody></table></div>
+<h2 id="語言檔">語言檔</h2>
+<div class="table pairs"><table><thead><tr><th>屬性</th><th></th></tr></thead><tbody><tr><td><code>name</code>、<code>summary</code>、<code>description</code></td><td></td></tr><tr><td><code>settings</code>、<code>newTask</code>、<code>taskOptions</code>、<code>taskInfo</code></td><td>欄位的 <code>name</code> 對 <code>title</code>、<code>description</code>、<code>options</code>（選項的 <code>value</code> 對文字）</td></tr><tr><td><code>accounts</code>、<code>pages</code>、<code>linkMenu</code></td><td>id 對文字</td></tr><tr><td><code>browser</code></td><td><code>title</code>，和 <code>toolbar</code>（按鈕的 id 對文字）</td></tr><tr><td><code>texts</code></td><td>程式裡的句子</td></tr></tbody></table></div>
 <p>沒翻的顯示原文。<code>defaultLanguage</code> 一定要有那個語言的檔案，不然不能安裝。</p>
 <h2 id="選擇順序">選擇順序</h2>
-<ol><li>使用者的語言，照順序。<code>zh-TW</code> 找得到 <code>zh-Hant</code>，<code>pt-PT</code> 找得到 <code>pt</code>。</li><li><code>defaultLanguage</code>。</li><li>英文。</li><li>原文。沒寫 <code>language</code> 的直接到這裡。</li></ol><p class="next"><a href="/docs/accounts/">← <code>indium.jar</code></a><a href="/docs/scripts/">網頁腳本 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#texts">texts</a></li><li><a href="#language">language</a></li><li><a href="#languages">languages</a></li><li><a href="#語言檔">語言檔</a></li><li><a href="#選擇順序">選擇順序</a></li></ul></aside></div>
+<ol><li>使用者的語言，照順序。<code>zh-TW</code> 找得到 <code>zh-Hant</code>，<code>pt-PT</code> 找得到 <code>pt</code>。</li><li><code>defaultLanguage</code>。</li><li>英文。</li><li>原文。沒寫 <code>language</code> 的直接到這裡。</li></ol>
+<h2 id="texts"><code>texts</code></h2>
+<pre class="signature"><code class="language-ts">indium.texts: { [text: string]: string }
+</code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>context.texts</code></p>
+<p>目前語言的句子，原文對譯文。原文的語言是空的。</p>
+<pre><code class="language-js">const t = (text) =&gt; indium.texts[text] ?? text;
+throw new MessageError(t('找不到這本相簿。'));
+</code></pre>
+<h2 id="language"><code>language</code></h2>
+<pre class="signature"><code class="language-ts">indium.language: string | null
+</code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>context.language</code></p>
+<p>選到的語言。是原文，又沒有寫 <code>language</code> 時是 <code>null</code>。</p>
+<h2 id="languages"><code>languages</code></h2>
+<pre class="signature"><code class="language-ts">indium.languages: string[]
+</code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>context.languages</code></p>
+<p>使用者的語言，喜歡的在前。插件自己的畫面用 <code>navigator.language</code>。</p><p class="next"><a href="/docs/settings/">← 設定和登入</a><a href="/docs/ui/">UI →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#語言檔">語言檔</a></li><li><a href="#選擇順序">選擇順序</a></li><li><a href="#texts">texts</a></li><li><a href="#language">language</a></li><li><a href="#languages">languages</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

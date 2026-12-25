@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>indium.storage・Indium</title>
-<meta name="description" content="插件的儲存空間，名稱對文字。">
-<meta property="og:title" content="indium.storage・Indium">
-<meta property="og:description" content="插件的儲存空間，名稱對文字。">
+<title>資料・Indium</title>
+<meta name="description" content="設定、儲存、登入。UI 和每個 Task 看到同一份。">
+<meta property="og:title" content="資料・Indium">
+<meta property="og:description" content="設定、儲存、登入。UI 和每個 Task 看到同一份。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/storage/">
 <link rel="canonical" href="https://indium-app.github.io/docs/storage/">
@@ -26,29 +26,99 @@
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
 </header>
-<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li><li><a href="/docs/architecture/">架構</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/net/"><code>indium.net</code></a></li><li><a href="/docs/storage/" aria-current=page><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/handle/">handle</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/interface/">介面</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="indiumstorage"><code>indium.storage</code></h1>
-<div class="table"><table><tbody><tr><td>可用</td><td>全部，共用同一份</td></tr><tr><td>權限</td><td><a href="/docs/permissions/"><code>storage</code></a></td></tr></tbody></table></div>
-<p>都是同步的。只存文字，其他的自己轉成 JSON。更新插件時會留著。</p>
-<div class="table summary"><table><tbody><tr><td><a href="#get"><code>get()</code></a></td><td>讀一個值</td></tr><tr><td><a href="#set"><code>set()</code></a></td><td>存一個值</td></tr><tr><td><a href="#remove"><code>remove()</code></a></td><td>刪掉一個值</td></tr><tr><td><a href="#keys"><code>keys()</code></a></td><td>全部的名稱</td></tr></tbody></table></div>
-<h2 id="get"><code>get()</code></h2>
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/" aria-current=page>資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 3 App</p><h1 id="資料">資料</h1><p class="lead">設定、儲存、登入。UI 和每個 Task 看到同一份。</p>
+<div class="table"><table><thead><tr><th></th><th>你拿到</th><th>你給</th></tr></thead><tbody><tr><td>設定</td><td>使用者在<a href="/docs/settings/">插件設定頁</a>填的值，唯讀</td><td></td></tr><tr><td>儲存</td><td>上次存的文字</td><td>要記住的文字</td></tr><tr><td>登入</td><td>使用者在<a href="/docs/settings/#accounts">登入視窗</a>登入後，連線時能帶上</td><td></td></tr></tbody></table></div>
+<h2 id="怎麼接">怎麼接</h2>
+<div class="table"><table><thead><tr><th></th><th>設定</th><th>儲存</th><th>登入</th></tr></thead><tbody><tr><td><a href="/docs/js/">JS</a></td><td><a href="#settings"><code>indium.settings</code></a></td><td><a href="#storageget"><code>indium.storage</code></a></td><td><code>fetch</code> 的 <a href="#登入"><code>credentials: 'jar'</code></a>、<a href="#jarhas"><code>indium.jar</code></a></td></tr><tr><td><a href="/docs/wasm/">WASM</a></td><td><code>context.settings</code></td><td><code>storage.*</code></td><td><code>http.fetch</code> 的 <code>credentials</code>、<code>jar.*</code></td></tr><tr><td><a href="/docs/linux/">Linux</a></td><td><a href="/docs/linux/#設定"><code>/indium/settings/&lt;名稱&gt;</code></a>、<code>context.settings</code></td><td><code>storage.*</code>，或寫在 <a href="/docs/linux/#檔案"><code>/indium/data</code></a></td><td>和 WASM 一樣</td></tr></tbody></table></div>
+<p>一個任務自己的進度不要放這裡，用 <a href="/docs/report/#save"><code>indium.save()</code></a>。</p>
+<h2 id="函式">函式</h2>
+<div class="table summary"><table><tbody><tr><td><a href="#settings"><code>settings</code></a></td><td>使用者填的值</td></tr><tr><td><a href="#storageget"><code>storage.get()</code></a></td><td>讀一個值</td></tr><tr><td><a href="#storageset"><code>storage.set()</code></a></td><td>存一個值</td></tr><tr><td><a href="#storageremove"><code>storage.remove()</code></a></td><td>刪掉一個值</td></tr><tr><td><a href="#storagekeys"><code>storage.keys()</code></a></td><td>全部的名稱</td></tr><tr><td><a href="#needslogin"><code>needsLogin()</code></a></td><td>從 <a href="/docs/engine/#engineonadd"><code>onAdd</code></a> 回傳或丟出，請使用者登入，登入後再問一次</td></tr><tr><td><a href="#needssettings"><code>needsSettings()</code></a></td><td>從 <a href="/docs/engine/#engineonadd"><code>onAdd</code></a> 回傳或丟出，打開插件的設定頁</td></tr><tr><td><a href="#jarhas"><code>jar.has()</code></a></td><td>有沒有這個 cookie</td></tr><tr><td><a href="#jarread"><code>jar.read()</code></a></td><td>會送給這個網址的 cookie</td></tr><tr><td><a href="#jarclear"><code>jar.clear()</code></a></td><td>登出，清掉全部的 cookie</td></tr><tr><td><a href="#jarsave"><code>jar.save()</code></a></td><td>把現在的登入存成一個名字</td></tr><tr><td><a href="#jarload"><code>jar.load()</code></a></td><td>換成存過的登入</td></tr><tr><td><a href="#jarremove"><code>jar.remove()</code></a></td><td>刪掉存過的登入</td></tr><tr><td><a href="#jarlist"><code>jar.list()</code></a></td><td>存過的登入的名字</td></tr></tbody></table></div>
+<h2 id="settings"><code>settings</code></h2>
+<pre class="signature"><code class="language-ts">indium.settings: { [name: string]: any }
+</code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>context.settings</code></p>
+<p>使用者填的值。</p>
+<pre><code class="language-js">const quality = indium.settings.quality;
+</code></pre>
+<p>使用者存了新的設定，正在跑的程式從 <a href="/docs/ui/#settings"><code>settings</code></a> 事件知道。Linux 另外有<a href="/docs/linux/#設定">檔案</a>。</p>
+<h2 id="儲存">儲存</h2>
+<p>權限 <a href="/docs/permissions/"><code>storage</code></a>。都是同步的。只存文字，其他的自己轉成 JSON。更新插件時會留著。</p>
+<h2 id="storageget"><code>storage.get()</code></h2>
 <pre class="signature"><code class="language-ts">indium.storage.get(key: string): string | null
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>storage.get</code></p>
 <p>讀一個值。沒有是 <code>null</code>。</p>
-<h2 id="set"><code>set()</code></h2>
+<h2 id="storageset"><code>storage.set()</code></h2>
 <pre class="signature"><code class="language-ts">indium.storage.set(key: string, value: string): void
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>storage.set</code></p>
 <p>存一個值。</p>
-<h2 id="remove"><code>remove()</code></h2>
+<p><strong>錯誤</strong> 沒有存進去，原本的值還在：</p>
+<div class="table pairs"><table><tbody><tr><td><code>QuotaExceededError</code></td><td>空間不夠</td></tr><tr><td><code>InvalidStateError</code></td><td>現在不能寫入，例如手機重開機後還沒解鎖</td></tr></tbody></table></div>
+<h2 id="storageremove"><code>storage.remove()</code></h2>
 <pre class="signature"><code class="language-ts">indium.storage.remove(key: string): void
 </code></pre>
-<p>刪掉一個值。</p>
-<h2 id="keys"><code>keys()</code></h2>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>storage.remove</code></p>
+<p>刪掉一個值。錯誤同 <code>set()</code>。</p>
+<h2 id="storagekeys"><code>storage.keys()</code></h2>
 <pre class="signature"><code class="language-ts">indium.storage.keys(): string[]
 </code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>storage.keys</code></p>
 <p>全部的名稱。</p>
 <pre><code class="language-js">const links = JSON.parse(indium.storage.get('links') ?? '[]');
 indium.storage.set('links', JSON.stringify([...links, url]));
-</code></pre><p class="next"><a href="/docs/net/">← <code>indium.net</code></a><a href="/docs/runtime/">執行環境 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#get">get()</a></li><li><a href="#set">set()</a></li><li><a href="#remove">remove()</a></li><li><a href="#keys">keys()</a></li></ul></aside></div>
+</code></pre>
+<h2 id="登入">登入</h2>
+<p>權限 <a href="/docs/permissions/"><code>cookies</code></a>。使用者在 App 的登入視窗登入，你用得到登入，看不到密碼。看不看得到 cookie，要看<a href="#jarread">權限</a>。</p>
+<div class="table"><table><thead><tr><th>用在</th><th>寫法</th></tr></thead><tbody><tr><td><a href="/docs/network/"><code>fetch</code></a></td><td><code>credentials: 'jar'</code></td></tr><tr><td><a href="/docs/types/#requestspec"><code>RequestSpec</code></a></td><td><code>cookies: 'jar'</code></td></tr><tr><td><a href="/docs/media/"><code>indium.ffmpeg</code></a></td><td><code>credentials: 'jar'</code></td></tr></tbody></table></div>
+<h2 id="needslogin"><code>needsLogin()</code></h2>
+<pre class="signature"><code class="language-ts">indium.needsLogin(account?: string, message?: string): Needs
+</code></pre>
+<p>從 <a href="/docs/engine/#engineonadd"><code>onAdd</code></a> 回傳或丟出，請使用者登入，登入後再問一次。不寫 <code>account</code> 是第一個帳號。</p>
+<p>Task 用 <a href="/docs/report/#state"><code>indium.state({ needsLogin: true })</code></a>。內建引擎下載的檔案，請求有 <code>cookies: 'jar'</code> 時，收到 401、403 自動處理，<a href="/docs/subtasks/#登入過期">子任務</a>也是。</p>
+<h2 id="needssettings"><code>needsSettings()</code></h2>
+<pre class="signature"><code class="language-ts">indium.needsSettings(message?: string): Needs
+</code></pre>
+<p>從 <a href="/docs/engine/#engineonadd"><code>onAdd</code></a> 回傳或丟出，打開插件的設定頁。</p>
+<h2 id="jarhas"><code>jar.has()</code></h2>
+<pre class="signature"><code class="language-ts">indium.jar.has(host: string, name: string): Promise&lt;boolean&gt;
+</code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>jar.has</code></p>
+<p>有沒有這個 cookie。</p>
+<pre><code class="language-js">if (!(await indium.jar.has('photos.example', 'session'))) return indium.needsLogin('site', '這本相簿只有會員能看');
+</code></pre>
+<h2 id="jarread"><code>jar.read()</code></h2>
+<pre class="signature"><code class="language-ts">indium.jar.read(url: string): Promise&lt;{ name, value, domain, path, secure, httpOnly, expires }[]&gt;
+</code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>jar.read</code></p>
+<p>會送給這個網址的 cookie。<code>expires</code> 是秒數，瀏覽器關掉就失效的是 <code>null</code>。</p>
+<div class="table pairs"><table><thead><tr><th>插件宣告</th><th></th></tr></thead><tbody><tr><td>只有 <code>cookies: "managed"</code></td><td>用得到登入，看不到 cookie</td></tr><tr><td>只有 <code>sockets</code></td><td>沒有登入</td></tr><tr><td><code>cookies: "managed"</code> 和 <code>sockets</code></td><td>看得到。自己能連線的程式，App 管不到它送出什麼，所以安裝時會告訴使用者「讀取登入資料」</td></tr><tr><td><code>cookies: "read"</code></td><td>看得到</td></tr></tbody></table></div>
+<p><code>sockets</code> 寫在哪一區都算。只看得到<a href="/docs/permissions/">這一區宣告的網站</a>，其他的丟出 <code>NotAllowedError</code>。</p>
+<h2 id="jarclear"><code>jar.clear()</code></h2>
+<pre class="signature"><code class="language-ts">indium.jar.clear(): Promise&lt;void&gt;
+</code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>jar.clear</code></p>
+<p>登出，清掉全部的 cookie。</p>
+<h2 id="jarsave"><code>jar.save()</code></h2>
+<pre class="signature"><code class="language-ts">indium.jar.save(name: string): Promise&lt;void&gt;
+</code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>jar.save</code></p>
+<p>把現在的登入存成一個名字。</p>
+<h2 id="jarload"><code>jar.load()</code></h2>
+<pre class="signature"><code class="language-ts">indium.jar.load(name: string): Promise&lt;void&gt;
+</code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>jar.load</code></p>
+<p>換成存過的登入。</p>
+<h2 id="jarremove"><code>jar.remove()</code></h2>
+<pre class="signature"><code class="language-ts">indium.jar.remove(name: string): Promise&lt;void&gt;
+</code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>jar.remove</code></p>
+<p>刪掉存過的登入。</p>
+<h2 id="jarlist"><code>jar.list()</code></h2>
+<pre class="signature"><code class="language-ts">indium.jar.list(): Promise&lt;string[]&gt;
+</code></pre>
+<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>jar.list</code></p>
+<p>存過的登入的名字。</p><p class="next"><a href="/docs/prompt/">← 提問</a><a href="/docs/network/">網路 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#怎麼接">怎麼接</a></li><li><a href="#函式">函式</a></li><li><a href="#settings">settings</a></li><li><a href="#儲存">儲存</a></li><li><a href="#storageget">storage.get()</a></li><li><a href="#storageset">storage.set()</a></li><li><a href="#storageremove">storage.remove()</a></li><li><a href="#storagekeys">storage.keys()</a></li><li><a href="#登入">登入</a></li><li><a href="#needslogin">needsLogin()</a></li><li><a href="#needssettings">needsSettings()</a></li><li><a href="#jarhas">jar.has()</a></li><li><a href="#jarread">jar.read()</a></li><li><a href="#jarclear">jar.clear()</a></li><li><a href="#jarsave">jar.save()</a></li><li><a href="#jarload">jar.load()</a></li><li><a href="#jarremove">jar.remove()</a></li><li><a href="#jarlist">jar.list()</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

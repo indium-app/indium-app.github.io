@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>相容格式・Indium</title>
+<meta name="description" content="不用改就能裝的：Gopeed 擴充和 .user.js。">
+<meta property="og:title" content="相容格式・Indium">
+<meta property="og:description" content="不用改就能裝的：Gopeed 擴充和 .user.js。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/compat/">
+<link rel="canonical" href="https://indium-app.github.io/docs/compat/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/#features">特色</a>
+    <a href="/#faq">常見問題</a>
+    <a href="/docs/" aria-current="page">文件</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/" aria-current=page>相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 4 Runtime</p><h1 id="相容格式">相容格式</h1><p class="lead">不用改就能裝的：Gopeed 擴充和 .user.js。</p>
+<div class="table pairs"><table><thead><tr><th>檔案</th><th>裝成</th></tr></thead><tbody><tr><td>資料夾裡有 <code>manifest.json</code></td><td><a href="#gopeed-擴充">Gopeed 擴充</a></td></tr><tr><td><a href="#userjs"><code>.user.js</code></a></td><td><a href="/docs/scripts/#附加腳本">附加腳本</a></td></tr></tbody></table></div>
+<p>上架別人的，見<a href="/docs/publish/#別人的-gopeed-擴充和使用者腳本">別人的 Gopeed 擴充和使用者腳本</a>。</p>
+<h2 id="gopeed-擴充">Gopeed 擴充</h2>
+<p>資料夾裡有 <code>manifest.json</code> 就能安裝，程式不用改。</p>
+<h3 id="支援的-api">支援的 API</h3>
+<div class="table"><table><tbody><tr><td>事件</td><td><code>onResolve</code>、<code>onStart</code>、<code>onError</code>、<code>onDone</code></td></tr><tr><td>執行環境</td><td><code>gopeed.runtime.webview</code>、<code>runtime.blob</code>、<code>runtime.ffmpeg</code></td></tr><tr><td>請求</td><td>代理、<code>skipVerifyCert</code>、<code>__gopeed_setFingerprint</code></td></tr><tr><td>其他</td><td>設定、儲存</td></tr></tbody></table></div>
+<h3 id="不同的地方">不同的地方</h3>
+<ul><li>執行環境是 <a href="/docs/js/">QuickJS</a>，沒有 Node 的模組。</li><li><code>onResolve</code> 和 <a href="/docs/engine/#engineonadd"><code>onAdd</code></a> 一樣，在按下「下載」之前呼叫；使用者不等清單時，在任務開始後呼叫。解析出來的檔案是一個任務。</li><li><code>runtime.ffmpeg</code> 不支援章節（<code>supportsChapters</code> 是 <code>false</code>）。</li><li>沒有 <code>ftp:</code>。ed2k 和 BT 只有完整版有。</li></ul>
+<h3 id="pluginjson"><code>plugin.json</code></h3>
+<p>放在 <code>manifest.json</code> 旁邊，限制權限、加翻譯。可以不寫，不寫時擴充可以連任何地方。</p>
+<div class="table"><table><thead><tr><th>屬性</th><th></th></tr></thead><tbody><tr><td><code>compat</code></td><td><code>"gopeed@2"</code></td></tr><tr><td><code>version</code></td><td>要和 <code>manifest.json</code> 一樣</td></tr><tr><td><code>permissions</code></td><td>只有一份，寫在最外層。只看 <code>network</code> 和 <code>web.navigate</code></td></tr><tr><td><code>language</code>、<code>locales</code></td><td>翻譯，每種語言的格式和<a href="/docs/locales/#語言檔">語言檔</a>一樣</td></tr></tbody></table></div>
+<pre><code class="language-json">{
+  "id": "my-extension",
+  "name": "我的擴充",
+  "version": "1.0.0",
+  "compat": "gopeed@2",
+  "permissions": { "network": ["api.example.com"] },
+  "language": "zh-Hant",
+  "locales": { "en": { "name": "My Extension" } }
+}
+</code></pre>
+<h2 id="userjs"><code>.user.js</code></h2>
+<p>和 Tampermonkey 的腳本相容，直接安裝成<a href="/docs/scripts/#附加腳本">附加腳本</a>。</p>
+<h3 id="標頭">標頭</h3>
+<div class="table pairs"><table><thead><tr><th>標頭</th><th></th></tr></thead><tbody><tr><td><code>@match</code>、<code>@include</code>、<code>@exclude</code>、<code>@exclude-match</code></td><td>哪些網頁</td></tr><tr><td><code>@run-at</code>、<code>@noframes</code>、<code>@inject-into</code>、<code>@sandbox</code>、<code>@unwrap</code></td><td>怎麼跑</td></tr><tr><td><code>@connect</code></td><td>能連哪些主機</td></tr><tr><td><code>@require</code>、<code>@resource</code></td><td>其他檔案</td></tr><tr><td><code>@icon</code>、<code>@name:ja</code> 這類標了語言的</td><td></td></tr></tbody></table></div>
+<p>沒有 <code>@run-in</code>。</p>
+<h3 id="函式">函式</h3>
+<p><code>GM_*</code> 和 <code>GM.*</code> 兩種寫法都有，<code>log</code> 只有 <code>GM_log</code>。<code>addValueChangeListener</code>、<code>removeValueChangeListener</code> 的 <code>@grant</code> 要寫 <code>GM_</code> 的名稱。</p>
+<div class="table"><table><thead><tr><th>種類</th><th>函式</th></tr></thead><tbody><tr><td>資料</td><td><code>getValue</code>、<code>setValue</code>、<code>deleteValue</code>、<code>listValues</code>、<code>getValues</code>、<code>setValues</code>、<code>deleteValues</code>、<code>addValueChangeListener</code>、<code>removeValueChangeListener</code></td></tr><tr><td>連線</td><td><code>xmlhttpRequest</code>、<code>download</code>、<code>cookie</code></td></tr><tr><td>網頁</td><td><code>addStyle</code>、<code>addElement</code>、<code>getResourceText</code>、<code>getResourceURL</code>、<code>unsafeWindow</code></td></tr><tr><td>介面</td><td><code>registerMenuCommand</code>、<code>unregisterMenuCommand</code>、<code>notification</code>、<code>setClipboard</code>、<code>openInTab</code>、<code>audio</code></td></tr><tr><td>分頁</td><td><code>getTab</code>、<code>saveTab</code>、<code>getTabs</code>、<code>window.close</code>、<code>window.focus</code>、<code>window.onurlchange</code></td></tr><tr><td>其他</td><td><code>info</code>、<code>log</code></td></tr></tbody></table></div>
+<p><code>GM_info.scriptHandler</code> 是 <code>Indium</code>。沒有 <code>GM_webRequest</code>。用到沒有的功能時，插件設定頁會寫出來。</p><p class="next"><a href="/docs/linux/">← Linux</a><a href="/docs/package/">打包和安裝 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#gopeed-擴充">Gopeed 擴充</a></li><li><a href="#userjs">.user.js</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/support/">支援</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/docs/">文件</a>
+    <a href="/store/">插件目錄</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium 是自由軟體，以 GNU GPL 第 3 版授權。iPhone、iPad、App Store 是 Apple Inc. 的商標。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>
