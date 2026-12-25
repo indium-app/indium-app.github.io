@@ -60,7 +60,7 @@
 <pre class="signature"><code class="language-ts">indium.browser.detect(kind: 'fullscreen', on?: boolean): Promise&lt;boolean | null&gt;
 </code></pre>
 <p>開關全螢幕偵測，回傳現在的值。不寫 <code>on</code> 只回傳。app 會記住；還沒設定過是 <code>null</code>。</p>
-<p>打開後，影片要進全螢幕時送 <a href="/docs/events/#fullscreen"><code>fullscreen</code></a> 事件，不管它播的是什麼。要宣告 <code>web.sniff</code> 的 <code>fullscreen</code>。改變時目前的網頁會重新載入。</p>
+<p>打開後，影片要進全螢幕時送 <a href="/docs/events/#fullscreen"><code>fullscreen</code></a> 事件，不管它播的是什麼。網站自己把播放器放大到整頁的不算。要宣告 <code>web.sniff</code> 的 <code>fullscreen</code>。改變時目前的網頁會重新載入。</p>
 <h2 id="record"><code>record()</code></h2>
 <pre class="signature"><code class="language-ts">indium.browser.record(kind: 'mse', on?: boolean): Promise&lt;boolean | null&gt;
 </code></pre>

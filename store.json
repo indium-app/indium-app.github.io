@@ -1,6 +1,6 @@
 {
-  "expiresAt" : "2027-01-24T06:40:18Z",
-  "generatedAt" : "2026-12-25T06:40:18Z",
+  "expiresAt" : "2027-01-24T06:46:46Z",
+  "generatedAt" : "2026-12-25T06:46:46Z",
   "market" : {
     "homepage" : "https://github.com/indium-app/indium-app-website",
     "id" : "official",
@@ -97,10 +97,10 @@
     {
       "author" : "Indium",
       "bundle" : {
-        "sha256" : "89114287cc7426021208a3f0090a0db92322c52c0aeb1c8942685f2a3a0f4eda",
-        "size" : 44032,
+        "sha256" : "387ff501af5634452a1c27582434363058d5d053148a089905cd1f53d38c29b1",
+        "size" : 44544,
         "urls" : [
-          "https://github.com/indium-app/indium-app-website/releases/download/store-web-media-0.5.0/89114287cc7426021208a3f0090a0db92322c52c0aeb1c8942685f2a3a0f4eda.tar"
+          "https://github.com/indium-app/indium-app-website/releases/download/store-web-media-0.6.0/387ff501af5634452a1c27582434363058d5d053148a089905cd1f53d38c29b1.tar"
         ]
       },
       "envs" : [
@@ -187,22 +187,23 @@
             "dash",
             "video",
             "audio",
-            "mse"
+            "mse",
+            "fullscreen"
           ]
         }
       },
       "release" : {
         "authorKey" : "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB7GexMWcvkp2f8GTvtlPYPjAqhfkamGDYKOlxRECBpa",
-        "commit" : "dHJlZSA4Y2IzMTc3NGViNzg5OTViYjE3MTkzZDVhM2JiM2ExZjEwYzc0ZTRhCnBhcmVudCBhMjRiZTQxMWQwNjM5M2ZhMTc5MjA4YWM4YWQxODJmOTcyNjYxYTdkCmF1dGhvciBIdUpLIDwxNTkwNzQ0NCtIdUpLQHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbT4gMTc5ODE3NTcwMiArMDgwMApjb21taXR0ZXIgSHVKSyA8MTU5MDc0NDQrSHVKS0B1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+IDE3OTgxNzU3MDIgKzA4MDAKZ3Bnc2lnIC0tLS0tQkVHSU4gU1NIIFNJR05BVFVSRS0tLS0tCiBVMU5JVTBsSEFBQUFBUUFBQURNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFBZ0hzWjdFeFp5K1NuWi93Wk8rMlU5ZytNQ3FGCiArUnFZWU5nbzZYRkVRSUdsb0FBQUFEWjJsMEFBQUFBQUFBQUFaemFHRTFNVElBQUFCVEFBQUFDM056YUMxbFpESTFOVEU1CiBBQUFBUURINzYvN290UzRHK0kxaWc1czlKd0tOMFM0aC9ZdFF5bE5qc3dJdVdXODdBU2JMaTFIRk8zTmpJZHlMdWtjV1Q2CiB5K2JlNGdKVlVSTnQwTTZFZUtwZ0U9CiAtLS0tLUVORCBTU0ggU0lHTkFUVVJFLS0tLS0KClJlbGVhc2UgV2ViIE1lZGlhIDAuNS4wCgpCdW5kbGUtRGlnZXN0OiBzaGEyNTY6ODkxMTQyODdjYzc0MjYwMjEyMDhhM2YwMDkwYTBkYjkyMzIyYzUyYzBhZWIxYzg5NDI2ODVmMmEzYTBmNGVkYQo=",
+        "commit" : "dHJlZSBhNzNmNzgyNzgyY2UyNGM5ZGEwODRkYjM1NDAyN2Q0ZDI4M2U1ZDNiCnBhcmVudCAwYzA5NDUxNGEwNjUwM2UyNDYyMjlmOTdkOGNlYzJkODc3NGZjMmI2CmF1dGhvciBIdUpLIDwxNTkwNzQ0NCtIdUpLQHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbT4gMTc5ODE4MDQ0NCArMDgwMApjb21taXR0ZXIgSHVKSyA8MTU5MDc0NDQrSHVKS0B1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+IDE3OTgxODA0NDQgKzA4MDAKZ3Bnc2lnIC0tLS0tQkVHSU4gU1NIIFNJR05BVFVSRS0tLS0tCiBVMU5JVTBsSEFBQUFBUUFBQURNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFBZ0hzWjdFeFp5K1NuWi93Wk8rMlU5ZytNQ3FGCiArUnFZWU5nbzZYRkVRSUdsb0FBQUFEWjJsMEFBQUFBQUFBQUFaemFHRTFNVElBQUFCVEFBQUFDM056YUMxbFpESTFOVEU1CiBBQUFBUUp1Y0s3bFFEMWNPSGR1UkhkMU0yd21kWURHWm9ndzUwZ25ZK0pKaXhYdFFwZWFNZ3gvRVFaMVA4VFV3ZXBoaDhBCiA2V3dJVVNjdnlJU2V3R3lNTlZQUVU9CiAtLS0tLUVORCBTU0ggU0lHTkFUVVJFLS0tLS0KClJlbGVhc2UgV2ViIE1lZGlhIDAuNi4wCgpCdW5kbGUtRGlnZXN0OiBzaGEyNTY6Mzg3ZmY1MDFhZjU2MzQ0NTJhMWMyNzU4MjQzNDM2MzA1OGQ1ZDA1MzE0OGEwODk5MDVjZDFmNTNkMzhjMjliMQo=",
         "origin" : "build"
       },
       "source" : {
-        "commit" : "1d792d934f58a936a0c273751797918e20b3a3cf",
+        "commit" : "e2ebb54686ff2c5d3f36600bd37611ab771368af",
         "path" : "App/PreinstalledPlugins/web-media",
         "repo" : "https://github.com/HuJK/indium-download-manager"
       },
       "summary" : "Download media from web pages",
-      "version" : "0.5.0"
+      "version" : "0.6.0"
     },
     {
       "author" : "Indium",
@@ -307,5 +308,5 @@
     }
   ],
   "schema" : 1,
-  "serial" : 20
+  "serial" : 22
 }
