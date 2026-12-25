@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>indium.net・Indium</title>
+<meta name="description" content="底層連線：TCP、TLS、UDP，直接存成檔案。">
+<meta property="og:title" content="indium.net・Indium">
+<meta property="og:description" content="底層連線：TCP、TLS、UDP，直接存成檔案。">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/docs/net/">
+<link rel="canonical" href="https://indium-app.github.io/docs/net/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="網站">
+    <a href="/#features">特色</a>
+    <a href="/#faq">常見問題</a>
+    <a href="/docs/" aria-current="page">文件</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+</header>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li><li><a href="/docs/architecture/">架構</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/net/" aria-current=page><code>indium.net</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/interface/">介面</a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="indiumnet"><code>indium.net</code></h1>
+<div class="table"><table><tbody><tr><td>可用</td><td>全部。守護進程替任務連線時用 <a href="/docs/daemon/#task"><code>indium.task(id).net</code></a></td></tr><tr><td>權限</td><td><a href="/docs/permissions/"><code>sockets</code></a>：<code>tcp</code>、<code>udp</code>，接受連線還要 <code>listen</code>。連到哪裡照 <a href="/docs/permissions/"><code>network</code></a> 和防火牆</td></tr></tbody></table></div>
+<p>HTTP 用 <a href="/docs/fetch/"><code>fetch</code></a>。同時宣告 <code>sockets</code> 和登入的插件，<a href="/docs/accounts/#read">看得到登入的 cookie</a>。</p>
+<div class="table summary"><table><tbody><tr><td><a href="#connect"><code>connect()</code></a></td><td>連到一台主機</td></tr><tr><td><a href="#listen"><code>listen()</code></a></td><td>等別人連進來</td></tr><tr><td><a href="#bind"><code>bind()</code></a></td><td>UDP</td></tr><tr><td><a href="#socket"><code>Socket</code></a></td><td>型別</td></tr></tbody></table></div>
+<h2 id="connect"><code>connect()</code></h2>
+<pre class="signature"><code class="language-ts">indium.net.connect(address: string | { hostname: string; port: number }, options?: SocketOptions): Socket
+</code></pre>
+<p>連到一台主機。和 <a href="https://sockets-api.proposal.wintertc.org/">WinterTC 的 Sockets API</a> 一樣，馬上回傳，連線結果看 <code>opened</code>。</p>
+<p><strong>參數</strong> <code>SocketOptions</code></p>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>secureTransport</code></td><td><code>'off' | 'on' | 'starttls'</code></td><td>要不要 TLS，預設 <code>off</code>。憑證由系統判斷。<code>starttls</code> 是之後再用 <code>startTls()</code></td></tr><tr><td><code>allowHalfOpen</code></td><td><code>boolean</code></td><td>對方不再送時，自己還能送。預設 <code>false</code></td></tr><tr><td><code>sni</code></td><td><code>string</code></td><td>憑證上的名稱，不寫是 <code>hostname</code></td></tr><tr><td><code>alpn</code></td><td><code>string[]</code></td><td></td></tr></tbody></table></div>
+<p><strong>回傳</strong> <a href="#socket"><code>Socket</code></a>。</p>
+<pre><code class="language-js">const socket = indium.net.connect('irc.example.com:6697', { secureTransport: 'on' });
+const writer = socket.writable.getWriter();
+await writer.write('NICK indium\r\n');
+for await (const chunk of socket.readable) indium.log(new TextDecoder().decode(chunk));
+</code></pre>
+<h2 id="listen"><code>listen()</code></h2>
+<pre class="signature"><code class="language-ts">indium.net.listen(options?: { hostname?: string; port?: number }): Promise&lt;Listener&gt;
+</code></pre>
+<p>等別人連進來。<code>hostname</code> 是位址，預設 <code>0.0.0.0</code>；<code>port</code> 不寫由系統挑。</p>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>port</code></td><td><code>number</code></td><td></td></tr><tr><td><code>accept()</code></td><td><code>Promise&lt;Socket&gt;</code></td><td>下一個連線。防火牆擋掉的不會出現</td></tr><tr><td><code>close()</code></td><td><code>Promise&lt;void&gt;</code></td><td></td></tr></tbody></table></div>
+<h2 id="bind"><code>bind()</code></h2>
+<pre class="signature"><code class="language-ts">indium.net.bind(options?: { hostname?: string; port?: number }): Promise&lt;UdpSocket&gt;
+</code></pre>
+<p>UDP。</p>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>port</code></td><td><code>number</code></td><td></td></tr><tr><td><code>send(data, address)</code></td><td><code>Promise&lt;void&gt;</code></td><td><code>data</code> 是 <code>Uint8Array</code> 或文字，<code>address</code> 和 <code>connect</code> 的一樣</td></tr><tr><td><code>receive()</code></td><td><code>Promise&lt;{ data: Uint8Array; address: string; port: number }&gt;</code></td><td>下一個封包。沒送過東西給它的對象，要有 <code>listen</code> 才收得到</td></tr><tr><td><code>close()</code></td><td><code>Promise&lt;void&gt;</code></td><td></td></tr></tbody></table></div>
+<h2 id="socket"><code>Socket</code></h2>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>opened</code></td><td><code>Promise&lt;{ remoteAddress, localAddress }&gt;</code></td><td>連上了，或失敗</td></tr><tr><td><code>closed</code></td><td><code>Promise&lt;void&gt;</code></td><td>結束了</td></tr><tr><td><code>readable</code></td><td><code>ReadableStream</code></td><td>收到的 <code>Uint8Array</code></td></tr><tr><td><code>writable</code></td><td><code>WritableStream</code></td><td>要送的 <code>Uint8Array</code> 或文字</td></tr><tr><td><code>startTls(options?)</code></td><td><code>Socket</code></td><td>改成 TLS，之後用新的 <code>Socket</code></td></tr><tr><td><code>save(path, options?)</code></td><td><code>Promise&lt;number&gt;</code></td><td>收到的直接寫進檔案，回傳大小</td></tr><tr><td><code>sendFile(path, options?)</code></td><td><code>Promise&lt;number&gt;</code></td><td>把檔案送出去</td></tr><tr><td><code>close()</code></td><td><code>Promise&lt;void&gt;</code></td><td></td></tr></tbody></table></div>
+<p><strong><code>save</code>、<code>sendFile</code></strong> 不經過程式，大檔案用這個。<code>path</code> 在 <a href="/docs/fs/"><code>indium.fs</code></a> 的資料夾裡。</p>
+<div class="table"><table><thead><tr><th><code>options</code></th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>offset</code></td><td><code>number</code></td><td>從檔案的哪裡開始，預設 0</td></tr><tr><td><code>length</code></td><td><code>number</code></td><td>多少位元組。不寫就到結束</td></tr><tr><td><code>onProgress</code></td><td><code>(bytes: number) =&gt; void</code></td><td></td></tr></tbody></table></div>
+<p><strong>錯誤</strong> <code>NotAllowedError</code>：沒有宣告，或防火牆擋掉。<code>NotFoundError</code>：查不到主機。<code>TimeoutError</code>：連不上。<code>NetworkError</code>：連線或憑證有問題。</p><p class="next"><a href="/docs/fetch/">← <code>fetch</code></a><a href="/docs/storage/"><code>indium.storage</code> →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#connect">connect()</a></li><li><a href="#listen">listen()</a></li><li><a href="#bind">bind()</a></li><li><a href="#socket">Socket</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="頁尾">
+    <a href="/support/">支援</a>
+    <a href="/privacy/">隱私權</a>
+    <a href="/docs/">文件</a>
+    <a href="/store/">插件目錄</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium 是自由軟體，以 GNU GPL 第 3 版授權。iPhone、iPad、App Store 是 Apple Inc. 的商標。</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>
