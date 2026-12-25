@@ -29,7 +29,7 @@
 <div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/" aria-current=page><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/wasm/">WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="indiumbrowser"><code>indium.browser</code></h1>
 <div class="table"><table><tbody><tr><td>可用</td><td>UI</td></tr><tr><td>宣告</td><td><a href="/docs/manifest/#browser"><code>operation.browser</code></a>，或<a href="/docs/manifest/#page">網址的畫面</a></td></tr><tr><td>權限</td><td><a href="/docs/permissions/#web"><code>web</code></a></td></tr></tbody></table></div>
 <p>網址列、分頁、下載數由 Indium 做。分頁的動靜見<a href="/docs/events/">事件</a>。</p>
-<div class="table summary"><table><tbody><tr><td><a href="#tabs"><code>tabs()</code></a></td><td>全部的分頁，包括已經交給任務的</td></tr><tr><td><a href="#open"><code>open()</code></a></td><td>開新分頁</td></tr><tr><td><a href="#present"><code>present()</code></a></td><td>關掉面板，讓瀏覽器回到前面</td></tr><tr><td><a href="#setbadge"><code>setBadge()</code></a></td><td>設定工具列按鈕上的標記，最多 4 個字</td></tr><tr><td><a href="#openpanel"><code>openPanel()</code></a></td><td>打開按鈕的面板</td></tr><tr><td><a href="#closepanel"><code>closePanel()</code></a></td><td>關掉面板</td></tr><tr><td><a href="#record"><code>record()</code></a></td><td>設定什麼時候送 <a href="/docs/events/#mediasource"><code>mediaSource</code></a> 事件，回傳現在的值</td></tr><tr><td><a href="#backgroundroute"><code>backgroundRoute()</code></a></td><td>下一次換頁由 Indium 在背景抓，給一定會變成下載的連結用</td></tr><tr><td><a href="#tab"><code>Tab</code></a></td><td>分頁</td></tr><tr><td><a href="#foundmedia"><code>FoundMedia</code></a></td><td><code>web.sniff</code> 找到的影片或聲音</td></tr></tbody></table></div>
+<div class="table summary"><table><tbody><tr><td><a href="#tabs"><code>tabs()</code></a></td><td>全部的分頁，包括已經交給任務的</td></tr><tr><td><a href="#open"><code>open()</code></a></td><td>開新分頁</td></tr><tr><td><a href="#present"><code>present()</code></a></td><td>關掉面板，讓瀏覽器回到前面</td></tr><tr><td><a href="#setbadge"><code>setBadge()</code></a></td><td>設定工具列按鈕上的標記，最多 4 個字</td></tr><tr><td><a href="#openpanel"><code>openPanel()</code></a></td><td>打開按鈕的面板</td></tr><tr><td><a href="#closepanel"><code>closePanel()</code></a></td><td>關掉面板</td></tr><tr><td><a href="#detect"><code>detect()</code></a></td><td>開關全螢幕偵測，回傳現在的值</td></tr><tr><td><a href="#record"><code>record()</code></a></td><td>開關 MSE 錄製，回傳現在的值</td></tr><tr><td><a href="#backgroundroute"><code>backgroundRoute()</code></a></td><td>下一次換頁由 Indium 在背景抓，給一定會變成下載的連結用</td></tr><tr><td><a href="#tab"><code>Tab</code></a></td><td>分頁</td></tr><tr><td><a href="#foundmedia"><code>FoundMedia</code></a></td><td><code>web.sniff</code> 找到的影片或聲音</td></tr></tbody></table></div>
 <h2 id="tabs"><code>tabs()</code></h2>
 <pre class="signature"><code class="language-ts">indium.browser.tabs(): Promise&lt;Tab[]&gt;
 </code></pre>
@@ -56,12 +56,16 @@
 <pre class="signature"><code class="language-ts">indium.browser.closePanel(): Promise&lt;void&gt;
 </code></pre>
 <p>關掉面板。</p>
-<h2 id="record"><code>record()</code></h2>
-<pre class="signature"><code class="language-ts">indium.browser.record(kind: 'mse', on?: boolean | 'fullscreen'): Promise&lt;boolean | 'fullscreen' | null&gt;
+<h2 id="detect"><code>detect()</code></h2>
+<pre class="signature"><code class="language-ts">indium.browser.detect(kind: 'fullscreen', on?: boolean): Promise&lt;boolean | null&gt;
 </code></pre>
-<p>設定什麼時候送 <a href="/docs/events/#mediasource"><code>mediaSource</code></a> 事件，回傳現在的值。不寫 <code>on</code> 只回傳。app 會記住；還沒設定過是 <code>null</code>。</p>
-<div class="table"><table><thead><tr><th><code>on</code></th><th></th></tr></thead><tbody><tr><td><code>false</code></td><td>不送</td></tr><tr><td><code>true</code></td><td>網頁要用 MSE 播放時。回答之前影片不會播</td></tr><tr><td><code>'fullscreen'</code></td><td>用 MSE 播放的影片進全螢幕時。之前照常播放</td></tr></tbody></table></div>
-<p>要宣告 <code>web.sniff</code> 的 <code>mse</code>。改變時目前的網頁會重新載入。只支援 MP4 分段，不支援 DRM。</p>
+<p>開關全螢幕偵測，回傳現在的值。不寫 <code>on</code> 只回傳。app 會記住；還沒設定過是 <code>null</code>。</p>
+<p>打開後，影片要進全螢幕時送 <a href="/docs/events/#fullscreen"><code>fullscreen</code></a> 事件，不管它播的是什麼。要宣告 <code>web.sniff</code> 的 <code>fullscreen</code>。改變時目前的網頁會重新載入。</p>
+<h2 id="record"><code>record()</code></h2>
+<pre class="signature"><code class="language-ts">indium.browser.record(kind: 'mse', on?: boolean): Promise&lt;boolean | null&gt;
+</code></pre>
+<p>開關 MSE 錄製，回傳現在的值。不寫 <code>on</code> 只回傳。app 會記住；還沒設定過是 <code>null</code>。</p>
+<p>打開後，網頁要用 MSE 播放時送 <a href="/docs/events/#mediasource"><code>mediaSource</code></a> 事件，回答之前影片不會播。要宣告 <code>web.sniff</code> 的 <code>mse</code>。改變時目前的網頁會重新載入。只支援 MP4 分段，不支援 DRM。</p>
 <h2 id="backgroundroute"><code>backgroundRoute()</code></h2>
 <pre class="signature"><code class="language-ts">indium.browser.backgroundRoute(options?: { timeout?: number } | false): Promise&lt;boolean&gt;
 </code></pre>
@@ -78,7 +82,7 @@ await tab.evaluate((selector) =&gt; document.querySelector(selector).click(), '#
 </code></pre>
 <h2 id="foundmedia"><code>FoundMedia</code></h2>
 <p><code>web.sniff</code> 找到的影片或聲音。</p>
-<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>ref</code></td><td><code>string</code></td><td><a href="/docs/types/#代號">代號</a>。分頁關掉前都能用</td></tr><tr><td><code>media</code></td><td><code>'hls' | 'dash' | 'video' | 'audio'</code></td><td></td></tr><tr><td><code>url</code></td><td><code>string</code></td><td></td></tr><tr><td><code>response</code></td><td><code>{ type?: string; size?: number }</code></td><td></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>屬性</th><th>型別</th><th></th></tr></thead><tbody><tr><td><code>ref</code></td><td><code>string</code></td><td><a href="/docs/types/#代號">代號</a>。分頁關掉前都能用</td></tr><tr><td><code>media</code></td><td><code>'hls' | 'dash' | 'video' | 'audio'</code></td><td></td></tr><tr><td><code>url</code></td><td><code>string</code></td><td></td></tr><tr><td><code>response</code></td><td><code>{ type?: string; size?: number }</code></td><td></td></tr><tr><td><code>playing</code></td><td><code>boolean</code></td><td>網頁正在播它。只有 <code>requests()</code> 有，要宣告 <code>web.sniff</code> 的 <code>fullscreen</code></td></tr></tbody></table></div>
 <h2 id="範例">範例</h2>
 <figure><figcaption>pictures/plugin.json</figcaption><pre><code class="language-json">{
   "id": "pictures",
@@ -126,7 +130,7 @@ indium.on('toolbar', async (e) =&gt; {
     files: urls.map((url) =&gt; ({ request: { url, headers: { Referer: e.tab.url } } })),
   });
 });
-</code></pre></figure><p class="next"><a href="/docs/tasks/">← <code>indium.tasks</code></a><a href="/docs/events/"><code>indium.on</code> →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#tabs">tabs()</a></li><li><a href="#open">open()</a></li><li><a href="#present">present()</a></li><li><a href="#setbadge">setBadge()</a></li><li><a href="#openpanel">openPanel()</a></li><li><a href="#closepanel">closePanel()</a></li><li><a href="#record">record()</a></li><li><a href="#backgroundroute">backgroundRoute()</a></li><li><a href="#tab">Tab</a></li><li><a href="#foundmedia">FoundMedia</a></li><li><a href="#範例">範例</a></li></ul></aside></div>
+</code></pre></figure><p class="next"><a href="/docs/tasks/">← <code>indium.tasks</code></a><a href="/docs/events/"><code>indium.on</code> →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#tabs">tabs()</a></li><li><a href="#open">open()</a></li><li><a href="#present">present()</a></li><li><a href="#setbadge">setBadge()</a></li><li><a href="#openpanel">openPanel()</a></li><li><a href="#closepanel">closePanel()</a></li><li><a href="#detect">detect()</a></li><li><a href="#record">record()</a></li><li><a href="#backgroundroute">backgroundRoute()</a></li><li><a href="#tab">Tab</a></li><li><a href="#foundmedia">FoundMedia</a></li><li><a href="#範例">範例</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>
