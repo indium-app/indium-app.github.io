@@ -191,11 +191,11 @@ umount /mnt/movies
 <ul><li>檔案掛上去是一個資料夾，裡面只有那個檔案。</li><li>掛載點是已經存在的資料夾。</li><li>名稱的規則和 <code>/indium</code> 一樣。</li><li>使用者收回，或任務結束時自動卸下。已經打開的檔案可以用到關掉。</li></ul>
 <div class="table pairs"><table><thead><tr><th></th><th>錯誤</th></tr></thead><tbody><tr><td>沒有這個 handle，或已經收回</td><td><code>ENOENT</code></td></tr><tr><td>硬碟沒接</td><td><code>ENXIO</code></td></tr><tr><td>只能讀，但沒有加 <code>ro</code>。<code>mount</code> 指令會自己加上再試</td><td><code>EROFS</code></td></tr><tr><td>那裡已經掛了</td><td><code>EBUSY</code></td></tr><tr><td>其他類型的檔案系統，或不是 root</td><td><code>EPERM</code></td></tr><tr><td><code>umount</code> 時還有檔案開著</td><td><code>EBUSY</code></td></tr><tr><td><code>umount</code> 的是 App 掛的</td><td><code>EPERM</code></td></tr></tbody></table></div>
 <h2 id="影片編解碼">影片編解碼</h2>
-<p>宣告 <code>"devices": ["video"]</code> 之後有兩個 V4L2 裝置，用手機的硬體編解碼：</p>
+<p>宣告 <code>"devices": ["video"]</code> 之後有兩個 V4L2 裝置，每個平台都有：</p>
 <div class="table"><table><thead><tr><th></th><th>送進去</th><th>拿出來</th></tr></thead><tbody><tr><td><code>/dev/video0</code> 解碼</td><td><code>H264</code>、<code>HEVC</code>、<code>VP90</code>、<code>VP80</code>、<code>MPG2</code>、<code>MPG4</code>，晶片支援時還有 <code>AV01</code></td><td><code>NV12</code>、<code>YU12</code>，10 位元的影片還有 <code>P010</code></td></tr><tr><td><code>/dev/video1</code> 編碼</td><td><code>NV12</code>、<code>YU12</code></td><td><code>H264</code>、<code>HEVC</code>、<code>VP80</code>、<code>VP90</code></td></tr></tbody></table></div>
 <pre><code class="language-sh">ffmpeg -c:v h264_v4l2m2m -i in.mp4 -c:v hevc_v4l2m2m -b:v 4M out.mp4
 </code></pre>
-<ul><li>介面是 Linux 的<a href="https://docs.kernel.org/userspace-api/media/v4l/dev-decoder.html">有狀態解碼器</a>和<a href="https://docs.kernel.org/userspace-api/media/v4l/dev-encoder.html">編碼器</a>，用多平面的格式和 <code>V4L2_MEMORY_MMAP</code>。</li><li>每個緩衝區放一格畫面的壓縮資料。</li><li>硬體不支援的格式，或 App 在背景用不到硬體時，自動改用軟體。</li><li>同時最多開 8 個，超過時 <code>open</code> 得到 <code>EBUSY</code>。</li><li>沒有編解碼器的平台沒有這兩個檔案，請改用自己的軟體編解碼。</li></ul>
+<ul><li>介面是 Linux 的<a href="https://docs.kernel.org/userspace-api/media/v4l/dev-decoder.html">有狀態解碼器</a>和<a href="https://docs.kernel.org/userspace-api/media/v4l/dev-encoder.html">編碼器</a>，用多平面的格式和 <code>V4L2_MEMORY_MMAP</code>。</li><li>每個緩衝區放一格畫面的壓縮資料。</li><li>有硬體時用硬體。硬體不支援的格式、App 在背景用不到硬體時，或平台沒有硬體編解碼時，自動改用軟體。</li><li>同時最多開 8 個，超過時 <code>open</code> 得到 <code>EBUSY</code>。</li></ul>
 <h2 id="加密">加密</h2>
 <p>CPU 的 AES、PMULL、SHA-1、SHA-2、SHA-512、CRC32 指令都能用，<code>AT_HWCAP</code> 和 <code>/proc/cpuinfo</code> 看得到。OpenSSL、Go、Rust 的程式庫會自己用。</p>
 <h2 id="防火牆">防火牆</h2>
