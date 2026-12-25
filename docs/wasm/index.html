@@ -26,7 +26,7 @@
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
 </header>
-<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li><li><a href="/docs/architecture/">架構</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/net/"><code>indium.net</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/interface/">介面</a></li><li><a href="/docs/wasm/" aria-current=page>WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="wasm">WASM</h1>
+<div class="docs"><nav class="side" aria-label="文件"><details open><summary>文件目錄</summary><ul><li><a href="/docs/">概觀</a></li><li><a href="/docs/architecture/">架構</a></li></ul><h2>plugin.json</h2><ul><li><a href="/docs/manifest/">欄位</a></li><li><a href="/docs/permissions/">權限和防火牆</a></li></ul><h2>UI</h2><ul><li><a href="/docs/operation/"><code>indium.operation</code></a></li><li><a href="/docs/tasks/"><code>indium.tasks</code></a></li><li><a href="/docs/browser/"><code>indium.browser</code></a></li><li><a href="/docs/events/"><code>indium.on</code></a></li></ul><h2>Task</h2><ul><li><a href="/docs/engine/"><code>indium.engine</code></a></li><li><a href="/docs/report/"><code>indium.progress</code> 等</a></li><li><a href="/docs/subtasks/"><code>indium.create</code></a></li><li><a href="/docs/fs/"><code>indium.fs</code></a></li><li><a href="/docs/media/"><code>indium.ffmpeg</code></a></li><li><a href="/docs/web/"><code>indium.web</code></a></li><li><a href="/docs/prompt/"><code>indium.prompt</code></a></li></ul><h2>Setting</h2><ul><li><a href="/docs/settings/"><code>indium.settings</code></a></li><li><a href="/docs/accounts/"><code>indium.jar</code></a></li><li><a href="/docs/locales/"><code>indium.texts</code></a></li></ul><h2>UserScript</h2><ul><li><a href="/docs/scripts/">網頁腳本</a></li><li><a href="/docs/userscript/"><code>.user.js</code></a></li></ul><h2>共用</h2><ul><li><a href="/docs/fetch/"><code>fetch</code></a></li><li><a href="/docs/net/"><code>indium.net</code></a></li><li><a href="/docs/storage/"><code>indium.storage</code></a></li><li><a href="/docs/runtime/">執行環境</a></li><li><a href="/docs/handle/">handle</a></li><li><a href="/docs/types/">型別</a></li></ul><h2>其他環境</h2><ul><li><a href="/docs/daemon/"><code>indium.daemon</code></a></li><li><a href="/docs/interface/">介面</a></li><li><a href="/docs/wasm/" aria-current=page>WASM</a></li><li><a href="/docs/linux/">Linux</a></li><li><a href="/docs/gopeed/">Gopeed 擴充</a></li></ul><h2>上架</h2><ul><li><a href="/docs/publish/">上架插件</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><h1 id="wasm">WASM</h1>
 <div class="table"><table><tbody><tr><td>可用</td><td>Task、<a href="/docs/daemon/">守護進程</a></td></tr><tr><td>宣告</td><td><code>env: "wasm"</code>、<code>entry</code></td></tr><tr><td>格式</td><td>WASI 0.3 的 component，底下也可以用 0.2。Rust：<code>wasm32-wasip3</code>；<a href="#go">Go</a>：<code>componentize-go</code></td></tr><tr><td>函式</td><td><a href="/docs/interface/">介面</a></td></tr><tr><td>記憶體</td><td>1 GB</td></tr><tr><td>紀錄</td><td>stdout、stderr、<code>log.write</code></td></tr></tbody></table></div>
 <pre><code class="language-json">"engine": {
   "env": "wasm",
@@ -37,14 +37,14 @@
 <p>iOS 上是直譯執行，比電腦慢很多。沒有執行緒。</p>
 <p>完整的例子是 <code>Samples/indium-plugin-unpack</code>。</p>
 <h2 id="編譯">編譯</h2>
-<ol><li>把 <a href="https://github.com/HuJK/indium-download-manager/blob/main/Wasm/wit/indium.wit"><code>indium.wit</code></a> 複製到 <code>wit/</code>。</li><li>選一個 world：Task 是 <code>task</code>，守護進程是 <code>daemon-program</code>。</li><li>編譯，把 <code>.wasm</code> 放進插件的資料夾。</li></ol>
+<ol><li>把 <a href="https://github.com/HuJK/indium-download-manager/blob/main/Wasm/wit/indium.wit"><code>indium.wit</code></a> 複製到 <code>wit/</code>。</li><li>選一個 world：Task 是 <code>task-program</code>，守護進程是 <code>daemon-program</code>。</li><li>編譯，把 <code>.wasm</code> 放進插件的資料夾。</li></ol>
 <pre><code class="language-toml">[lib]
 crate-type = ["cdylib"]
 
 [dependencies]
 wit-bindgen = { version = "0.64", features = ["async"] }
 </code></pre>
-<pre><code class="language-rust">wit_bindgen::generate!({ world: "task", path: "wit", generate_all });
+<pre><code class="language-rust">wit_bindgen::generate!({ world: "task-program", path: "wit", generate_all });
 
 use exports::indium::plugin::engine::*;
 use indium::plugin::report;
@@ -71,8 +71,8 @@ cargo build --release --target wasm32-wasip3
 <p>world 裡的函式都要有。上架時別人要能編出一模一樣的檔案，見<a href="/docs/publish/#要編譯的插件">要編譯的插件</a>。</p>
 <h3 id="go">Go</h3>
 <p>用 <a href="https://github.com/bytecodealliance/componentize-go"><code>componentize-go</code></a>，要 Go 1.27.1 以上：</p>
-<pre><code class="language-sh">componentize-go -d wit -w task bindings
-componentize-go -d wit -w task build -o plugin.wasm
+<pre><code class="language-sh">componentize-go -d wit -w task-program bindings
+componentize-go -d wit -w task-program build -o plugin.wasm
 </code></pre>
 <p>函式寫在 <code>export_indium_plugin_engine</code>，守護進程還有 <code>export_indium_plugin_daemon</code>。需要的改動 Go 還沒收，所以第一次會下載一份改過的 Go。</p>
 <pre><code class="language-go">package export_indium_plugin_engine
@@ -99,12 +99,17 @@ func Start(begin Begin) (out Done) {
 
 // Update、Child、Page、Priority、Stop、Settings：不需要的留空
 </code></pre>
-<ul><li>App 呼叫的函式，在全部的 goroutine 都停下、又沒有在等 App 時就結束。所以不能在 <code>Start</code> 裡等另一個事件，等事件來了，在那個函式裡接著做。</li><li><code>time.Sleep</code> 也是這樣，會讓任務失敗。用 <code>wasi:clocks/monotonic-clock@0.3.0</code> 的 <code>WaitFor</code>。</li><li><code>net</code> 不能連線。用 <code>http.Fetch</code> 或 <code>wasi:sockets@0.3.0</code>。</li><li>App 回傳的資料會一直佔著記憶體，這是 <code>componentize-go</code> 目前的問題。大量使用 <code>http.Fetch</code>、<code>picked.Read</code> 或 <code>crypto</code> 時，用 <code>go.bytecodealliance.org/pkg/wit/runtime</code> 的 <code>Unpin()</code> 放掉。別的 goroutine 正在等 App 回答時不能呼叫。</li></ul>
+<ul><li>App 呼叫的函式，在全部的 goroutine 都停下、又沒有在等 App 時就結束。所以不能在 <code>Start</code> 裡等另一個事件，等事件來了，在那個函式裡接著做。</li><li><code>time.Sleep</code> 也是這樣，會讓任務失敗。用 <code>wasi:clocks/monotonic-clock@0.3.0</code> 的 <code>WaitFor</code>。</li><li><code>net</code> 不能連線。用 <code>http.Fetch</code> 或 <code>wasi:sockets@0.3.0</code>。</li><li>App 回傳的資料會一直佔著記憶體，這是 <code>componentize-go</code> 目前的問題。大量使用 <code>http.Fetch</code>、<code>file.Read</code> 或 <code>crypto</code> 時，用 <code>go.bytecodealliance.org/pkg/wit/runtime</code> 的 <code>Unpin()</code> 放掉。別的 goroutine 正在等 App 回答時不能呼叫。</li></ul>
 <h2 id="執行">執行</h2>
 <ul><li>函式之間只在 <code>await</code> 時輪流。長時間計算要偶爾讓一下，不然聽不到 <code>stop</code>：Rust 是 <code>wit_bindgen::yield_async().await</code>，Go 是 <code>async.Yield()</code>。</li><li><code>stop</code> 之後 5 秒還沒結束的，會被強制結束。</li><li>當掉或 <code>panic</code> 時任務失敗，原因在紀錄裡。</li></ul>
 <h2 id="檔案">檔案</h2>
-<div class="table"><table><thead><tr><th>路徑</th><th></th></tr></thead><tbody><tr><td><code>/task</code></td><td>Task 的任務資料夾。<code>add</code> 時沒有</td></tr><tr><td><code>/data</code></td><td>守護進程自己的資料夾，會留著</td></tr><tr><td><code>/tasks/&lt;任務 id&gt;</code></td><td>守護進程的任務資料夾，任務在跑時才有</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>路徑</th><th></th></tr></thead><tbody><tr><td><code>/task</code></td><td>Task 的任務資料夾。<code>add</code> 時沒有</td></tr><tr><td><code>/data</code></td><td>守護進程自己的資料夾，會留著</td></tr><tr><td><code>/tasks/&lt;任務 id&gt;</code></td><td>守護進程的任務資料夾，任務在跑時才有</td></tr><tr><td><code>/mnt/&lt;handle 的 id&gt;</code></td><td>掛載的 <a href="/docs/handle/">handle</a></td></tr></tbody></table></div>
 <p><code>begin.folder</code> 就是任務資料夾的位置。</p>
+<p><code>files.mount(id)</code> 掛載使用者選的檔案或資料夾，回傳路徑，之後用 <code>std::fs</code> 或 <code>os</code> 讀寫。檔案是 <code>/mnt/&lt;id&gt;/&lt;檔名&gt;</code>。<code>files.unmount(id)</code> 提早拿掉。</p>
+<pre><code class="language-rust">let folder = prompt::folder(Some(task), false, false, question).await?.unwrap();
+let at = files::mount(folder.id).await?;
+for entry in std::fs::read_dir(&amp;at)? { … }
+</code></pre>
 <p>磁碟<a href="/docs/fs/#檔名">放不下的名稱</a>得到 <code>invalid</code>，可以先用 <code>files.info</code> 查。不能建立連結，得到 <code>not-permitted</code>。</p>
 <h2 id="加密">加密</h2>
 <pre><code class="language-wit">digest: func(hash: string, data: list&lt;u8&gt;) -&gt; result&lt;list&lt;u8&gt;, error&gt;;
