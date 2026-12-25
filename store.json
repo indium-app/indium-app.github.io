@@ -1,6 +1,6 @@
 {
-  "expiresAt" : "2027-01-24T05:27:35Z",
-  "generatedAt" : "2026-12-25T05:27:35Z",
+  "expiresAt" : "2027-01-24T05:44:31Z",
+  "generatedAt" : "2026-12-25T05:44:31Z",
   "market" : {
     "homepage" : "https://github.com/indium-app/indium-app-website",
     "id" : "official",
@@ -10,10 +10,10 @@
     {
       "author" : "Indium",
       "bundle" : {
-        "sha256" : "9244ed142e8bf2fa51aa92550fc7717c454a0ba5fd6b22945799366ebc66ac68",
+        "sha256" : "3f6296e1565d1c5bd406f1ce5cfcd54d4b9a3f51fbc353cfb4143a065c287e24",
         "size" : 38400,
         "urls" : [
-          "https://github.com/indium-app/indium-app-website/releases/download/store-hello-0.2.0/9244ed142e8bf2fa51aa92550fc7717c454a0ba5fd6b22945799366ebc66ac68.tar"
+          "https://github.com/indium-app/indium-app-website/releases/download/store-hello-0.2.1/3f6296e1565d1c5bd406f1ce5cfcd54d4b9a3f51fbc353cfb4143a065c287e24.tar"
         ]
       },
       "envs" : [
@@ -24,48 +24,48 @@
       "language" : "en",
       "locales" : {
         "de" : {
-          "name" : "Beispiel-Plug-in",
+          "name" : "Test-Plug-in",
           "summary" : "Zeigt, wie ein Plug-in aufgebaut ist"
         },
         "es" : {
-          "name" : "Plugin de ejemplo",
+          "name" : "Plugin de prueba",
           "summary" : "Muestra cómo se hace un plugin"
         },
         "fr" : {
-          "name" : "Module d’exemple",
+          "name" : "Module de test",
           "summary" : "Montre comment créer un module"
         },
         "it" : {
-          "name" : "Plugin di esempio",
+          "name" : "Plugin di prova",
           "summary" : "Mostra come è fatto un plugin"
         },
         "ja" : {
-          "name" : "サンプルプラグイン",
+          "name" : "テスト用プラグイン",
           "summary" : "プラグインの作り方の見本"
         },
         "ko" : {
-          "name" : "샘플 플러그인",
+          "name" : "테스트 플러그인",
           "summary" : "플러그인을 만드는 방법 예시"
         },
         "pt-BR" : {
-          "name" : "Plug-in de exemplo",
+          "name" : "Plug-in de teste",
           "summary" : "Mostra como se faz um plug-in"
         },
         "ru" : {
-          "name" : "Пример плагина",
+          "name" : "Тестовый плагин",
           "summary" : "Показывает, как устроен плагин"
         },
         "zh-Hans" : {
-          "name" : "示例插件",
+          "name" : "测试插件",
           "summary" : "演示如何制作插件"
         },
         "zh-Hant" : {
-          "name" : "範例插件",
+          "name" : "測試插件",
           "summary" : "示範插件怎麼做"
         }
       },
       "minAppVersion" : "0.4",
-      "name" : "Sample Plug-in",
+      "name" : "Testing Plug-in",
       "permissions" : {
         "cookies" : "none",
         "cookiesAdjustable" : false,
@@ -83,16 +83,16 @@
       },
       "release" : {
         "authorKey" : "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB7GexMWcvkp2f8GTvtlPYPjAqhfkamGDYKOlxRECBpa",
-        "commit" : "dHJlZSBhMzJhOTRhNzI2ZmJkYmQ4YjU2YzZkYmY4YWVkZjI2YzAwYTI4YzBhCnBhcmVudCA4OTUxMzMyYjhiNDM3YzZjYmUxZjFhZWE4OTM3ZjRiNDkyZmFiMzhhCmF1dGhvciBIdUpLIDwxNTkwNzQ0NCtIdUpLQHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbT4gMTc5ODE2MzAzNSArMDgwMApjb21taXR0ZXIgSHVKSyA8MTU5MDc0NDQrSHVKS0B1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+IDE3OTgxNjMwMzUgKzA4MDAKZ3Bnc2lnIC0tLS0tQkVHSU4gU1NIIFNJR05BVFVSRS0tLS0tCiBVMU5JVTBsSEFBQUFBUUFBQURNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFBZ0hzWjdFeFp5K1NuWi93Wk8rMlU5ZytNQ3FGCiArUnFZWU5nbzZYRkVRSUdsb0FBQUFEWjJsMEFBQUFBQUFBQUFaemFHRTFNVElBQUFCVEFBQUFDM056YUMxbFpESTFOVEU1CiBBQUFBUUZON2UwMHhLMmg2TW5uclMwcVNvRExMcDd5ZWZnelRKRXR5S2p2YnpVa2hNSnRDMFZaY3lyeVpvYkJ1T1lNVEhkCiBzejE1L091bHV4QjJxQzVGaXc3d2s9CiAtLS0tLUVORCBTU0ggU0lHTkFUVVJFLS0tLS0KClJlbGVhc2UgU2FtcGxlIFBsdWctaW4gMC4yLjAKCkJ1bmRsZS1EaWdlc3Q6IHNoYTI1Njo5MjQ0ZWQxNDJlOGJmMmZhNTFhYTkyNTUwZmM3NzE3YzQ1NGEwYmE1ZmQ2YjIyOTQ1Nzk5MzY2ZWJjNjZhYzY4Cg==",
+        "commit" : "dHJlZSAyM2ZiYmM3YTE1OGYzNDk2YTJjYzc2NWIyNGQzMTcxMWJiMTcyOTg0CnBhcmVudCAyOGYwNTI4YzA5YzU4YWNiZTU1NGI4MTUwN2I3ZDZiZjAwMWEzMDM0CmF1dGhvciBIdUpLIDwxNTkwNzQ0NCtIdUpLQHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbT4gMTc5ODE3NjkwNSArMDgwMApjb21taXR0ZXIgSHVKSyA8MTU5MDc0NDQrSHVKS0B1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+IDE3OTgxNzY5MDUgKzA4MDAKZ3Bnc2lnIC0tLS0tQkVHSU4gU1NIIFNJR05BVFVSRS0tLS0tCiBVMU5JVTBsSEFBQUFBUUFBQURNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFBZ0hzWjdFeFp5K1NuWi93Wk8rMlU5ZytNQ3FGCiArUnFZWU5nbzZYRkVRSUdsb0FBQUFEWjJsMEFBQUFBQUFBQUFaemFHRTFNVElBQUFCVEFBQUFDM056YUMxbFpESTFOVEU1CiBBQUFBUUJBem93VTlEOHU5WENLQmFUdk91TVR4Z1d2Y0NzV2Y4ZU1pQ2dSeVNwUm5Mbk8vN0pEUGJGL21mYVJmcUkzNyt2CiBoUTViQm9ac0FOSWYzOHVxekhUd1U9CiAtLS0tLUVORCBTU0ggU0lHTkFUVVJFLS0tLS0KClJlbGVhc2UgVGVzdGluZyBQbHVnLWluIDAuMi4xCgpCdW5kbGUtRGlnZXN0OiBzaGEyNTY6M2Y2Mjk2ZTE1NjVkMWM1YmQ0MDZmMWNlNWNmY2Q1NGQ0YjlhM2Y1MWZiYzM1M2NmYjQxNDNhMDY1YzI4N2UyNAo=",
         "origin" : "build"
       },
       "source" : {
-        "commit" : "7220df650ae9ed5f78ee0f384cb15da509aeed53",
+        "commit" : "57ec71f77377b07bd1b5cc54498d057e40917b83",
         "path" : "Samples/indium-plugin-hello",
         "repo" : "https://github.com/HuJK/indium-download-manager"
       },
       "summary" : "Shows how a plug-in is made",
-      "version" : "0.2.0"
+      "version" : "0.2.1"
     },
     {
       "author" : "Indium",
@@ -307,5 +307,5 @@
     }
   ],
   "schema" : 1,
-  "serial" : 17
+  "serial" : 18
 }
