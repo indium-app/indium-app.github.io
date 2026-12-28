@@ -22,6 +22,7 @@ async function visitorCPU() {
 
 // null: there are files, but none for this one.
 function pickCPU(cpu, there, system) {
+  if (there.includes('any')) return 'any';
   if (there.includes(cpu)) return cpu;
   if (system === 'windows' && there.includes('x64')) return 'x64';
   return system === 'macos' || system === 'android' ? there[0] : null;
