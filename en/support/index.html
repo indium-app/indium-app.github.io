@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Support・Indium</title>
+<meta name="description" content="Common questions, and how to report a problem with Indium or a plug-in.">
+<meta property="og:title" content="Support・Indium">
+<meta property="og:description" content="Common questions, and how to report a problem with Indium or a plug-in.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/support/">
+<link rel="canonical" href="https://indium-app.github.io/en/support/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+</header>
+<main class="text"><h1 id="support">Support</h1>
+<h2 id="common-questions">Common questions</h2>
+<h3 id="how-do-i-install-a-plug-in">How do I install a plug-in?</h3>
+<p>In "Plug-ins", tap "Manage", search for the plug-in and tap "Install".</p>
+<p>To browse all plug-ins in the app, turn on "Show Uninstalled Plug-ins" in Settings.</p>
+<h3 id="where-are-my-downloads">Where are my downloads?</h3>
+<p>In the Files app: On My iPhone (or On My iPad) &gt; Indium (or Indium SE). You can choose a folder in there for each new download.</p>
+<h3 id="why-did-a-download-stop-when-i-left-the-app">Why did a download stop when I left the app?</h3>
+<p>Ordinary files go on in the background. These need the app to be open:</p>
+<ul><li>engines that some plug-ins bring;</li><li>files a web page makes itself;</li><li>downloads with a proxy, a browser fingerprint or without a certificate check;</li><li>BitTorrent and ed2k (Indium only).</li></ul>
+<p>On iOS 26 and later the app asks the system to go on in the background. If the system agrees, these go on too.</p>
+<p>A task that waits says "Paused · Needs the App Open" and goes on when you return. If you swipe the app away in the app switcher, iOS also stops its background downloads.</p>
+<h3 id="why-are-some-folders-gray-when-i-choose-where-to-save">Why are some folders gray when I choose where to save?</h3>
+<p>Each of them belongs to a task. Deleting that task with its files deletes the whole folder, so nothing else can be saved there.</p>
+<h3 id="a-plug-in-says-that-i-need-to-sign-in">A plug-in says that I need to sign in</h3>
+<p>Tap "Sign In" on the task or in the plug-in's settings. The site's own sign-in page opens. The task goes on by itself afterwards.</p>
+<h3 id="how-do-i-restore-purchases-in-indium-se">How do I restore purchases in Indium SE?</h3>
+<p>In Settings, tap "Simultaneous Downloads" and pick an option with a lock. "Restore Purchases" is in the window that opens.</p>
+<h2 id="report-a-problem">Report a problem</h2>
+<div class="table pairs"><table><thead><tr><th>What is wrong</th><th>Where to report it</th></tr></thead><tbody><tr><td>The app itself</td><td><a href="https://github.com/HuJK/indium-download-manager/issues">The app on GitHub</a></td></tr><tr><td>A plug-in does something it should not do</td><td><a href="https://github.com/indium-app/indium-app-website/issues">The plug-in list on GitHub</a></td></tr></tbody></table></div>
+<p>Please say which version of the app (Settings &gt; About) and of iOS you use, and how the problem can be repeated. GitHub is public. Remove passwords, keys and private links before you post.</p></main>
+<footer class="bottom">
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

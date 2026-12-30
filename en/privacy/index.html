@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Privacy Policy・Indium</title>
+<meta name="description" content="Indium collects no data. This page says when the app connects to what, and what it keeps on your device.">
+<meta property="og:title" content="Privacy Policy・Indium">
+<meta property="og:description" content="Indium collects no data. This page says when the app connects to what, and what it keeps on your device.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/privacy/">
+<link rel="canonical" href="https://indium-app.github.io/en/privacy/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+</header>
+<main class="text"><h1 id="privacy-policy">Privacy Policy</h1>
+<p><strong>Indium collects no data.</strong> There are no accounts, no analytics, no tracking and no ads. The developer runs no server that could learn what you download or which sites you open.</p>
+<p>Last updated: December 30, 2026. This policy covers Indium and Indium SE.</p>
+<h2 id="what-the-app-connects-to">What the app connects to</h2>
+<div class="table"><table><thead><tr><th>When</th><th>Where to</th><th>What is sent</th></tr></thead><tbody><tr><td>You download a file</td><td>The address you gave, or one a plug-in found</td><td>What a browser would send</td></tr><tr><td>You use the built-in browser</td><td>The sites you open. The start page and searches use Google by default</td><td>What a browser would send, with that site's own cookies</td></tr><tr><td>You open "Plug-ins" (once every few hours), or install or update a plug-in</td><td><code>indium-app.github.io</code> and GitHub. In Indium you can remove or turn off these sources in Settings &gt; Sources; it also connects to sources you add</td><td>Nothing that identifies you: public files are fetched</td></tr><tr><td>A plug-in uses the Linux environment for the first time</td><td><code>dl-cdn.alpinelinux.org</code></td><td>Nothing that identifies you: Alpine Linux is fetched</td></tr><tr><td>BitTorrent (Indium only)</td><td>Trackers, the DHT and other peers</td><td>What BitTorrent needs. Other peers can see your IP address</td></tr><tr><td>You unlock something in Indium SE</td><td>Apple</td><td>Apple handles the payment. We see no payment details</td></tr></tbody></table></div>
+<p>Services like GitHub can see your IP address. Their own privacy policies say what they do with it.</p>
+<h2 id="plug-ins">Plug-ins</h2>
+<p>Plug-ins are programs written by others. Before you install one, the app lists which sites it may connect to and whether it may use your login on them. It blocks everything that is not listed. What a plug-in sends to the sites it declares is up to the plug-in, so please read its description.</p>
+<p>Each plug-in has its own logins and data and cannot see those of another.</p>
+<h2 id="what-is-kept-on-your-device">What is kept on your device</h2>
+<ul><li>Your downloads are in the Indium (or Indium SE) folder of the Files app. You can look at them, move them and delete them at any time.</li><li>The list of tasks, the plug-ins and their settings are kept in the app. Passwords and keys that a plug-in asks for are kept in the system's keychain.</li><li>Logins (cookies) of the built-in browser and of plug-ins are kept in the app. A plug-in's settings page can clear them.</li></ul>
+<p>Deleting the app deletes all of this, except files you moved elsewhere. The system manages the keychain, so entries there may remain after the app is deleted. To be sure they are gone, remove the plug-in in the app first.</p>
+<h2 id="this-website">This website</h2>
+<p>This website is hosted on GitHub Pages. It uses no cookies and no tracking, and loads nothing from other sites. GitHub can see your IP address.</p>
+<h2 id="contact">Contact</h2>
+<p>Please ask on <a href="https://github.com/HuJK/indium-download-manager/issues">GitHub</a>. Everything there is public, so do not post passwords or private links.</p></main>
+<footer class="bottom">
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>
