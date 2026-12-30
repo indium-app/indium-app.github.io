@@ -162,9 +162,14 @@ async function showList(container, list, root) {
     const cards = el('div', 'cards');
     for (const plugin of plugins) cards.append(pluginCard(plugin, listURL));
     // The app shows what is there and the key's fingerprint; the user adds it (full build only).
-    const add = el('a', null, t('Add as Update Source')), about = el('div', 'about');
-    add.href = `indium://source?url=${encodeURIComponent(`${listURL}#key=${encodeURIComponent(String(list.publicKey))}`)}`;
-    about.append(add);
+    // The page may leave this link out (data-no-source) or put a note after it (data-source-note).
+    const about = el('div', 'about');
+    if (!('noSource' in container.dataset)) {
+      const add = el('a', null, t('Add as Update Source')), item = el('span');
+      add.href = `indium://source?url=${encodeURIComponent(`${listURL}#key=${encodeURIComponent(String(list.publicKey))}`)}`;
+      item.append(add, container.dataset.sourceNote || '');
+      about.append(item);
+    }
     for (const text of [listURL, print ? t('Public key fingerprint: {0}', print) : null, index.generatedAt ? t('Updated {0}', new Date(index.generatedAt).toLocaleString(language)) : null]) {
       if (text) about.append(el('span', null, text));
     }
@@ -174,7 +179,8 @@ async function showList(container, list, root) {
   }
 }
 
-// The container may say where lists.json is (data-root) and that only one list is meant (data-list).
+// The container may say where lists.json is (data-root) and that only one list is meant (data-list),
+// and what becomes of the link that adds a list as an update source (data-no-source, data-source-note).
 async function main() {
   await translate();
   const container = document.getElementById('lists');
