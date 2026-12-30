@@ -4,6 +4,52 @@
   "website": "https://indium-app.github.io/",
   "iconURL": "https://indium-app.github.io/assets/icon-512.png",
   "tintColor": "#4C40E3",
-  "apps": [],
+  "apps": [
+    {
+      "name": "Indium",
+      "bundleIdentifier": "org.hujk.indium.full",
+      "developerName": "HuJK",
+      "subtitle": "Download manager",
+      "localizedDescription": "An open-source download manager. Files, HLS and DASH streams, BitTorrent and ed2k, a browser of its own, and plug-ins for more.",
+      "iconURL": "https://indium-app.github.io/assets/icon-512.png",
+      "tintColor": "#4C40E3",
+      "category": "utilities",
+      "screenshots": [
+        {
+          "imageURL": "https://indium-app.github.io/assets/shot-downloads.png",
+          "width": 700,
+          "height": 1520
+        },
+        {
+          "imageURL": "https://indium-app.github.io/assets/shot-new-task.png",
+          "width": 700,
+          "height": 1520
+        },
+        {
+          "imageURL": "https://indium-app.github.io/assets/shot-plugins.png",
+          "width": 700,
+          "height": 1520
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "For downloading files on your local network, or when a plug-in you allowed connects to a device on it."
+        }
+      },
+      "versions": [
+        {
+          "version": "0.4.0",
+          "buildVersion": "4",
+          "date": "2026-12-30T01:39:31Z",
+          "downloadURL": "https://github.com/HuJK/indium-download-manager/releases/download/v0.4.0-alpha/Indium-0.4.0-ios.ipa",
+          "size": 32292992,
+          "minOSVersion": "17.0",
+          "marketingVersion": "0.4.0 alpha",
+          "sha256": "7ee91cc26e498e09ed87478437a4bebf103c4026417b2a9919e43f8d26c44598"
+        }
+      ]
+    }
+  ],
   "news": []
 }

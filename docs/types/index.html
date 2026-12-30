@@ -60,7 +60,7 @@
 <p>操作的名稱是 <code>&lt;kind&gt;.&lt;操作&gt;</code>，第一個參數是 <code>id</code>：</p>
 <pre><code class="language-json">{ "type": "call", "id": 4, "method": "file.read", "params": { "id": "f_1a2b3c4d", "offset": 0, "length": 65536 } }
 </code></pre>
-<ul><li><code>id</code> 只在這個程式裡有效。程式重新啟動後，從同一個地方再拿一次。</li><li>東西不見了（網頁關了、使用者收回、硬碟沒接），操作丟出 <code>InvalidStateError</code>。</li><li><a href="/docs/types/#代號">代號</a> <code>ref</code> 不是 handle：沒有操作，只能交回去下載，用一次。</li></ul>
+<ul><li><code>id</code> 只在這個程式裡有效。程式重新啟動後，從同一個地方再拿一次。</li><li>東西不見了（網頁關了、使用者收回、硬碟沒接），操作丟出 <code>InvalidStateError</code>。</li><li>App 給任務的 <code>page</code> 和 <code>file</code> 恢復不了時，<code>start</code> 裡還是同一種 handle，其他屬性照舊，<code>gone</code> 是原因；沒事時是 <code>null</code>。</li><li><a href="/docs/types/#代號">代號</a> <code>ref</code> 不是 handle：沒有操作，只能交回去下載，用一次。</li></ul>
 <p>要變成各種 runtime 原生的物件，見 <a href="/docs/runtime/#handle-變成原生的物件">Runtime</a>。</p>
 <h2 id="代號">代號</h2>
 <p>瀏覽器和網頁找到的東西用 <code>ref</code> 交給程式。它代表那個請求本身，連同 cookie 和 Referer，程式看不到內容，交回去就能下載。</p>
@@ -70,7 +70,13 @@
 <p>把<a href="/docs/browser/#tab">分頁</a>交給自己的 Task：</p>
 <pre><code class="language-js">await indium.tasks.create({ name: tab.title, files: [{ webview: tab }], engine: 'self' });
 </code></pre>
-<ul><li>分頁只有一個，只能轉移，不能複製。使用者確認後就是任務的，使用者看不到它，任務結束時跟著關。</li><li>UI 收到 <a href="/docs/browser/#tabtransferred"><code>tabTransferred</code></a>，之後還能 <code>evaluate</code>、<code>navigate</code>，不能 <code>close</code>、<code>activate</code>，也不能再交出去。</li><li>Task 在 <a href="/docs/engine/#engineonstart"><code>start.pages</code></a> 拿到它，<code>given</code> 是 <code>true</code>。暫停時留著；App 重開後就沒有了。</li><li>Task 的 <a href="/docs/manifest/#parameters"><code>parameters</code></a> 要有 <code>webview</code>。</li></ul><p class="next"><a href="/docs/media/">← 加速</a><a href="/docs/runtime/">Runtime →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#filespec">FileSpec</a></li><li><a href="#requestspec">RequestSpec</a></li><li><a href="#taskdescriptor">TaskDescriptor</a></li><li><a href="#引擎">引擎</a></li><li><a href="#handle">handle</a></li><li><a href="#代號">代號</a></li><li><a href="#分頁">分頁</a></li></ul></aside></div>
+<ul><li>分頁只有一個，只能轉移，不能複製。任務開始後就是任務的，使用者看不到它，任務結束時跟著關。任務排隊時它還在瀏覽器裡。</li><li>UI 收到 <a href="/docs/browser/#tabtransferred"><code>tabTransferred</code></a>，之後還能 <code>evaluate</code>、<code>navigate</code>，不能 <code>close</code>、<code>activate</code>，也不能再交出去。</li><li>Task 在 <a href="/docs/engine/#engineonstart"><code>start.pages</code></a> 拿到它，<code>given</code> 是 <code>true</code>。暫停時留著。App 重開過，或排隊時使用者關了它，拿到的 <code>gone</code> 不是 <code>null</code>：</li></ul>
+<pre><code class="language-js">indium.engine.onStart(async ({ pages: [page] }) =&gt; {
+  if (page.gone) page = await indium.web.open(page.url);
+  …
+});
+</code></pre>
+<ul><li>Task 的 <a href="/docs/manifest/#parameters"><code>parameters</code></a> 要有 <code>webview</code>。</li></ul><p class="next"><a href="/docs/media/">← 加速</a><a href="/docs/runtime/">Runtime →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#filespec">FileSpec</a></li><li><a href="#requestspec">RequestSpec</a></li><li><a href="#taskdescriptor">TaskDescriptor</a></li><li><a href="#引擎">引擎</a></li><li><a href="#handle">handle</a></li><li><a href="#代號">代號</a></li><li><a href="#分頁">分頁</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

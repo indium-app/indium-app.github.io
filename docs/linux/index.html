@@ -153,7 +153,7 @@ int fd = socket(AF_VSOCK, SOCK_STREAM, 0);
 bind(fd, (struct sockaddr *)&amp;at, sizeof at);
 listen(fd, 1);
 </code></pre>
-<ul><li>只有 App 連得進來。埠是每個插件自己的，不會和別人衝突。</li><li>不能反過來連到 App：<code>connect</code> 得到 <code>ECONNRESET</code>。</li><li>要結束時斷線，同時送 <code>SIGTERM</code>，5 秒後強制結束。App 進背景時，<code>stop</code> 之後 2 秒斷線。</li></ul>
+<ul><li>只有 App 和容器自己連得進來。埠是每個插件自己的，不會和別人衝突。</li><li>不能反過來連到 App：<code>connect</code> 得到 <code>ECONNRESET</code>。</li><li>要結束時斷線，同時送 <code>SIGTERM</code>，5 秒後強制結束。App 進背景時，<code>stop</code> 之後 2 秒斷線。</li></ul>
 <h2 id="格式">格式</h2>
 <p>每行一個 JSON，一行最多 32 MB。</p>
 <div class="table"><table><thead><tr><th><code>type</code></th><th>其他屬性</th><th></th></tr></thead><tbody><tr><td><code>hello</code></td><td><code>version</code></td><td>App 送的第一行</td></tr><tr><td><code>call</code></td><td><code>id</code>、<code>method</code>、<code>params</code></td><td>呼叫對方的<a href="/docs/runtime/#介面">函式</a>，兩邊都一樣</td></tr><tr><td><code>reply</code></td><td><code>id</code>，<code>result</code> 或 <code>error</code></td><td>回答 <code>call</code></td></tr></tbody></table></div>
@@ -191,7 +191,7 @@ umount /mnt/movies
 <pre><code class="language-c">mount("d_1a2b3c4d", "/mnt/movies", "indium", 0, NULL);
 </code></pre>
 <ul><li>檔案掛上去是一個資料夾，裡面只有那個檔案。</li><li>掛載點是已經存在的資料夾。</li><li>名稱的規則和 <code>/indium</code> 一樣。</li><li>使用者收回，或任務結束時自動卸下。已經打開的檔案可以用到關掉。</li></ul>
-<div class="table pairs"><table><thead><tr><th></th><th>錯誤</th></tr></thead><tbody><tr><td>沒有這個 handle，或已經收回</td><td><code>ENOENT</code></td></tr><tr><td>硬碟沒接</td><td><code>ENXIO</code></td></tr><tr><td>只能讀，但沒有加 <code>ro</code>。<code>mount</code> 指令會自己加上再試</td><td><code>EROFS</code></td></tr><tr><td>那裡已經掛了</td><td><code>EBUSY</code></td></tr><tr><td>其他類型的檔案系統，或不是 root</td><td><code>EPERM</code></td></tr><tr><td><code>umount</code> 時還有檔案開著</td><td><code>EBUSY</code></td></tr><tr><td><code>umount</code> 的是 App 掛的</td><td><code>EPERM</code></td></tr></tbody></table></div>
+<div class="table pairs"><table><thead><tr><th></th><th>錯誤</th></tr></thead><tbody><tr><td>沒有這個 handle，或已經收回</td><td><code>ENOENT</code></td></tr><tr><td>硬碟沒接</td><td><code>ENXIO</code></td></tr><tr><td>只能讀，但沒有加 <code>ro</code>。<code>mount</code> 指令會自己加上再試</td><td><code>EROFS</code></td></tr><tr><td>那裡已經掛了</td><td><code>EBUSY</code></td></tr><tr><td><code>real</code>、<code>erofs</code>、<code>dbfs</code>，或不是 root</td><td><code>EPERM</code></td></tr><tr><td><code>umount</code> 時還有檔案開著</td><td><code>EBUSY</code></td></tr><tr><td><code>umount</code> 的是 App 掛的</td><td><code>EINVAL</code></td></tr></tbody></table></div>
 <h2 id="影片編解碼">影片編解碼</h2>
 <p>宣告 <code>"devices": ["video"]</code> 之後有兩個 V4L2 裝置，每個平台都有：</p>
 <div class="table"><table><thead><tr><th></th><th>送進去</th><th>拿出來</th></tr></thead><tbody><tr><td><code>/dev/video0</code> 解碼</td><td><code>H264</code>、<code>HEVC</code>、<code>VP90</code>、<code>VP80</code>、<code>MPG2</code>、<code>MPG4</code>，晶片支援時還有 <code>AV01</code></td><td><code>NV12</code>、<code>YU12</code>，10 位元的影片還有 <code>P010</code></td></tr><tr><td><code>/dev/video1</code> 編碼</td><td><code>NV12</code>、<code>YU12</code></td><td><code>H264</code>、<code>HEVC</code>、<code>VP80</code>、<code>VP90</code></td></tr></tbody></table></div>
