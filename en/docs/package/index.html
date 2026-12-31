@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Packaging and installing - Indium</title>
+<meta name="description" content="The content of a plug-in&#x27;s folder, how to install it for testing, and how to pack it into one file.">
+<meta property="og:title" content="Packaging and installing - Indium">
+<meta property="og:description" content="The content of a plug-in&#x27;s folder, how to install it for testing, and how to pack it into one file.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/package/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/package/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/package/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/package/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/package/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/package/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/" aria-current=page>Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 5 Packaging</p><h1 id="packaging-and-installing"><span id="打包和安裝"></span>Packaging and installing</h1><p class="lead">The content of a plug-in&#x27;s folder, how to install it for testing, and how to pack it into one file.</p>
+<p>A plug-in is a folder, and during development this folder can be installed directly. For other users, a plug-in is usually packed into one file and published through a plug-in directory.</p>
+<p>These files can be in the folder. Only <code>plugin.json</code> is required:</p>
+<pre><code class="language-text">my-plugin/
+  plugin.json          the required declaration
+  engine.js            engine.entry
+  ui.js                operation.entry
+  ui/index.html        pages[].entry
+  count.js             scripts[].file
+  icon.png             icon
+  locales/en.json      translation
+  plugin.wasm          entry for WASM
+  overlay.zip          overlay for Linux
+</code></pre>
+<p>All paths in <code>plugin.json</code> begin at this folder. Source code and files of development tools can be in the folder as well. For publishing, <a href="/en/docs/publish/#plug-ins-that-need-a-build"><code>include</code></a> selects the files that belong to the plug-in.</p>
+<h2 id="files-for-each-runtime"><span id="每種-runtime-要放什麼"></span><span id="各種-runtime-需要的檔案"></span>Files for each runtime</h2>
+<div class="table"><table><thead><tr><th>Runtime</th><th>Build</th><th>File in the folder</th></tr></thead><tbody><tr><td><a href="/en/docs/js/">JavaScript</a></td><td>Not needed. With npm packages, the program must be <a href="/en/docs/js/#communicating-with-the-app">bundled into one file</a> first</td><td><code>.js</code></td></tr><tr><td><a href="/en/docs/wasm/">WASM</a></td><td>With <code>cargo build</code> or <code>componentize-go</code></td><td>One <code>.wasm</code> file</td></tr><tr><td><a href="/en/docs/linux/">Linux</a></td><td>Compiled for <code>linux/arm64</code></td><td>An <code>overlay.zip</code> with the program</td></tr></tbody></table></div>
+<h2 id="installing-for-a-test"><span id="裝到-app-測試"></span><span id="安裝到-app-測試"></span>Installing for a test</h2>
+<p>During development, a plug-in can be installed from its folder. <a href="/en/docs/start/#install">The first plug-in</a> describes the steps.</p>
+<p>For frequent changes, a computer can run a <a href="https://github.com/HuJK/indium-download-manager/tree/main/Samples/dev-server">plug-in directory for development</a>. The app then gets the new version with an update.</p>
+<ul><li>Every change needs a higher <code>version</code>.</li><li>A plug-in with the same <code>id</code> counts as an update and keeps its settings and data.</li><li>The log of the plug-in is at the bottom of its settings page.</li></ul>
+<h2 id="packing-into-one-file"><span id="做成一個檔案"></span><span id="打包成一個檔案"></span>Packing into one file</h2>
+<pre><code class="language-sh">market-tool pack ./my-plugin my-plugin.tar
+</code></pre>
+<p>Folders with the same content always result in exactly the same file. Publishing does this step automatically, so it is not necessary to pack a plug-in by hand. <a href="/en/docs/publish/#preparing-the-first-publication">Preparing the first publication</a> describes how to install <code>market-tool</code>.</p>
+<h2 id="checks-before-publishing"><span id="上架前"></span><span id="上架之前的檢查"></span>Checks before publishing</h2>
+<ul><li>Declare only the permissions that are used. If the hosts can be listed, <code>network</code> should not contain <code>*</code>.</li><li>Provide an <code>icon</code>, a <code>summary</code> and at least one <a href="/en/docs/locales/">translation</a>.</li><li>A daemon must <a href="/en/docs/daemon/#firewall-of-a-task">follow the firewall of its tasks</a>.</li></ul>
+<p>After that, the plug-in can be published as described in the <a href="/en/docs/publish/">publishing guide</a>.</p><p class="next"><a href="/en/docs/compat/">← Compatible formats</a><a href="/en/docs/publish/">Publishing guide →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#files-for-each-runtime">Files for each runtime</a></li><li><a href="#installing-for-a-test">Installing for a test</a></li><li><a href="#packing-into-one-file">Packing into one file</a></li><li><a href="#checks-before-publishing">Checks before publishing</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Compatible formats - Indium</title>
+<meta name="description" content="Formats that can be installed without changes - Gopeed extensions and .user.js userscripts.">
+<meta property="og:title" content="Compatible formats - Indium">
+<meta property="og:description" content="Formats that can be installed without changes - Gopeed extensions and .user.js userscripts.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/compat/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/compat/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/compat/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/compat/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/compat/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/compat/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/" aria-current=page>Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 4 Runtime</p><h1 id="compatible-formats"><span id="相容格式"></span>Compatible formats</h1><p class="lead">Formats that can be installed without changes - Gopeed extensions and .user.js userscripts.</p>
+<p>Besides its own plug-in format, Indium can directly install the two formats below. The app converts them into plug-ins during installation. The original programs do not have to be changed.</p>
+<div class="table pairs"><table><thead><tr><th>Files</th><th>Installed as</th></tr></thead><tbody><tr><td>A folder with <code>manifest.json</code></td><td><a href="#gopeed-extensions">Gopeed extension</a></td></tr><tr><td><a href="#userjs"><code>.user.js</code></a></td><td><a href="/en/docs/scripts/#attached-scripts">Attached script</a></td></tr></tbody></table></div>
+<p><a href="/en/docs/publish/#publishing-gopeed-extensions-and-userscripts-of-others">Publishing Gopeed extensions and userscripts of others</a> describes how the work of others is added to a plug-in directory.</p>
+<h2 id="gopeed-extensions"><span id="gopeed-擴充"></span>Gopeed extensions</h2>
+<p>A folder with Gopeed's <code>manifest.json</code> can be installed.</p>
+<h3 id="supported-api"><span id="支援的-api"></span>Supported API</h3>
+<div class="table"><table><thead><tr><th>Area</th><th>What is supported</th></tr></thead><tbody><tr><td>Events</td><td><code>onResolve</code>, <code>onStart</code>, <code>onError</code>, <code>onDone</code></td></tr><tr><td>Runtime</td><td><code>gopeed.runtime.webview</code>, <code>runtime.blob</code>, <code>runtime.ffmpeg</code></td></tr><tr><td>Requests</td><td>Proxies, <code>skipVerifyCert</code>, <code>__gopeed_setFingerprint</code></td></tr><tr><td>Other</td><td>Settings and storage</td></tr></tbody></table></div>
+<h3 id="differences"><span id="不同的地方"></span>Differences</h3>
+<ul><li>The environment is <a href="/en/docs/js/">QuickJS</a>, without modules of Node.</li><li><code>onResolve</code> is called at the same time as <a href="/en/docs/engine/#engineonadd"><code>onAdd</code></a>, before the user taps "Download". If the user creates the task without waiting for the list of files, it is called after the task has started. All resolved files belong to one task.</li><li><code>runtime.ffmpeg</code> does not support chapters, and <code>supportsChapters</code> is <code>false</code>.</li><li><code>ftp:</code> is not supported. ed2k and BitTorrent are only supported in the full edition.</li></ul>
+<h3 id="pluginjson"><code>plugin.json</code></h3>
+<p>A <code>plugin.json</code> beside <code>manifest.json</code> can limit permissions and add translations. It is optional. Without it, the extension can connect to any host.</p>
+<div class="table pairs"><table><thead><tr><th>Property</th><th>Description</th></tr></thead><tbody><tr><td><code>compat</code></td><td>Always <code>"gopeed@2"</code></td></tr><tr><td><code>version</code></td><td>Must be the version in <code>manifest.json</code></td></tr><tr><td><code>permissions</code></td><td>The permissions of the whole extension, at the top level. Only <code>network</code> and <code>web.navigate</code> are supported</td></tr><tr><td><code>language</code>, <code>locales</code></td><td>Translations. Each language has the format of a <a href="/en/docs/locales/#language-files">language file</a></td></tr></tbody></table></div>
+<pre><code class="language-json">{
+  "id": "my-extension",
+  "name": "My Extension",
+  "version": "1.0.0",
+  "compat": "gopeed@2",
+  "permissions": { "network": ["api.example.com"] },
+  "language": "en",
+  "locales": { "zh-Hant": { "name": "我的擴充" } }
+}
+</code></pre>
+<h2 id="userjs"><code>.user.js</code></h2>
+<p><code>.user.js</code> is the format of scripts for browser extensions such as Tampermonkey. Indium installs them as <a href="/en/docs/scripts/#attached-scripts">attached scripts</a>.</p>
+<h3 id="headers"><span id="標頭"></span>Headers</h3>
+<p>These headers are supported:</p>
+<div class="table pairs"><table><thead><tr><th>Header</th><th>Purpose</th></tr></thead><tbody><tr><td><code>@match</code>, <code>@include</code>, <code>@exclude</code>, <code>@exclude-match</code></td><td>The pages on which the script runs</td></tr><tr><td><code>@run-at</code>, <code>@noframes</code>, <code>@inject-into</code>, <code>@sandbox</code>, <code>@unwrap</code></td><td>How the script runs</td></tr><tr><td><code>@connect</code></td><td>The hosts to which it can connect</td></tr><tr><td><code>@require</code>, <code>@resource</code></td><td>Other files that it uses</td></tr><tr><td><code>@icon</code>, and headers with a language such as <code>@name:ja</code></td><td>The icon and translations</td></tr></tbody></table></div>
+<p><code>@run-in</code> is not supported.</p>
+<h3 id="functions"><span id="函式"></span>Functions</h3>
+<p>Both <code>GM_*</code> and <code>GM.*</code> are supported, but <code>log</code> only exists as <code>GM_log</code>. For <code>addValueChangeListener</code> and <code>removeValueChangeListener</code>, <code>@grant</code> must contain the name that begins with <code>GM_</code>.</p>
+<div class="table"><table><thead><tr><th>Area</th><th>Functions</th></tr></thead><tbody><tr><td>Data</td><td><code>getValue</code>, <code>setValue</code>, <code>deleteValue</code>, <code>listValues</code>, <code>getValues</code>, <code>setValues</code>, <code>deleteValues</code>, <code>addValueChangeListener</code>, <code>removeValueChangeListener</code></td></tr><tr><td>Connections</td><td><code>xmlhttpRequest</code>, <code>download</code>, <code>cookie</code></td></tr><tr><td>Page</td><td><code>addStyle</code>, <code>addElement</code>, <code>getResourceText</code>, <code>getResourceURL</code>, <code>unsafeWindow</code></td></tr><tr><td>Interface</td><td><code>registerMenuCommand</code>, <code>unregisterMenuCommand</code>, <code>notification</code>, <code>setClipboard</code>, <code>openInTab</code>, <code>audio</code></td></tr><tr><td>Tabs</td><td><code>getTab</code>, <code>saveTab</code>, <code>getTabs</code>, <code>window.close</code>, <code>window.focus</code>, <code>window.onurlchange</code></td></tr><tr><td>Other</td><td><code>info</code>, <code>log</code></td></tr></tbody></table></div>
+<p><code>GM_info.scriptHandler</code> is <code>Indium</code>. <code>GM_webRequest</code> is not supported. If a script uses functions that are not supported, the plug-in's settings page lists them.</p><p class="next"><a href="/en/docs/linux/">← Linux</a><a href="/en/docs/package/">Packaging and installing →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#gopeed-extensions">Gopeed extensions</a></li><li><a href="#userjs">.user.js</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

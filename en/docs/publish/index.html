@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Publishing guide - Indium</title>
+<meta name="description" content="Building, signing and submitting a plug-in with one command, the three kinds of plug-ins, updates, delisting and signing keys.">
+<meta property="og:title" content="Publishing guide - Indium">
+<meta property="og:description" content="Building, signing and submitting a plug-in with one command, the three kinds of plug-ins, updates, delisting and signing keys.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/publish/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/publish/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/publish/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/publish/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/publish/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/publish/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/" aria-current=page>Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 5 Packaging</p><h1 id="publishing-guide"><span id="上架說明"></span>Publishing guide</h1><p class="lead">Building, signing and submitting a plug-in with one command, the three kinds of plug-ins, updates, delisting and signing keys.</p>
+<p>This page describes how to publish a plug-in in this plug-in directory, and how to update and delist it later. <code>market-tool</code> carries out the process: it builds the plug-in, signs it with the author's key and opens a pull request (PR) in the repository of the plug-in directory. After a maintainer has reviewed and merged it, the plug-in appears in the plug-in directory.</p>
+<pre><code class="language-sh">market-tool publish ./my-plugin --store indium-app/indium-app-website --list extra --key ~/.ssh/indium-release.pub
+</code></pre>
+<p><code>extra</code> is the name of a list. The other list is <code>se</code>. <a href="#two-lists">Two lists</a> explains how they differ.</p>
+<h2 id="two-lists"><span id="兩份清單"></span>Two lists</h2>
+<p>The official plug-in directory has two lists. Both only accept plug-ins that have public source code and are built by the plug-in directory:</p>
+<div class="table"><table><thead><tr><th><code>--list</code></th><th>Web page</th><th>Content</th></tr></thead><tbody><tr><td><code>extra</code></td><td><a href="https://indium-app.github.io/en/extra/">Plug-in Store (Extra)</a></td><td>Accepts all plug-ins</td></tr><tr><td><code>se</code></td><td><a href="https://indium-app.github.io/en/se/">Plug-in List (SE)</a></td><td>Plug-ins that are suitable for the App Store. Indium SE only shows this list</td></tr></tbody></table></div>
+<p>The full id of a plug-in includes the name of the list. If a plug-in moves to the other list, users have to install it again.</p>
+<p>Plug-ins whose build needs a lot of resources and plug-ins without public source code cannot be published in the official plug-in directory. They can be published in <a href="/en/docs/directory/">plug-in directories run by others</a>.</p>
+<h2 id="preparing-the-first-publication"><span id="第一次準備"></span><span id="首次上架的準備"></span>Preparing the first publication</h2>
+<ol><li><p><strong>A public git repository</strong> with <code>plugin.json</code> in its root or in a subfolder.</p></li><li><p><strong>A key only for publishing</strong>, which signs every version of the plug-in:</p>
+<pre><code class="language-sh">ssh-keygen -t ed25519 -f ~/.ssh/indium-release
+</code></pre>
+<p><strong>The private key must be backed up.</strong> The app only accepts updates signed with the same key, and a lost key cannot be replaced. Do not use the key with which you normally sign commits, and do not put the private key into CI.</p></li><li><p><strong>Tools</strong>: <code>git</code>, <a href="https://cli.github.com"><code>gh</code></a> of GitHub (run <code>gh auth login</code> first), <code>jq</code> and Swift 6, on macOS or Linux. Plug-ins that need a build also require Docker. A script in this repository compiles <code>market-tool</code>. The last line of its output is the location of the program:</p>
+<pre><code class="language-sh">scripts/install-market-tool.sh
+</code></pre></li></ol>
+<h2 id="publishing-and-updating"><span id="發佈和更新"></span>Publishing and updating</h2>
+<p>To publish a new version, change <code>version</code> in <code>plugin.json</code>, commit, push, and run the command at the beginning of this page. The command performs these steps:</p>
+<ol><li>It makes the bundle from the files in the commit and computes its sha256.</li><li>It creates a commit that contains this hash, signs it with the author's key and tags it <code>v&lt;version&gt;</code>. For a plug-in in a subfolder, the tag is <code>&lt;id&gt;-v&lt;version&gt;</code>. This commit is not added to the author's branch.</li><li>It lists the actions that follow and asks whether to continue.</li><li>It pushes the tag and opens a PR in this repository.</li></ol>
+<p>The PR only adds one file, <code>lists/&lt;list&gt;/plugins/&lt;id&gt;.json</code>. An update only changes <code>commit</code> in it:</p>
+<pre><code class="language-json">{
+  "authorKey": "ssh-ed25519 AAAA…",
+  "commit": "the 40-digit SHA of the commit for publishing",
+  "repo": "https://github.com/you/my-plugin"
+}
+</code></pre>
+<p>CI makes the bundle again, verifies the signature and posts a report as a comment on the PR.</p>
+<ul><li>The content of a published version cannot be replaced. A mistake requires a new version.</li><li>The user is asked again before these updates: more permissions, a change to a plug-in built by the author, or a change to a plug-in without public source code.</li><li>If a list has <code>autoApprove</code>, updates that are signed with the same key and need no more permissions are merged automatically.</li></ul>
+<h2 id="three-kinds-of-plug-ins"><span id="三種插件"></span><span id="插件的三種類型"></span>Three kinds of plug-ins</h2>
+<p>There are three kinds of plug-ins, depending on how they are built. They differ in what the author prepares and in what the user sees:</p>
+<div class="table"><table><thead><tr><th>Kind</th><th>What the author prepares</th><th>What the plug-in directory does</th><th>What the user sees</th></tr></thead><tbody><tr><td>The source code is the product (JavaScript)</td><td>No additional files</td><td>Packs the author's commit and compares the hash</td><td>Built from source</td></tr><tr><td><a href="#plug-ins-that-need-a-build">Plug-ins that need a build</a></td><td><code>indium-build.json</code></td><td>Builds in the same container and compares the hash</td><td>Built from source</td></tr><tr><td><a href="#plug-ins-built-by-the-author">Plug-ins built by the author</a></td><td>The built files, and <code>--prebuilt</code> in the command</td><td>Downloads and compares the hash without building</td><td>"Source not checked" or "Source not public"</td></tr></tbody></table></div>
+<p><code>accepts</code> in <code>market.json</code> states the kinds that a list accepts. <code>build</code> stands for the first two and <code>prebuilt</code> for the third. The default is only <code>build</code>.</p>
+<h2 id="plug-ins-that-need-a-build"><span id="要編譯的插件"></span><span id="需要編譯的插件"></span>Plug-ins that need a build</h2>
+<p>These plug-ins need an <code>indium-build.json</code> in their folder that describes the build. The author's computer and the CI of the plug-in directory both follow it, and their results must be exactly the same:</p>
+<pre><code class="language-json">{
+  "image": "docker.io/library/node@sha256:&lt;64 digits&gt;",
+  "command": "npm ci --ignore-scripts &amp;&amp; npm run build",
+  "outputDir": "dist"
+}
+</code></pre>
+<div class="table"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td><code>image</code></td><td>The container image for the build. It must be given with <code>@sha256:</code>, and tags are not accepted. <code>docker buildx imagetools inspect node:22-slim</code> shows the <code>Digest</code></td></tr><tr><td><code>command</code></td><td>The build command, run with <code>sh</code> in the plug-in's folder</td></tr><tr><td><code>outputDir</code></td><td>The folder with the finished plug-in, <code>.</code> by default. <code>plugin.json</code> must be at its top level</td></tr><tr><td><code>include</code></td><td>Only these paths are included. It is usually needed if <code>outputDir</code> is <code>.</code>, because <code>node_modules</code> would be included otherwise. If the plug-in has translations, <code>locales</code> must be listed</td></tr><tr><td><code>clean</code></td><td>Paths that are deleted before the build, <code>outputDir</code> by default. It is required if <code>outputDir</code> is <code>.</code></td></tr><tr><td><code>platform</code></td><td><code>linux/amd64</code> or <code>linux/arm64</code>. CI uses amd64, so it is required if the result depends on the platform</td></tr></tbody></table></div>
+<p>A plug-in that needs no build but should only include some of its files can use <code>include</code> alone.</p>
+<p>Before opening a PR, check that the build is reproducible. Run this command twice. The <code>sha256</code> in the output must be the same:</p>
+<pre><code class="language-sh">market-tool build ./my-plugin --out /tmp/test.tar
+</code></pre>
+<p>There are four common reasons for different results: the versions of dependencies are not locked (use <code>npm ci</code>), the build downloads something that changes, the result contains random numbers or times, or a Mac has built for arm64. <code>SOURCE_DATE_EPOCH</code>, the time zone and the locale are already fixed. There is no <code>.git</code> during the build, so the version must be read from a file.</p>
+<h2 id="plug-ins-built-by-the-author"><span id="自己編譯的插件"></span><span id="由作者編譯的插件"></span>Plug-ins built by the author</h2>
+<p>An author can provide files that are already built, and the plug-in directory publishes them directly:</p>
+<pre><code class="language-sh">market-tool publish ./my-plugin --prebuilt ./out --store indium-app/indium-app-website --list extra --key ~/.ssh/indium-release.pub
+</code></pre>
+<ul><li><code>./out</code> is the folder with the built files, or a file packed with <code>market-tool pack</code>. <code>plugin.json</code> must be at the top level.</li><li>The file is put into a GitHub release of the author's repository, and the plug-in directory keeps a copy for the app to download.</li><li>After others have built the same file from the public source code, maintainers can mark the plug-in as "Source checked".</li></ul>
+<p>Plug-ins without public source code also need <code>--closed-source</code>. The repository itself must still be public, and its <code>README.md</code> must state the servers to which the plug-in connects, the data it sends, whether an account or a payment is needed, and how to get in touch. The code can be minified but must not be deliberately obfuscated. <strong>Opening a PR means agreeing that this plug-in directory redistributes the file.</strong></p>
+<p>A plug-in can have any licence. Using the functions of <code>indium.*</code> does not require a plug-in to publish its source code. <code>LICENSE.PLUGINS.md</code> in the source code of the app has the details.</p>
+<h2 id="what-is-reviewed"><span id="維護者會看什麼"></span><span id="審查的項目"></span>What is reviewed</h2>
+<p>Maintainers check these points:</p>
+<ul><li>The program does what the description of the plug-in says.</li><li>Only necessary permissions are declared. <code>network</code> may only contain <code>*</code> if the plug-in really has to connect to any website.</li><li>For the work of others, the licence allows redistribution.</li><li>There is no deliberately obfuscated code.</li><li><strong>Daemons must follow the firewall of each task.</strong> Every connection for a task must apply the rules in the parameter <code>firewall</code>, including UDP, domain lookups, redirects and connections made by libraries. If the rules change while a task is running, they must apply immediately. If a rule cannot be understood, the connection must be refused. Connections that do not belong to a task (such as the DHT) should be described in the README.</li></ul>
+<p>A PR can only contain one plug-in and must not change <code>scripts/</code>, <code>.github/</code>, <code>pages/</code> or <code>market.json</code>.</p>
+<h2 id="delisting"><span id="下架"></span>Delisting</h2>
+<p>To delist a plug-in, open a PR that adds <code>"minimumVersion": "inf"</code> to the file of the plug-in. <code>"revocationReason"</code> can state the reason. To revoke only old versions, set <code>minimumVersion</code> to the corrected version. Do not delete the file. The app could not learn that the plug-in was delisted. Installed plug-ins can still be used, and the app informs the user.</p>
+<h2 id="lost-keys"><span id="金鑰掉了"></span><span id="金鑰遺失"></span>Lost keys</h2>
+<p>The key of a published plug-in cannot be replaced. If it is lost, publish the plug-in again with a new key and a new <code>id</code>, delist the old one, and state the name of the new plug-in in <code>revocationReason</code>. The same applies if the private key was leaked. In that case, delist the plug-in immediately.</p>
+<h2 id="publishing-gopeed-extensions-and-userscripts-of-others"><span id="別人的-gopeed-擴充和使用者腳本"></span><span id="上架其他人的-gopeed-擴充和使用者腳本"></span>Publishing Gopeed extensions and userscripts of others</h2>
+<p>Gopeed extensions and userscripts can be published by somebody other than the original author. The files of the author do not have to be changed, and the person who ports them signs them. First, make sure that the licence allows redistribution. Then fork the repository of the author and write a registry file. Compared with an ordinary one, it has the additional field <code>port</code>:</p>
+<pre><code class="language-json">{
+  "repo": "https://github.com/OWNER/gopeed-extension-xxx",
+  "commit": "0000000000000000000000000000000000000000",
+  "authorKey": "ssh-ed25519 AAAA…",
+  "port": {
+    "compat": "gopeed@2",
+    "author": "original author",
+    "summary": "one line",
+    "permissions": { "network": ["api.xxx.com"], "tasks": true },
+    "build": { "include": ["manifest.json", "dist"] }
+  }
+}
+</code></pre>
+<p>Next, sign a version in the fork. The command fills in <code>commit</code>:</p>
+<pre><code class="language-sh">market-tool release ./gopeed-extension-xxx --entry lists/extra/plugins/xxx.json --key ~/.ssh/indium-release.pub --out ./out
+</code></pre>
+<p>Finally, push the tag to the fork, put <code>out/xxx.json</code> back into <code>lists/extra/plugins/</code> and open a PR.</p>
+<div class="table pairs"><table><thead><tr><th>Field of <code>port</code></th><th>Description</th></tr></thead><tbody><tr><td><code>compat</code></td><td><code>gopeed@2</code> or <code>userscript@1</code></td></tr><tr><td><code>permissions</code></td><td>The required permissions, which the person who ports it compiles from the code. For a userscript, <code>@connect</code> is a guide: <code>@connect example.com</code> corresponds to <code>*.example.com</code></td></tr><tr><td><code>name</code>, <code>summary</code>, <code>author</code>, <code>homepage</code>, <code>minAppVersion</code></td><td>Information about the plug-in. The defaults come from the original author</td></tr><tr><td><code>language</code>, <code>defaultLanguage</code>, <code>locales</code></td><td>The original language, the default language and translations. If the original language is uncertain, leave it out</td></tr><tr><td><code>build</code></td><td>The content of <code>indium-build.json</code>. A userscript can only use <code>include</code> with its <code>.user.js</code> file</td></tr><tr><td><code>pins</code></td><td>The hashes of the files in <code>@require</code> and <code>@resource</code> of a userscript. URLs that already end in <code>#sha256=…</code> do not need one</td></tr></tbody></table></div>
+<p>This command lists the necessary <code>pins</code> in its report:</p>
+<pre><code class="language-sh">market-tool build ./my-script --entry lists/extra/plugins/xxx.json --out /tmp/test.tar --report report.md
+</code></pre>
+<h2 id="publishing-without-publish"><span id="不能用-publish-的時候"></span><span id="不使用-publish-發佈"></span>Publishing without <code>publish</code></h2>
+<p><code>market-tool release</code> does the same work as <code>publish</code> but does not use the network. The author pushes the tag and opens the PR. This suits plug-ins that are not on GitHub, and built files that are stored elsewhere (with <code>--prebuilt-url</code>).</p>
+<h2 id="common-error-messages"><span id="常見的錯誤訊息"></span>Common error messages</h2>
+<div class="table pairs"><table><thead><tr><th>Message</th><th>What to do</th></tr></thead><tbody><tr><td><code>commit your changes first</code></td><td>The bundle is made from a commit, so commit the changes first</td></tr><tr><td><code>the tag v1.0.0 exists</code></td><td>This version was already published. Increase <code>version</code>. If the last attempt was not completed, run <code>git tag -d v1.0.0</code> and try again</td></tr><tr><td><code>this plugin is published with the author key …</code></td><td>Use the key of the first publication</td></tr><tr><td><code>this list only takes plugins it can build from source</code></td><td>This list does not accept plug-ins built by the author</td></tr><tr><td><code>The author signed the bundle …, but this one is …</code></td><td>The plug-in directory built something else than what the author signed, see <a href="#plug-ins-that-need-a-build">Plug-ins that need a build</a></td></tr><tr><td><code>a build command needs an "image" pinned by digest</code></td><td>Give <code>image</code> with <code>@sha256:…</code></td></tr></tbody></table></div><p class="next"><a href="/en/docs/package/">← Packaging and installing</a><a href="/en/docs/directory/">Running a plug-in directory →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#two-lists">Two lists</a></li><li><a href="#preparing-the-first-publication">Preparing the first publication</a></li><li><a href="#publishing-and-updating">Publishing and updating</a></li><li><a href="#three-kinds-of-plug-ins">Three kinds of plug-ins</a></li><li><a href="#plug-ins-that-need-a-build">Plug-ins that need a build</a></li><li><a href="#plug-ins-built-by-the-author">Plug-ins built by the author</a></li><li><a href="#what-is-reviewed">What is reviewed</a></li><li><a href="#delisting">Delisting</a></li><li><a href="#lost-keys">Lost keys</a></li><li><a href="#publishing-gopeed-extensions-and-userscripts-of-others">Publishing Gopeed extensions and userscripts of others</a></li><li><a href="#publishing-without-publish">Publishing without publish</a></li><li><a href="#common-error-messages">Common error messages</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

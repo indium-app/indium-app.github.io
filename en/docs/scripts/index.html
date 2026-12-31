@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Page scripts - Indium</title>
+<meta name="description" content="JavaScript that runs inside web pages and can read and change their content.">
+<meta property="og:title" content="Page scripts - Indium">
+<meta property="og:description" content="JavaScript that runs inside web pages and can read and change their content.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/scripts/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/scripts/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/scripts/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/scripts/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/scripts/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/scripts/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/" aria-current=page>Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 2 Program</p><h1 id="page-scripts"><span id="網頁腳本"></span>Page scripts</h1><p class="lead">JavaScript that runs inside web pages and can read and change their content.</p>
+<p>A page script is JavaScript that a plug-in places into web pages. It can read and change the content of a page and send data to the UI. Typical uses are finding content that can be downloaded and adjusting how a page looks.</p>
+<div class="table"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody><tr><td>Declaration</td><td><a href="/en/docs/manifest/#operation"><code>operation.scripts</code></a></td></tr><tr><td>Permission</td><td><a href="/en/docs/permissions/#web"><code>web</code></a></td></tr></tbody></table></div>
+<pre><code class="language-json">"operation": {
+  "scripts": [ { "matches": ["https://*.photos.example/*"], "file": "count.js", "runAt": "end" } ]
+}
+</code></pre>
+<ul><li>Scripts run in the plug-in's own <a href="/en/docs/browser/">browser</a> and in its <a href="/en/docs/manifest/#page">pages with a URL</a>. To run in the browsers of other plug-ins, use <a href="#attached-scripts">attached scripts</a>.</li><li>A script can access the content of the page but cannot see the variables of the page's programs. To run in the same environment, declare <code>web.script: "page"</code>.</li><li>Scripts have no <code>indium</code>. They send data to the UI with <code>host.post()</code>.</li><li>Existing <code>.user.js</code> scripts can be installed as they are, see <a href="/en/docs/compat/#userjs">Compatible formats</a>.</li></ul>
+<h2 id="pagescript"><code>PageScript</code></h2>
+<p>A <code>PageScript</code> is an item of <code>operation.scripts</code>. It states on which pages and at what time a script runs.</p>
+<dl><dt><code>matches</code> <span class="type"><code>string[]</code></span></dt><dd>The pages on which the script runs, as <a href="/en/docs/manifest/#url-patterns">URL patterns</a>. If the path contains <code>?</code>, the part after <code>?</code> is compared as well</dd><dt><code>file</code> <span class="type"><code>string</code></span></dt><dd>A JavaScript file in the plug-in</dd><dt><code>runAt</code> <span class="type"><code>'start' | 'end' | 'menu'</code></span> <span class="other">default <code>'start'</code></span></dt><dd>When the script runs: <code>start</code> is before the programs of the page, <code>end</code> is after the content has loaded, and <code>menu</code> is when the user chooses it from the menu (attached scripts only)</dd><dt><code>frames</code> <span class="type"><code>'main' | 'all'</code></span> <span class="other">default <code>'main'</code></span></dt><dd>Where the script runs. <code>all</code> includes iframes</dd><dt><code>includes</code> <span class="type"><code>string[]?</code></span></dt><dd>More pages on which the script runs. The entries use wildcards or have the form <code>/regular expression/</code>, and are compared with the whole URL</dd><dt><code>excludes</code> <span class="type"><code>string[]?</code></span></dt><dd>Pages on which the script does not run, in the format of <code>includes</code></dd><dt><code>excludeMatches</code> <span class="type"><code>string[]?</code></span></dt><dd>Pages on which the script does not run, in the format of <code>matches</code></dd><dt><code>requires</code> <span class="type"><code>string[]?</code></span></dt><dd>Files that run before the script</dd></dl>
+<h2 id="hostpost"><code>host.post()</code></h2>
+<pre class="signature"><code class="language-ts">host.post(data: any): void
+</code></pre>
+<p>Sends data to the UI, which receives the event <a href="/en/docs/browser/#message"><code>message</code></a>. The data must be convertible to JSON and can be up to 1 MB.</p>
+<p>This function only exists in the own scripts of plug-ins that declare <code>operation.entry</code>. Attached scripts do not have it.</p>
+<h2 id="attached-scripts"><span id="附加腳本"></span>Attached scripts</h2>
+<p>An attached script is a plug-in whose <code>type</code> is <code>script</code>. It has no pages of its own and runs in browsers that allow it:</p>
+<pre><code class="language-json">{
+  "id": "wide-video",
+  "name": "Wide Video",
+  "version": "1.0.0",
+  "type": "script",
+  "operation": {
+    "env": "web",
+    "scripts": [ { "matches": ["https://video.example/*"], "file": "wide.js", "runAt": "end" } ]
+  }
+}
+</code></pre>
+<p>The plug-in with the browser decides with <a href="/en/docs/manifest/#browser"><code>browser.attach</code></a> which attached scripts it allows. The value is <code>"*"</code> or a list. In a list, <code>source/id</code> stands for one plug-in and <code>source/*</code> for all plug-ins of that source.</p>
+<div class="table"><table><thead><tr><th>Property</th><th>Description</th></tr></thead><tbody><tr><td><code>auto</code></td><td>The scripts run automatically</td></tr><tr><td><code>manual</code></td><td>The scripts run after the user has selected them in the menu "Userscripts"</td></tr></tbody></table></div>
+<pre><code class="language-json">"attach": { "auto": ["official/wide-video"], "manual": "*" }
+</code></pre>
+<p>The preinstalled plug-in "Web Downloads" uses <code>"manual": "*"</code>, so the user can run any attached script in its browser.</p><p class="next"><a href="/en/docs/daemon/">← Daemon</a><a href="/en/docs/screen/">Screen →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#pagescript">PageScript</a></li><li><a href="#hostpost">host.post()</a></li><li><a href="#attached-scripts">Attached scripts</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>JavaScript - Indium</title>
+<meta name="description" content="Programs written as one JavaScript file. They register functions that the app calls, and call the app with indium.*.">
+<meta property="og:title" content="JavaScript - Indium">
+<meta property="og:description" content="Programs written as one JavaScript file. They register functions that the app calls, and call the app with indium.*.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/js/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/js/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/js/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/js/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/js/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/js/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/" aria-current=page>JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 4 Runtime</p><h1 id="javascript">JavaScript</h1><p class="lead">Programs written as one JavaScript file. They register functions that the app calls, and call the app with indium.*.</p>
+<p>JavaScript is the simplest runtime and suits most plug-ins. A program is one file and does not have to be compiled. The app runs it with QuickJS, which supports modern JavaScript syntax. There is no DOM as in browsers, and there are no modules of Node.</p>
+<div class="table pairs"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody><tr><td>Programs that can be written</td><td><a href="/en/docs/ui/">UI</a>, <a href="/en/docs/engine/">task</a>, <a href="/en/docs/daemon/">daemon</a></td></tr><tr><td>Declaration</td><td><code>env: "js"</code> (default) and <code>entry</code></td></tr><tr><td>Engine</td><td>QuickJS</td></tr><tr><td>Memory limit</td><td>64 MB</td></tr></tbody></table></div>
+<h2 id="communicating-with-the-app"><span id="接上-app"></span><span id="和-app-溝通"></span>Communicating with the app</h2>
+<ol><li>The app runs the file given in <code>entry</code> once.</li><li>The program registers its handlers at the top level. For functions that are not registered, the app uses its default behavior.</li><li>When something happens, the app calls the registered functions. They do their work with <code>indium.*</code> and the standard functions.</li></ol>
+<pre><code class="language-js">indium.engine.onAdd(async (request) =&gt; { … });
+indium.engine.onStart(async (start) =&gt; { … });
+</code></pre>
+<p>The app only runs one file. A program that uses npm packages must be bundled into one file first, for example with esbuild:</p>
+<pre><code class="language-sh">npx esbuild src/engine.js --bundle --format=iife --outfile=engine.js
+</code></pre>
+<p><a href="/en/docs/publish/#plug-ins-that-need-a-build">Plug-ins that need a build</a> describes how such a file is published.</p>
+<h2 id="functions"><span id="函式"></span>Functions</h2>
+<p>This table shows which programs can use which functions, and the permissions they need.</p>
+<div class="table"><table><thead><tr><th>Function</th><th>UI</th><th>Task</th><th><a href="/en/docs/daemon/">Daemon</a></th><th>Permission</th></tr></thead><tbody><tr><td><a href="/en/docs/ui/"><code>indium.operation</code></a></td><td>✓</td><td></td><td>✓</td><td></td></tr><tr><td><a href="/en/docs/ui/#on"><code>indium.on</code></a></td><td>✓</td><td><code>settings</code></td><td>✓</td><td></td></tr><tr><td><a href="/en/docs/tasks/"><code>indium.tasks</code></a></td><td>✓</td><td></td><td>✓</td><td><code>tasks</code></td></tr><tr><td><a href="/en/docs/browser/"><code>indium.browser</code></a></td><td>✓</td><td></td><td>✓</td><td><code>web</code></td></tr><tr><td><a href="/en/docs/engine/"><code>indium.engine</code></a></td><td></td><td>✓</td><td>✓</td><td></td></tr><tr><td><a href="/en/docs/report/"><code>indium.stages</code>, <code>progress</code>, <code>fields</code>, <code>files</code>, <code>state</code>, <code>save</code>, <code>setFileName</code></a></td><td></td><td>✓</td><td><code>task(id)</code></td><td></td></tr><tr><td><a href="/en/docs/subtasks/"><code>indium.create</code></a></td><td></td><td>✓</td><td><code>task(id)</code></td><td><code>network</code></td></tr><tr><td><a href="/en/docs/media/"><code>indium.ffmpeg</code>, <code>ffprobe</code></a></td><td></td><td>✓</td><td><code>task(id)</code></td><td></td></tr><tr><td><a href="/en/docs/files/"><code>indium.fs</code></a></td><td></td><td>✓</td><td>✓</td><td></td></tr><tr><td><a href="/en/docs/web/"><code>indium.web</code></a></td><td>✓</td><td>✓</td><td>✓</td><td><code>web</code></td></tr><tr><td><a href="/en/docs/prompt/"><code>indium.prompt</code></a></td><td>✓</td><td>✓</td><td>✓</td><td><code>web</code>, only for <code>web()</code></td></tr><tr><td><a href="/en/docs/storage/#settings"><code>indium.settings</code></a></td><td>✓</td><td>✓</td><td>✓</td><td></td></tr><tr><td><a href="/en/docs/storage/"><code>indium.storage</code></a></td><td>✓</td><td>✓</td><td>✓</td><td><code>storage</code></td></tr><tr><td><a href="/en/docs/storage/#login"><code>indium.jar</code></a></td><td>✓</td><td>✓</td><td>✓</td><td><code>cookies</code></td></tr><tr><td><a href="/en/docs/locales/"><code>indium.texts</code>, <code>language</code>, <code>languages</code></a></td><td>✓</td><td>✓</td><td>✓</td><td></td></tr><tr><td><a href="/en/docs/network/"><code>fetch</code></a></td><td>✓</td><td>✓</td><td>✓</td><td><code>network</code></td></tr><tr><td><a href="/en/docs/network/#netconnect"><code>indium.net</code></a></td><td>✓</td><td>✓</td><td>✓</td><td><code>sockets</code></td></tr><tr><td><a href="/en/docs/daemon/"><code>indium.daemon</code>, <code>indium.task</code></a></td><td></td><td></td><td>✓</td><td></td></tr></tbody></table></div>
+<ul><li><code>task(id)</code> stands for the function of the same name in <a href="/en/docs/daemon/#task"><code>indium.task(id)</code></a>.</li><li>In a task, <code>indium.on</code> only supports the event <code>settings</code>.</li></ul>
+<h2 id="standard-functions"><span id="標準函式"></span>Standard functions</h2>
+<p>Besides <code>indium</code>, programs can use these standard functions and classes:</p>
+<div class="table pairs"><table><thead><tr><th>Area</th><th>Functions and classes</th></tr></thead><tbody><tr><td>Connections</td><td><a href="/en/docs/network/"><code>fetch</code></a>, <code>XMLHttpRequest</code>, <code>Headers</code>, <code>Request</code>, <code>Response</code>, <code>FormData</code>, <code>URL</code>, <code>URLSearchParams</code></td></tr><tr><td>Data</td><td><code>Blob</code>, <code>File</code>, <code>ReadableStream</code>, <code>WritableStream</code>, <code>TextEncoder</code>, <code>TextDecoder</code>, <code>atob</code>, <code>btoa</code>, <code>structuredClone</code></td></tr><tr><td>Time and cancelling</td><td><code>setTimeout</code>, <code>setInterval</code>, <code>queueMicrotask</code>, <code>performance</code>, <code>AbortController</code>, <code>AbortSignal</code></td></tr><tr><td>Events</td><td><code>Event</code>, <code>CustomEvent</code>, <code>EventTarget</code>, <code>DOMException</code></td></tr><tr><td>Encryption</td><td><code>crypto.getRandomValues</code>, <code>crypto.randomUUID</code>, <a href="/en/docs/media/#cryptosubtle"><code>crypto.subtle</code></a></td></tr></tbody></table></div>
+<h2 id="messageerror"><code>MessageError</code></h2>
+<pre class="signature"><code class="language-ts">new MessageError(message: string)
+</code></pre>
+<p>An error for the user, whose message is shown as it is. <code>MessageError</code> is a global class and is also available as <code>indium.MessageError</code>.</p>
+<pre><code class="language-js">throw new MessageError('This album was deleted.');
+</code></pre>
+<h2 id="log"><code>log()</code></h2>
+<pre class="signature"><code class="language-ts">indium.log(...values: any[]): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>log.write</code></p>
+<p>Writes to the <a href="/en/docs/runtime/#log">log</a> of the plug-in, like <code>console.log</code>. <code>console.debug</code>, <code>console.warn</code> and <code>console.error</code> write with the matching level.</p>
+<h2 id="limits"><span id="限制"></span>Limits</h2>
+<div class="table pairs"><table><thead><tr><th>Item</th><th>Limit</th></tr></thead><tbody><tr><td>Memory</td><td>64 MB</td></tr><tr><td>One handler of a task</td><td>60 seconds, not counting the time spent waiting for <a href="/en/docs/prompt/"><code>indium.prompt</code></a>, <a href="/en/docs/network/#netconnect"><code>indium.net</code></a> and <a href="/en/docs/media/">FFmpeg</a>. <a href="/en/docs/engine/#engineonadd"><code>onAdd</code></a> has no limit</td></tr><tr><td><code>onRequest</code> and events of the UI</td><td>15 minutes, including all waiting</td></tr><tr><td>Response of <code>fetch</code></td><td>64 MB</td></tr><tr><td>One read with <code>fs.readBase64</code> or <a href="/en/docs/files/#pickedfile"><code>PickedFile.read</code></a></td><td>16 MB</td></tr><tr><td>Data of <code>host.post</code></td><td>1 MB</td></tr><tr><td>Content that a page sends</td><td>8 MB</td></tr></tbody></table></div>
+<h2 id="example"><span id="範例"></span>Example</h2>
+<p><a href="/en/docs/start/">The first plug-in</a> is a complete plug-in in JavaScript. The same plug-in is also available for <a href="/en/docs/wasm/#example">WASM</a> and <a href="/en/docs/linux/#example">Linux</a>.</p><p class="next"><a href="/en/docs/runtime/">← Runtime</a><a href="/en/docs/wasm/">WASM →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#communicating-with-the-app">Communicating with the app</a></li><li><a href="#functions">Functions</a></li><li><a href="#standard-functions">Standard functions</a></li><li><a href="#messageerror">MessageError</a></li><li><a href="#log">log()</a></li><li><a href="#limits">Limits</a></li><li><a href="#example">Example</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

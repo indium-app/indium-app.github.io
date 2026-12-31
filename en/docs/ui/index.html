@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>UI - Indium</title>
+<meta name="description" content="The pages of a plug-in and the program behind them. The whole plug-in shares one UI.">
+<meta property="og:title" content="UI - Indium">
+<meta property="og:description" content="The pages of a plug-in and the program behind them. The whole plug-in shares one UI.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/ui/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/ui/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/ui/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/ui/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/ui/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/ui/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/" aria-current=page>UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 2 Program</p><h1 id="ui">UI</h1><p class="lead">The pages of a plug-in and the program behind them. The whole plug-in shares one UI.</p>
+<p>The UI is where the user operates a plug-in. It has two parts. The pages are HTML files in the plug-in, and a program behind them answers their requests. A page passes a request to the program with <code>fetch('/api/…')</code>. The program then calls <code>indium.*</code> to do the work, for example to store data or to create a task.</p>
+<p>Besides requests from pages, the program receives changes of the settings, changes in the state of tasks, and events of the browser.</p>
+<div class="table pairs"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody><tr><td>Declaration</td><td><a href="/en/docs/manifest/#operation"><code>operation</code></a></td></tr><tr><td>Runtime</td><td><a href="/en/docs/js/"><code>js</code></a></td></tr><tr><td>Available functions</td><td><a href="/en/docs/browser/">Browser</a>, <a href="/en/docs/web/">background pages</a>, <a href="/en/docs/tasks/">creating tasks</a>, <a href="/en/docs/prompt/">prompts</a>, <a href="/en/docs/storage/">data</a>, <a href="/en/docs/network/">network</a></td></tr></tbody></table></div>
+<p>Pages have these limits:</p>
+<ul><li>A page can only load files of the plug-in. It has no <code>indium</code> and cannot connect to the network.</li><li>To show a website, use the <a href="/en/docs/browser/">browser</a>, or <a href="/en/docs/manifest/#page">give the page a URL as its content</a>.</li><li>To download files, the program calls <a href="/en/docs/tasks/#taskscreate"><code>tasks.create()</code></a>.</li></ul>
+<div class="table summary"><table><tbody><tr><td><a href="#operationonrequest"><code>operation.onRequest()</code></a></td><td>Registers the function that handles requests from pages</td></tr><tr><td><a href="#on"><code>on()</code></a></td><td>Registers the handler of an event</td></tr><tr><td><a href="#settings"><code>settings</code></a></td><td>This event is sent when the user saves the settings</td></tr><tr><td><a href="#task"><code>task</code></a></td><td>This event is sent when a task of the plug-in changes its state or is deleted</td></tr><tr><td><a href="#page"><code>page</code></a></td><td>This event is sent when there is news from a page that the UI opened with <a href="/en/docs/web/"><code>indium.web</code></a></td></tr></tbody></table></div>
+<h2 id="life-cycle"><span id="生命週期"></span>Life cycle</h2>
+<p>The program of the UI starts when a page or tab opens and ends after the last one has closed. It counts as in use while:</p>
+<ul><li>a page of the plug-in or a tab of the browser is open, including <a href="/en/docs/types/#tabs">tabs that were transferred to a task</a>;</li><li>a prompt or the New Download window is waiting for the user's answer;</li><li>a request or an event has not been fully handled.</li></ul>
+<p>The content of variables is lost when the program ends. What has to be kept belongs in <a href="/en/docs/storage/"><code>indium.storage</code></a>.</p>
+<h2 id="operationonrequest"><code>operation.onRequest()</code></h2>
+<pre class="signature"><code class="language-ts">indium.operation.onRequest(fn: (request: PageRequest) =&gt; any): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>daemon.request</code></p>
+<p>Registers the function that handles requests from pages. When a page sends a request to <code>/api/…</code>, the app calls this function and passes its return value to the page.</p>
+<p><strong>Parameter</strong> <code>PageRequest</code></p>
+<dl><dt><code>method</code> <span class="type"><code>string</code></span></dt><dd>The HTTP method</dd><dt><code>path</code> <span class="type"><code>string</code></span></dt><dd>The path of the request, for example <code>/api/links</code></dd><dt><code>query</code> <span class="type"><code>string | null</code></span></dt><dd>The text after <code>?</code>. It can be parsed with <code>new URLSearchParams(query ?? '')</code></dd><dt><code>headers</code> <span class="type"><code>object</code></span></dt><dd>The headers of the request</dd><dt><code>body</code> <span class="type"><code>string | null</code></span></dt><dd>The content of the request, up to 8 MB</dd><dt><code>bodyBase64</code> <span class="type"><code>string</code></span></dt><dd>Takes the place of <code>body</code> when the content is not text</dd><dt><code>json()</code> <span class="type"><code>any</code></span></dt><dd>Parses <code>body</code> as JSON</dd></dl>
+<p><strong>Return value</strong></p>
+<div class="table pairs"><table><thead><tr><th>Value</th><th>Response to the page</th></tr></thead><tbody><tr><td><code>{ status?, headers?, body? }</code></td><td><code>status</code> is 200 by default. If <code>body</code> is an object, it is sent as JSON</td></tr><tr><td><code>{ status?, headers?, bodyBase64 }</code></td><td>Binary content</td></tr><tr><td>Any other value</td><td>Status 200 with the value as JSON</td></tr></tbody></table></div>
+<p>If the function throws an error, the page receives status 500 and <code>{ "error": "message" }</code>. If no function is registered, it receives 404.</p>
+<p>A request can take up to 15 minutes, including the time in which <code>tasks.create</code> waits for the user.</p>
+<h2 id="on"><code>on()</code></h2>
+<pre class="signature"><code class="language-ts">indium.on(event: string, fn: (e: object) =&gt; any): void
+</code></pre>
+<p>Registers the handler of an event. For each event, only the function registered last is kept. Every event object has the property <code>type</code> with the name of the event.</p>
+<div class="table pairs"><table><thead><tr><th>Event</th><th>Received by</th></tr></thead><tbody><tr><td><a href="#settings"><code>settings</code></a></td><td>All running programs</td></tr><tr><td><a href="#task"><code>task</code></a></td><td>The UI and the daemon, while they run</td></tr><tr><td><a href="#page"><code>page</code></a></td><td>The UI</td></tr><tr><td><a href="/en/docs/browser/#events">Events of the browser</a></td><td>The UI and the daemon. A program that is not running is started first</td></tr></tbody></table></div>
+<h2 id="settings"><code>settings</code></h2>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>engine.settings</code></p>
+<p>This event is sent when the user saves the settings.</p>
+<dl><dt><code>settings</code> <span class="type"><code>object</code></span></dt><dd>The new values of all settings, as in <a href="/en/docs/storage/#settings"><code>indium.settings</code></a></dd><dt><code>changed</code> <span class="type"><code>string[]</code></span></dt><dd>The names of the settings that changed</dd></dl>
+<pre><code class="language-js">indium.on('settings', ({ settings, changed }) =&gt; {
+  if (changed.includes('quality')) indium.log(settings.quality);
+});
+</code></pre>
+<h2 id="task"><code>task</code></h2>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>daemon.task</code></p>
+<p>This event is sent when a task of the plug-in changes its state or is deleted. It is not sent for progress.</p>
+<p>The property <code>task</code> of the event is a <a href="/en/docs/tasks/#tasksummary"><code>TaskSummary</code></a>.</p>
+<h2 id="page"><code>page</code></h2>
+<p>This event is sent when there is news from a page that the UI opened with <a href="/en/docs/web/"><code>indium.web</code></a>. Its properties are those of <a href="/en/docs/web/#pageevent"><code>PageEvent</code></a>, and the kind of news is in <code>type</code>.</p>
+<h2 id="example"><span id="範例"></span>Example</h2>
+<p>This plug-in keeps links that the user needs often and has a button that downloads all of them.</p>
+<figure><figcaption>bookmarks/plugin.json</figcaption><pre><code class="language-json">{
+  "id": "bookmarks",
+  "name": "Download Bookmarks",
+  "version": "1.0.0",
+  "apiVersion": "1.0.0",
+  "author": "Your name",
+  "summary": "Keeps the links you download often, and downloads them all at once.",
+  "type": "task",
+  "operation": {
+    "env": "js",
+    "entry": "operation.js",
+    "pages": [ { "id": "main", "title": "Bookmarks", "entry": "ui/index.html" } ],
+    "permissions": { "tasks": true, "storage": true }
+  }
+}
+</code></pre></figure>
+<figure><figcaption>bookmarks/operation.js</figcaption><pre><code class="language-js">const load = () =&gt; JSON.parse(indium.storage.get('links') || '[]');
+const save = (links) =&gt; indium.storage.set('links', JSON.stringify(links));
+
+indium.operation.onRequest(async (req) =&gt; {
+  const links = load();
+  switch (`${req.method} ${req.path}`) {
+    case 'GET /api/links':
+      return { links };
+    case 'POST /api/links': {
+      const url = new URL(req.json().url).href; // not an address: this throws, and the page gets a 500
+      if (!links.includes(url)) save([...links, url]);
+      return { links: load() };
+    }
+    case 'POST /api/download': {
+      if (!links.length) return { status: 400, body: { error: 'There are no bookmarks yet' } };
+      const task = await indium.tasks.create({ name: 'Bookmarks', folder: true, files: links });
+      return { created: task !== null }; // null when the user cancelled
+    }
+    default:
+      return { status: 404, body: { error: 'no such path' } };
+  }
+});
+</code></pre></figure>
+<figure><figcaption>bookmarks/ui/index.html</figcaption><pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Bookmarks&lt;/title&gt;
+&lt;style&gt;
+  :root { color-scheme: light dark; font: 17px -apple-system, sans-serif; }
+  body { margin: 20px; }
+  input { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; }
+  li { overflow-wrap: anywhere; margin: 8px 0; }
+&lt;/style&gt;
+&lt;form id="add"&gt;&lt;input id="url" type="url" placeholder="https://..." required&gt;&lt;/form&gt;
+&lt;ul id="links"&gt;&lt;/ul&gt;
+&lt;button id="download"&gt;Download All&lt;/button&gt;
+&lt;p id="note"&gt;&lt;/p&gt;
+&lt;script&gt;
+  const call = async (method, path, body) =&gt; {
+    const response = await fetch(path, { method, body: body &amp;&amp; JSON.stringify(body) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    return data;
+  };
+  const show = ({ links }) =&gt; {
+    document.querySelector('#links').replaceChildren(...links.map((link) =&gt; {
+      const row = document.createElement('li');
+      row.textContent = link;
+      return row;
+    }));
+  };
+  const note = (text) =&gt; { document.querySelector('#note').textContent = text; };
+
+  document.querySelector('#add').onsubmit = (event) =&gt; {
+    event.preventDefault();
+    call('POST', '/api/links', { url: document.querySelector('#url').value }).then(show, (e) =&gt; note(e.message));
+  };
+  document.querySelector('#download').onclick = () =&gt;
+    call('POST', '/api/download').then(({ created }) =&gt; note(created ? 'Added to downloads' : 'Cancelled'), (e) =&gt; note(e.message));
+  call('GET', '/api/links').then(show, (e) =&gt; note(e.message));
+&lt;/script&gt;
+&lt;/html&gt;
+</code></pre></figure><p class="next"><a href="/en/docs/locales/">← Translations</a><a href="/en/docs/engine/">Task →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#life-cycle">Life cycle</a></li><li><a href="#operationonrequest">operation.onRequest()</a></li><li><a href="#on">on()</a></li><li><a href="#settings">settings</a></li><li><a href="#task">task</a></li><li><a href="#page">page</a></li><li><a href="#example">Example</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
 <title>權限和防火牆・Indium</title>
-<meta name="description" content="能做什麼。沒寫的就不能做。">
+<meta name="description" content="插件需要的權限，以及控制連線的防火牆規則。沒有宣告的功能不能使用。">
 <meta property="og:title" content="權限和防火牆・Indium">
-<meta property="og:description" content="能做什麼。沒寫的就不能做。">
+<meta property="og:description" content="插件需要的權限，以及控制連線的防火牆規則。沒有宣告的功能不能使用。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/permissions/">
 <link rel="canonical" href="https://indium-app.github.io/docs/permissions/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/permissions/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/permissions/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/permissions/">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -26,25 +30,30 @@
     <a href="/docs/" aria-current="page">文件</a>
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
+  <a class="language" href="/en/docs/permissions/" lang="en" hreflang="en" data-language="en">English</a>
 </header>
-<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/" aria-current=page>權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架說明</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 1 宣告</p><h1 id="權限和防火牆">權限和防火牆</h1><p class="lead">能做什麼。沒寫的就不能做。</p>
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/" aria-current=page>權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架說明</a></li><li><a href="/docs/directory/">架設插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 1 宣告</p><h1 id="permissions-and-firewall"><span id="權限和防火牆"></span>權限和防火牆</h1><p class="lead">插件需要的權限，以及控制連線的防火牆規則。沒有宣告的功能不能使用。</p>
+<p>權限決定插件的程式能使用哪些功能。插件必須在 <code>plugin.json</code> 裡宣告需要的權限，沒有宣告的功能一律不能使用。</p>
 <pre><code class="language-json">"engine": {
   "permissions": { "network": ["photos.example"], "storage": true }
 }
 </code></pre>
-<p>每一區各寫各的。<code>network</code>、<code>firewall</code>、<code>sockets</code> 是整個插件共用，各區寫的合在一起。</p>
-<p>使用者安裝前會看到全部。更新要更多權限時，使用者同意才會更新。</p>
+<p><code>operation</code>、<code>engine</code> 和 <code>runtime</code> 各自宣告自己的權限。其中 <code>network</code>、<code>firewall</code>、<code>sockets</code> 由整個插件共用，App 會把各區段宣告的內容合併。</p>
+<p>使用者在安裝之前會看到插件宣告的所有權限。更新後的版本需要更多權限時，要經過使用者同意才會更新。</p>
 <h2 id="permissions"><code>permissions</code></h2>
-<dl><dt><code>network</code> <span class="type"><code>string[]</code></span></dt><dd>能連的主機：<a href="/docs/network/">連線</a>、<a href="/docs/subtasks/">子任務</a>、<a href="/docs/media/">FFmpeg</a>。<code>*.example.com</code> 包含 <code>example.com</code>，<code>*</code> 是全部</dd><dt><code>sockets</code> <span class="type"><code>string[]</code></span></dt><dd>底層連線：<code>tcp</code>、<code>udp</code>，讓別人連進來是 <code>listen</code>。<a href="/docs/network/#netconnect"><code>indium.net</code></a>、<a href="/docs/wasm/#連線">WASM</a>、<a href="/docs/linux/#防火牆">Linux</a> 都要</dd><dt><code>firewall</code> <span class="type"><a href="#防火牆"><code>FirewallRules</code></a></span></dt><dd>要指定埠、IP 範圍，或擋掉一部分時</dd><dt><code>web</code> <span class="type"><a href="#web"><code>WebPermissions</code></a></span></dt><dd>瀏覽器和網頁</dd><dt><code>tasks</code> <span class="type"><code>boolean</code></span></dt><dd><a href="/docs/tasks/"><code>indium.tasks</code></a></dd><dt><code>engines</code> <span class="type"><code>string[]</code></span></dt><dd>能把任務交給哪些插件的 Task，寫插件的 id</dd><dt><code>storage</code> <span class="type"><code>boolean</code></span></dt><dd><a href="/docs/storage/"><code>indium.storage</code></a></dd><dt><code>cookies</code> <span class="type"><code>'none' | 'managed' | 'read'</code></span></dt><dd><a href="/docs/storage/#登入">登入</a>。<code>managed</code> 用得到但看不到內容；<code>read</code> 看得到。<code>managed</code> 加上 <code>sockets</code> <a href="/docs/storage/#jarread">也看得到</a></dd></dl>
-<p><code>network</code> 列真的要連的主機，包括 <a href="/docs/engine/#engineonadd"><code>onAdd</code></a> 回傳的、子任務抓的檔案。UI 用 <a href="/docs/tasks/#taskscreate"><code>tasks.create</code></a> 交給其他引擎下載的不用寫。</p>
+<dl><dt><code>network</code> <span class="type"><code>string[]</code></span></dt><dd>可以連線的主機，適用於<a href="/docs/network/">網路</a>、<a href="/docs/subtasks/">子任務</a>和 <a href="/docs/media/">FFmpeg</a>。<code>*.example.com</code> 也包含 <code>example.com</code>，<code>*</code> 代表所有主機</dd><dt><code>sockets</code> <span class="type"><code>string[]</code></span></dt><dd>可以使用的底層連線：<code>tcp</code>、<code>udp</code>，以及接受外部連線的 <code>listen</code>。<a href="/docs/network/#netconnect"><code>indium.net</code></a>、<a href="/docs/wasm/#connections">WASM</a> 和 <a href="/docs/linux/#firewall">Linux</a> 的 socket 都需要這項權限</dd><dt><code>firewall</code> <span class="type"><a href="#firewall"><code>FirewallRules</code></a></span></dt><dd>防火牆規則，用來指定埠、IP 範圍，或阻擋其中一部分連線</dd><dt><code>web</code> <span class="type"><a href="#web"><code>WebPermissions</code></a></span></dt><dd>瀏覽器和網頁的權限</dd><dt><code>tasks</code> <span class="type"><code>boolean</code></span></dt><dd>可以使用 <a href="/docs/tasks/"><code>indium.tasks</code></a></dd><dt><code>engines</code> <span class="type"><code>string[]</code></span></dt><dd>可以把任務交給哪些插件的 Task 處理，值是插件的 id</dd><dt><code>storage</code> <span class="type"><code>boolean</code></span></dt><dd>可以使用 <a href="/docs/storage/"><code>indium.storage</code></a></dd><dt><code>cookies</code> <span class="type"><code>'none' | 'managed' | 'read'</code></span></dt><dd><a href="/docs/storage/#login">登入</a>的使用方式。<code>managed</code> 可以使用登入，但看不到內容；<code>read</code> 可以讀取內容。同時宣告 <code>managed</code> 和 <code>sockets</code> 的插件<a href="/docs/storage/#jarread">也能讀取內容</a></dd></dl>
+<p><code>network</code> 應該列出插件實際會連線的主機，包括 <a href="/docs/engine/#engineonadd"><code>onAdd</code></a> 回傳的檔案和子任務下載的檔案所在的主機。UI 用 <a href="/docs/tasks/#taskscreate"><code>tasks.create</code></a> 交給其他引擎下載的檔案不需要列出。</p>
 <h2 id="web"><code>web</code></h2>
-<dl><dt><code>navigate</code> <span class="type"><code>string[]</code></span></dt><dd>能打開的網站，<code>*</code> 是全部</dd><dt><code>downloads</code> <span class="type"><code>{ page?, user? }</code></span></dt><dd>網頁自己觸發的、使用者長按選的下載<a href="#downloads">怎麼處理</a></dd><dt><code>linkMenu</code> <span class="type"><code>(string | object)[]</code></span></dt><dd>長按連結的選單：<code>"download"</code> 是「下載連結」；自己的寫 <code>{ "id": "save", "title": "收藏" }</code>，按了送 <a href="/docs/browser/#menu"><code>menu</code></a> 事件</dd><dt><code>sniff</code> <span class="type"><code>string[]</code></span></dt><dd>要找的媒體：<code>hls</code>、<code>dash</code>、<code>video</code>、<code>audio</code>，或 <code>all</code>。<code>mse</code> 是<a href="/docs/browser/#browserrecord">錄製</a>，<code>fullscreen</code> 是<a href="/docs/browser/#browserdetect">進全螢幕的影片</a>，<code>all</code> 也包括這兩個</dd><dt><code>openApps</code> <span class="type"><code>'off' | 'on' | 'event'</code></span></dt><dd>網頁<a href="#openapps">能不能打開其他 App</a></dd><dt><code>script</code> <span class="type"><code>'page'</code></span></dt><dd>腳本和網頁自己的程式在同一個環境。不寫是分開的</dd></dl>
+<p><code>web</code> 是瀏覽器、網址頁面和背景網頁的權限。</p>
+<dl><dt><code>navigate</code> <span class="type"><code>string[]</code></span></dt><dd>可以打開的網站，<code>*</code> 代表所有網站</dd><dt><code>downloads</code> <span class="type"><code>{ page?, user? }</code></span></dt><dd>下載的<a href="#downloads">處理方式</a>。<code>page</code> 是網頁觸發的下載，<code>user</code> 是使用者長按連結後選擇的下載</dd><dt><code>linkMenu</code> <span class="type"><code>(string | object)[]</code></span></dt><dd>長按連結時的選單項目。<code>"download"</code> 是「下載連結」。自訂的項目寫成 <code>{ "id": "save", "title": "收藏" }</code>，使用者選擇時送出 <a href="/docs/browser/#menu"><code>menu</code></a> 事件</dd><dt><code>sniff</code> <span class="type"><code>string[]</code></span></dt><dd>要偵測的媒體：<code>hls</code>、<code>dash</code>、<code>video</code>、<code>audio</code>，或代表全部的 <code>all</code>。另外，<code>mse</code> 用於<a href="/docs/browser/#browserrecord">錄製</a>，<code>fullscreen</code> 用於<a href="/docs/browser/#browserdetect">偵測進入全螢幕的影片</a>，<code>all</code> 也包含這兩項</dd><dt><code>openApps</code> <span class="type"><code>'off' | 'on' | 'event'</code></span></dt><dd>網頁<a href="#openapps">能否打開其他 App</a></dd><dt><code>script</code> <span class="type"><code>'page'</code></span></dt><dd>讓腳本和網頁自己的程式在同一個環境執行。省略時兩者的環境是分開的</dd></dl>
 <h3 id="downloads"><code>downloads</code></h3>
-<div class="table"><table><thead><tr><th>值</th><th></th></tr></thead><tbody><tr><td><code>on</code></td><td>預設。附件和瀏覽器顯示不了的，打開新增下載視窗；取消就交回網頁</td></tr><tr><td><code>event</code></td><td>每個回應都送 <a href="/docs/browser/#download"><code>download</code></a> 事件，由程式判斷</td></tr><tr><td><code>off</code></td><td>不下載</td></tr></tbody></table></div>
+<p>這個欄位決定網頁出現下載時，由 App 處理還是由插件的程式判斷。</p>
+<div class="table"><table><thead><tr><th>值</th><th>說明</th></tr></thead><tbody><tr><td><code>on</code></td><td>預設值。遇到附件或瀏覽器無法顯示的內容時，打開新增下載視窗。使用者取消時，由網頁繼續處理</td></tr><tr><td><code>event</code></td><td>每個回應都送出 <a href="/docs/browser/#download"><code>download</code></a> 事件，由程式判斷</td></tr><tr><td><code>off</code></td><td>不下載</td></tr></tbody></table></div>
 <h3 id="openapps"><code>openApps</code></h3>
-<div class="table"><table><thead><tr><th>值</th><th></th></tr></thead><tbody><tr><td><code>off</code></td><td>預設。連結留在網頁裡開，App 自己的網址（<code>youtube:</code>、<code>mailto:</code>）沒有作用</td></tr><tr><td><code>on</code></td><td>有 App 認得就跳過去，和 Safari 一樣</td></tr><tr><td><code>event</code></td><td>送 <a href="/docs/browser/#openapp"><code>openApp</code></a> 事件，由程式判斷</td></tr></tbody></table></div>
-<h2 id="防火牆">防火牆</h2>
-<p><code>FirewallRules</code>。<code>network</code> 和 <code>sockets</code> 是它的簡寫，一起寫時先看 <code>firewall</code>。</p>
+<p>這個欄位決定網頁上的連結能否離開瀏覽器，跳到其他 App。</p>
+<div class="table"><table><thead><tr><th>值</th><th>說明</th></tr></thead><tbody><tr><td><code>off</code></td><td>預設值。連結留在網頁裡打開，其他 App 專用的網址（例如 <code>youtube:</code>、<code>mailto:</code>）沒有作用</td></tr><tr><td><code>on</code></td><td>有 App 能處理這個連結時，跳到那個 App，行為和 Safari 相同</td></tr><tr><td><code>event</code></td><td>送出 <a href="/docs/browser/#openapp"><code>openApp</code></a> 事件，由程式判斷</td></tr></tbody></table></div>
+<h2 id="firewall"><span id="防火牆"></span>防火牆</h2>
+<p>防火牆規則的型別是 <code>FirewallRules</code>，用來精確控制插件的連線。<code>network</code> 和 <code>sockets</code> 是它的簡寫。同時宣告時，優先採用 <code>firewall</code> 的規則。</p>
 <pre><code class="language-json">"firewall": {
   "names": [
     { "hosts": ["ads.example.com"], "action": "drop" },
@@ -55,14 +64,16 @@
   ]
 }
 </code></pre>
-<dl><dt><code>hosts</code> <span class="type"><code>string[]</code></span></dt><dd>網域</dd><dt><code>action</code> <span class="type"><code>'allow' | 'drop'</code></span></dt><dd></dd></dl>
-<dl><dt><code>direction</code> <span class="type"><code>'outbound' | 'inbound'</code></span> <span class="other">預設 <code>outbound</code></span></dt><dd></dd><dt><code>transport</code> <span class="type"><code>'tcp' | 'udp' | 'any'</code></span> <span class="other">預設 <code>any</code></span></dt><dd></dd><dt><code>endpoints</code> <span class="type"><code>string[]</code></span></dt><dd><code>192.168.0.0/16</code>、<code>0.0.0.0/0:5353</code>、<code>[::/0]:5353</code>、<code>*:6881-6889</code>、<code>*</code></dd><dt><code>action</code> <span class="type"><code>'allow' | 'drop'</code></span></dt><dd></dd></dl>
-<p>判斷的順序：</p>
-<ol><li><code>names</code> 和 <code>packets</code> 各自由上往下，第一條符合的算數。</li><li>任一邊說 <code>drop</code> 就擋。</li><li>有一邊說 <code>allow</code> 就放行。</li><li>都沒說就擋。任務的防火牆看它的 <code>default</code>。</li></ol>
-<p>用代理時，看的是代理的位址和目標的網域。</p>
-<h3 id="三層">三層</h3>
-<p>App、插件、任務各有一份規則，每一層都放行才連得出去。使用者三層都能改。</p>
-<p>任務那一層由 App 執行。只有守護進程要<a href="/docs/daemon/#任務的防火牆">自己遵守</a>。</p><p class="next"><a href="/docs/manifest/">← <code>plugin.json</code></a><a href="/docs/settings/">設定和登入 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#permissions">permissions</a></li><li><a href="#web">web</a></li><li><a href="#防火牆">防火牆</a></li></ul></aside></div>
+<p><code>names</code> 是依照網域判斷的規則：</p>
+<dl><dt><code>hosts</code> <span class="type"><code>string[]</code></span></dt><dd>規則適用的網域</dd><dt><code>action</code> <span class="type"><code>'allow' | 'drop'</code></span></dt><dd>放行或阻擋</dd></dl>
+<p><code>packets</code> 是依照位址和埠判斷的規則：</p>
+<dl><dt><code>direction</code> <span class="type"><code>'outbound' | 'inbound'</code></span> <span class="other">預設 <code>outbound</code></span></dt><dd>連線的方向</dd><dt><code>transport</code> <span class="type"><code>'tcp' | 'udp' | 'any'</code></span> <span class="other">預設 <code>any</code></span></dt><dd>傳輸協定</dd><dt><code>endpoints</code> <span class="type"><code>string[]</code></span></dt><dd>位址和埠，例如 <code>192.168.0.0/16</code>、<code>0.0.0.0/0:5353</code>、<code>[::/0]:5353</code>、<code>*:6881-6889</code>、<code>*</code></dd><dt><code>action</code> <span class="type"><code>'allow' | 'drop'</code></span></dt><dd>放行或阻擋</dd></dl>
+<p>App 依照以下的順序判斷一條連線：</p>
+<ol><li><code>names</code> 和 <code>packets</code> 各自由上往下比對，以第一條符合的規則為準。</li><li>其中一邊的結果是 <code>drop</code> 時，阻擋連線。</li><li>其中一邊的結果是 <code>allow</code> 時，放行連線。</li><li>兩邊都沒有符合的規則時，阻擋連線。任務的防火牆在這種情況下採用它的 <code>default</code>。</li></ol>
+<p>使用代理時，比對的對象是代理的位址和目標的網域。</p>
+<h3 id="three-levels-of-rules"><span id="三層"></span><span id="三層規則"></span>三層規則</h3>
+<p>App、插件和任務各有一份規則，三層都放行時才能連線。使用者可以修改每一層的規則。</p>
+<p>任務的規則由 App 執行。守護進程是例外，必須由<a href="/docs/daemon/#firewall-of-a-task">程式自己遵守</a>。</p><p class="next"><a href="/docs/manifest/">← <code>plugin.json</code></a><a href="/docs/settings/">設定和登入 →</a></p></main><aside class="toc"><h2>本頁內容</h2><ul><li><a href="#permissions">permissions</a></li><li><a href="#web">web</a></li><li><a href="#firewall">防火牆</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

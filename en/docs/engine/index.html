@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Task - Indium</title>
+<meta name="description" content="The program that resolves links and downloads. Every task runs its own copy.">
+<meta property="og:title" content="Task - Indium">
+<meta property="og:description" content="The program that resolves links and downloads. Every task runs its own copy.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/engine/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/engine/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/engine/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/engine/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/engine/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/engine/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/" aria-current=page>Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 2 Program</p><h1 id="task">Task</h1><p class="lead">The program that resolves links and downloads. Every task runs its own copy.</p>
+<p>The task program is the part of a plug-in that downloads. It has two jobs. Before a task exists, it resolves the link or file that the user provides and returns the files behind it. After the task was created, it downloads, and reports progress and results.</p>
+<p>The app calls the task program, not the other way round. The program registers handlers with <code>indium.engine</code>, and the app calls them when the user adds a link, starts a task, changes its options or stops it. News from subtasks, background pages and the position of playback arrive in the same way. Only the functions that are needed have to be registered.</p>
+<div class="table pairs"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody><tr><td>Declaration</td><td><a href="/en/docs/manifest/#engine"><code>engine</code></a></td></tr><tr><td>Runtime</td><td><a href="/en/docs/js/"><code>js</code></a>, <a href="/en/docs/wasm/"><code>wasm</code></a></td></tr><tr><td>Available functions</td><td><a href="/en/docs/report/">Reports</a>, <a href="/en/docs/subtasks/">subtasks</a>, <a href="/en/docs/prompt/">prompts</a>, <a href="/en/docs/web/">background pages</a>, <a href="/en/docs/storage/">data</a>, <a href="/en/docs/network/">network</a>, <a href="/en/docs/files/">files</a>, <a href="/en/docs/media/">acceleration</a></td></tr></tbody></table></div>
+<p>A <a href="/en/docs/daemon/">daemon</a> uses the same functions. The difference is that each event has one more property, <code>task</code>, with the id of the task.</p>
+<div class="table summary"><table><tbody><tr><td><a href="#engineonadd"><code>engine.onAdd()</code></a></td><td>Registers the function that resolves a link or file</td></tr><tr><td><a href="#engineonstart"><code>engine.onStart()</code></a></td><td>Registers the function that starts the download</td></tr><tr><td><a href="#engineonupdate"><code>engine.onUpdate()</code></a></td><td>Registers the function that handles actions of the user</td></tr><tr><td><a href="#engineonchild"><code>engine.onChild()</code></a></td><td>Registers the function that handles news from <a href="/en/docs/subtasks/">subtasks</a></td></tr><tr><td><a href="#engineonpage"><code>engine.onPage()</code></a></td><td>Registers the function that handles news from the <a href="/en/docs/web/">background pages</a> of the task</td></tr><tr><td><a href="#engineonpriority"><code>engine.onPriority()</code></a></td><td>Registers the function that adjusts the order of the download</td></tr><tr><td><a href="#engineonstop"><code>engine.onStop()</code></a></td><td>Registers a function that runs before the program stops</td></tr><tr><td><a href="#addrequest"><code>AddRequest</code></a></td><td>An <code>AddRequest</code> is the URL or the file that the user provided</td></tr><tr><td><a href="#wantedfile"><code>WantedFile</code></a></td><td>A <code>WantedFile</code> describes how urgent a file is and which part of it is needed next</td></tr></tbody></table></div>
+<p>These rules apply to all handlers:</p>
+<ul><li>If a handler throws an error, the task fails. The message of a <a href="/en/docs/js/#messageerror"><code>MessageError</code></a> is shown to the user as it is. <code>onPage</code> and <code>onStop</code> are exceptions: their errors are only written to the log.</li><li>The app calls the next handler after the previous one has ended, except for <code>onPage</code>. For this reason, <code>onStart</code> must not wait for a subtask to finish.</li><li>A handler can take up to 60 seconds. Time spent waiting for the user or for FFmpeg does not count. <code>onAdd</code> has no limit.</li></ul>
+<h2 id="life-cycle"><span id="生命週期"></span>Life cycle</h2>
+<p><code>onAdd</code> runs before the task is created. It has an environment of its own that ends after the answer, so variables are not kept for <code>onStart</code>.</p>
+<p>After the task was created, each task has its own environment:</p>
+<ol><li>The app starts the environment, runs <code>entry</code> and calls <code>onStart</code>.</li><li>When there is news, the app calls the other handlers.</li><li>The environment ends when the program reports <code>completed</code>, <code>failed</code> or <code>needsLogin</code>, or when the user pauses or deletes the task.</li></ol>
+<p><strong>The environment can end at any time and start again from step 1 later</strong>, for example when the app goes to the background. Programs should therefore observe these points:</p>
+<ul><li>Save progress at any time with <a href="/en/docs/report/#save"><code>indium.save()</code></a>. It is available in <code>start.saved</code> at the next start.</li><li>Download large files with <a href="/en/docs/subtasks/">subtasks</a>. They continue while the app is in the background.</li><li>Subtasks that had finished before the start only appear in <code>start.children</code>. They do not trigger <code>onChild</code> again.</li></ul>
+<h2 id="engineonadd"><code>engine.onAdd()</code></h2>
+<pre class="signature"><code class="language-ts">indium.engine.onAdd(fn: (request: AddRequest, options: object) =&gt; Answer): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>engine.add</code></p>
+<p>Registers the function that resolves a link or file. It decides whether to accept it and returns the files behind it. The app calls it for one line at a time when the user pastes a link that <a href="/en/docs/manifest/#accepts">matches the declaration</a>, chooses a file that <a href="/en/docs/manifest/#parameters">matches the declaration</a>, or chooses this plug-in in the New Download window.</p>
+<p><strong>Parameters</strong></p>
+<dl><dt><code>request</code> <span class="type"><a href="#addrequest"><code>AddRequest</code></a></span></dt><dd>The URL or file that the user provided</dd><dt><code>options</code> <span class="type"><code>object</code></span></dt><dd>The values of the <a href="/en/docs/settings/#placement"><code>newTask</code></a> fields</dd></dl>
+<p><strong>Return value</strong> <code>Answer</code></p>
+<div class="table pairs"><table><thead><tr><th>Value</th><th>Result</th></tr></thead><tbody><tr><td><code>null</code></td><td>Not accepted. The app asks the next plug-in that matches</td></tr><tr><td><code>true</code></td><td>Accepted. <code>request</code> itself is downloaded. The result is the same if <code>onAdd</code> is not registered</td></tr><tr><td><code>{ name?, files }</code></td><td><code>files</code> is a list of <a href="/en/docs/types/#filespec">files</a> from which the user can select. If the list has one file and neither <code>name</code> nor <code>path</code> is given, the task is that file. Otherwise a folder called <code>name</code> is created</td></tr><tr><td><a href="/en/docs/storage/#needslogin"><code>indium.needsLogin()</code></a></td><td>Opens the sign-in window and calls the function again after the login</td></tr><tr><td><a href="/en/docs/storage/#needssettings"><code>indium.needsSettings()</code></a></td><td>Opens the settings page of the plug-in</td></tr></tbody></table></div>
+<p><strong>Errors</strong></p>
+<div class="table"><table><thead><tr><th>Error</th><th>Result</th></tr></thead><tbody><tr><td><a href="/en/docs/js/#messageerror"><code>MessageError</code></a></td><td>The message is shown to the user as it is. No other plug-in is asked</td></tr><tr><td>Any other error</td><td>The app asks the next plug-in that matches equally well. If all of them fail, the first error is shown</td></tr></tbody></table></div>
+<p><strong>Notes</strong></p>
+<ul><li>The function can connect to the network, <a href="/en/docs/web/">open pages</a> and <a href="/en/docs/prompt/">ask the user</a>. The task does not exist yet, so <a href="/en/docs/files/"><code>indium.fs</code></a>, <a href="/en/docs/report/">reports</a> and <a href="/en/docs/subtasks/"><code>indium.create</code></a> are not available.</li><li>The program ends when the user closes the New Download window.</li><li>A returned file without a <code>request</code> uses the <code>request</code> that was passed in.</li><li>Data for <code>onStart</code> can be put into <code>request</code> and <code>labels</code> of a file. It is returned unchanged in <a href="/en/docs/types/#taskdescriptor"><code>descriptor.requests</code></a>.</li><li>The proxy, the fingerprint and skipping the certificate check, as chosen by the user, are applied to <code>fetch</code> and to the returned files automatically.</li></ul>
+<p><strong>Example</strong></p>
+<pre><code class="language-js">indium.engine.onAdd(async (request, options) =&gt; {
+  const album = await (await fetch(request.url + '.json')).json();
+  return {
+    name: album.title,
+    files: album.photos.map((photo) =&gt; ({ name: photo.name, request: { url: photo[options.size ?? 'large'], headers: { Referer: request.url } } })),
+  };
+});
+</code></pre>
+<h2 id="engineonstart"><code>engine.onStart()</code></h2>
+<pre class="signature"><code class="language-ts">indium.engine.onStart(fn: (start: StartEvent) =&gt; void): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>engine.start</code></p>
+<p>Registers the function that starts the download. The app calls it when the task starts or continues, or when the environment starts again. If it is not registered, the app creates a <a href="/en/docs/subtasks/">subtask</a> for each file that the user selected and combines their progress and results.</p>
+<p><strong>Parameter</strong> <code>StartEvent</code></p>
+<dl><dt><code>task</code> <span class="type"><code>string</code></span></dt><dd>The id of the task</dd><dt><code>descriptor</code> <span class="type"><a href="/en/docs/types/#taskdescriptor"><code>TaskDescriptor</code></a></span></dt><dd>What to download</dd><dt><code>files</code> <span class="type"><code>{ name, path, size }[]</code></span></dt><dd>The location of each file. The user may have changed the names, so these are the ones to use</dd><dt><code>kind</code> <span class="type"><code>'file' | 'folder' | 'unknown'</code></span></dt><dd>The <a href="/en/docs/report/#files">form of the result</a></dd><dt><code>name</code> <span class="type"><code>string | null</code></span></dt><dd>The name that the user gave the task</dd><dt><code>saved</code> <span class="type"><code>any</code></span></dt><dd>What <code>indium.save()</code> saved last, or <code>null</code></dd><dt><code>children</code> <span class="type"><a href="/en/docs/subtasks/#subtask"><code>Subtask[]</code></a></span></dt><dd>The subtasks that exist</dd><dt><code>pages</code> <span class="type"><a href="/en/docs/web/#page"><code>Page[]</code></a></span></dt><dd>The pages that are open. A transferred tab that cannot be restored is still listed, with the reason in <a href="/en/docs/types/#handle"><code>gone</code></a></dd><dt><code>priority</code> <span class="type"><a href="#wantedfile"><code>WantedFile[]</code></a></span></dt><dd>The files that are being played or are needed first</dd><dt><code>file</code> <span class="type"><a href="/en/docs/files/#pickedfile"><code>PickedFile</code></a><code> | null</code></span></dt><dd>The file that the user chose</dd><dt><code>again</code> <span class="type"><code>string[]</code></span></dt><dd>The files that the user wants to download again. They should be downloaded even if <code>saved</code> records them as finished</dd><dt><code>idle</code> <span class="type"><code>boolean</code></span></dt><dd>If <code>true</code>, the task is not running, and the program was only started for the <a href="#engineonupdate"><code>onUpdate</code></a> that follows. The task only becomes active when the program reports another state</dd><dt><code>choose</code> <span class="type"><code>boolean</code></span></dt><dd>If <code>true</code>, the user created the task before the list of files was available and wants to select files. The program should call <a href="/en/docs/prompt/#promptfiles"><code>indium.prompt.files()</code></a> when it has the list</dd></dl>
+<p><strong>Example</strong></p>
+<pre><code class="language-js">indium.engine.onStart(async ({ descriptor, files, children }) =&gt; {
+  const [child] = children;
+  if (!child) await indium.create({ files: [{ name: files[0].name, request: descriptor.requests[0] }] });
+  if (child?.state === 'completed') await finish(child);
+  if (child?.state === 'failed') indium.state({ failed: child.error });
+});
+</code></pre>
+<h2 id="engineonupdate"><code>engine.onUpdate()</code></h2>
+<pre class="signature"><code class="language-ts">indium.engine.onUpdate(fn: (update: Update) =&gt; void): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>engine.update</code></p>
+<p>Registers the function that handles actions of the user. The app calls it when the user changes the options or the files of the task. An <code>Update</code> contains exactly one of these:</p>
+<div class="table pairs"><table><thead><tr><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>{ options }</code></td><td>The user changed values of <a href="/en/docs/settings/#placement"><code>taskOptions</code></a></td></tr><tr><td><code>{ action }</code></td><td>The user pressed a field of the kind <code>action</code>. The value is the <code>name</code> of the field</td></tr><tr><td><code>{ descriptor }</code></td><td>The content of the task changed</td></tr><tr><td><code>{ leftOut: string[] }</code></td><td>The user left out these files</td></tr><tr><td><code>{ renamed: { from, to } }</code></td><td>The user renamed a file</td></tr><tr><td><code>{ again: string[] }</code></td><td>The user wants to download these files again. The old files are already deleted</td></tr></tbody></table></div>
+<ul><li>Files are given as locations in the task's folder. The last three need a declaration in <a href="/en/docs/manifest/#handles"><code>handles</code></a>.</li><li>If the task is not running, changed values appear in <code>start.descriptor</code> at the next start, and files to download again appear in <code>start.again</code>.</li><li>If the task has fields with <a href="/en/docs/settings/#field"><code>always</code></a>, an action of the user starts the program even if the task is not running. The app first calls <code>onStart</code> with <code>idle</code> set to <code>true</code> and then this function. If the task has only one file, the task's folder is empty in this case.</li></ul>
+<h2 id="engineonchild"><code>engine.onChild()</code></h2>
+<pre class="signature"><code class="language-ts">indium.engine.onChild(fn: (event: { type: string; child: Subtask }) =&gt; void): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>engine.child</code></p>
+<p>Registers the function that handles news from <a href="/en/docs/subtasks/">subtasks</a>.</p>
+<div class="table"><table><thead><tr><th><code>type</code></th><th>Description</th></tr></thead><tbody><tr><td><code>progress</code></td><td>The progress changed</td></tr><tr><td><code>finished</code></td><td>The download has finished, and the file is in the task's folder</td></tr><tr><td><code>failed</code></td><td>The download failed. The reason is in <code>child.error</code></td></tr><tr><td><code>state</code></td><td>Another change of the state, for example <a href="/en/docs/subtasks/#expired-login">a login is needed</a></td></tr></tbody></table></div>
+<h2 id="engineonpage"><code>engine.onPage()</code></h2>
+<pre class="signature"><code class="language-ts">indium.engine.onPage(fn: (event: PageEvent) =&gt; void): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>engine.page</code></p>
+<p>Registers the function that handles news from the <a href="/en/docs/web/">background pages</a> of the task. <a href="/en/docs/web/#pageevent"><code>PageEvent</code></a> describes the content of the event.</p>
+<h2 id="engineonpriority"><code>engine.onPriority()</code></h2>
+<pre class="signature"><code class="language-ts">indium.engine.onPriority(fn: (event: { files: WantedFile[] }) =&gt; void): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>engine.priority</code></p>
+<p>Registers the function that adjusts the order of the download. The app calls it when the user plays a file of the task or wants some of the files first.</p>
+<ul><li>Priority only affects the order, not the result. The program should download the listed parts first and the rest afterwards. It must not report that it has completed before everything is there.</li><li>Every call contains the whole list. Files that are not listed are no longer urgent. An empty list means that nothing is being played.</li><li>If this function is not registered, the files are downloaded in their original order.</li><li>For files that subtasks download, the app handles the priority if their location and name match those of the task's files.</li></ul>
+<h2 id="engineonstop"><code>engine.onStop()</code></h2>
+<pre class="signature"><code class="language-ts">indium.engine.onStop(fn: (stop: StopEvent) =&gt; void): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>engine.stop</code></p>
+<p>Registers a function that runs before the program stops. It has 5 seconds to finish its work, or 2 seconds if the program stops because the app goes to the background.</p>
+<dl><dt><code>reason</code> <span class="type"><code>'pause' | 'background' | 'cancel'</code></span></dt><dd>The reason. <code>cancel</code> means that the task was deleted</dd><dt><code>deleteFiles</code> <span class="type"><code>boolean</code></span></dt><dd>Whether the user wants the files deleted as well. Only present for <code>cancel</code></dd><dt><code>descriptor</code>, <code>saved</code></dt><dd>The same as in <a href="#engineonstart"><code>onStart</code></a>. Only present for <code>cancel</code></dd></dl>
+<ul><li>Reports have no effect in this function, including <code>indium.save()</code>.</li><li>When the app goes to the background while subtasks are still downloading, this function is not called.</li><li>With the declaration <a href="/en/docs/manifest/#handles"><code>handles: ["remove"]</code></a>, the function is also called when a task that is not running is deleted. It then has 30 seconds. This is meant for deleting content that is stored elsewhere.</li></ul>
+<h2 id="addrequest"><code>AddRequest</code></h2>
+<p>An <code>AddRequest</code> is the URL or the file that the user provided. It contains exactly one of them.</p>
+<dl><dt><code>url</code> <span class="type"><code>string</code></span></dt><dd>The URL</dd><dt><code>method</code>, <code>headers</code>, <code>body</code>, <code>proxy</code>, <code>fingerprint</code>, <code>skipVerify</code></dt><dd>The same as in <a href="/en/docs/types/#requestspec"><code>RequestSpec</code></a>. Only items listed in <a href="/en/docs/manifest/#parameters"><code>parameters</code></a> are present</dd><dt><code>file</code> <span class="type"><a href="/en/docs/files/#pickedfile"><code>PickedFile</code></a></span></dt><dd>The file that the user chose. With it, there is no <code>url</code> and no other part of a request</dd><dt><code>name</code> <span class="type"><code>string?</code></span></dt><dd>The file name given by a web page or a plug-in, or the name of the chosen file</dd><dt><code>size</code> <span class="type"><code>number?</code></span></dt><dd>The size of the file in bytes</dd></dl>
+<h2 id="wantedfile"><code>WantedFile</code></h2>
+<p>A <code>WantedFile</code> describes how urgent a file is and which part of it is needed next.</p>
+<dl><dt><code>path</code> <span class="type"><code>string</code></span></dt><dd>The location of the file in the task's folder</dd><dt><code>rank</code> <span class="type"><code>number</code></span></dt><dd>The priority: <code>1</code> is being played, <code>2</code> is played next, <code>3</code> is wanted first by the user</dd><dt><code>ranges</code> <span class="type"><code>[number, number][]</code></span></dt><dd>The ranges of bytes that are needed next, without the end position, the more urgent ones first. They may include parts that are already there and may go beyond the end of the file</dd><dt><code>times</code> <span class="type"><code>[number, number][]</code></span></dt><dd>The same ranges in seconds, in the time of the video. Use this for files of unknown size</dd></dl>
+<pre><code class="language-js">[{ path: 'a.mp4', rank: 1, ranges: [[3000000, 7194304]], times: [] },
+ { path: 'b.mp4', rank: 2, ranges: [[0, 4194304]], times: [] }]
+</code></pre>
+<h2 id="example"><span id="範例"></span>Example</h2>
+<p>This plug-in downloads a file that was cut into several parts and joins them at the end.</p>
+<figure><figcaption>parts/plugin.json</figcaption><pre><code class="language-json">{
+  "id": "parts",
+  "name": "Split Files",
+  "version": "1.0.0",
+  "apiVersion": "1.0.0",
+  "author": "Your name",
+  "summary": "Downloads files that files.example has cut into parts, and joins them.",
+  "type": "task",
+  "engine": {
+    "env": "js",
+    "entry": "engine.js",
+    "accepts": { "urls": ["*://files.example/split/*"] },
+    "permissions": { "network": ["files.example", "cdn.example"] }
+  }
+}
+</code></pre></figure>
+<figure><figcaption>parts/engine.js</figcaption><pre><code class="language-js">const PIECE = 4 * 1024 * 1024; // 4 MB at a time: a plug-in's memory is limited
+const partFile = (index) =&gt; `part-${index}`;
+
+let target, parts;
+const received = new Map(); // how much of each part is here
+
+const ask = async (url) =&gt; (await fetch(url)).json(); // { "name": "big.iso", "parts": ["https://...", ...] }
+
+// The user sees one file; what it is made of is this engine's matter.
+indium.engine.onAdd(async (request) =&gt; {
+  const { name } = await ask(request.url);
+  return { files: [{ name }] };
+});
+
+indium.engine.onStart(async (start) =&gt; {
+  target = start.files[0].name;
+  parts = (start.saved || await ask(start.descriptor.requests[0].url)).parts;
+  indium.save({ parts });
+  // The engine may be ended and started again at any time, so look first which parts have a subtask already.
+  const known = new Map(start.children.map((child) =&gt; [child.files[0].path, child]));
+  for (let i = 0; i &lt; parts.length; i++) {
+    const child = known.get(partFile(i));
+    received.set(partFile(i), child ? child.received : 0);
+    if (child &amp;&amp; child.state !== 'failed') continue;
+    if (child) await child.remove();
+    await indium.create({ files: [{ name: partFile(i), request: parts[i] }] });
+  }
+  joinWhenReady();
+});
+
+indium.engine.onChild(({ type, child }) =&gt; {
+  if (type === 'progress') {
+    received.set(child.files[0].path, child.received);
+    indium.progress({ received: [...received.values()].reduce((sum, n) =&gt; sum + n, 0), phase: 'Downloading the parts' });
+  } else if (type === 'failed') {
+    indium.state({ failed: child.error });
+  } else if (type === 'finished') {
+    joinWhenReady();
+  }
+});
+
+function joinWhenReady() {
+  if (!parts.every((_, i) =&gt; indium.fs.exists(partFile(i)))) return;
+  if (indium.fs.exists(target)) indium.fs.remove(target); // joined halfway last time
+  for (let i = 0; i &lt; parts.length; i++) {
+    const size = indium.fs.size(partFile(i));
+    for (let at = 0; at &lt; size; at += PIECE) {
+      indium.fs.appendBase64(target, indium.fs.readBase64(partFile(i), at, PIECE));
+    }
+  }
+  parts.forEach((_, i) =&gt; indium.fs.remove(partFile(i)));
+  const size = indium.fs.size(target);
+  indium.files([{ path: target, size, received: size }]);
+  indium.state('completed');
+}
+</code></pre></figure><p class="next"><a href="/en/docs/ui/">← UI</a><a href="/en/docs/daemon/">Daemon →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#life-cycle">Life cycle</a></li><li><a href="#engineonadd">engine.onAdd()</a></li><li><a href="#engineonstart">engine.onStart()</a></li><li><a href="#engineonupdate">engine.onUpdate()</a></li><li><a href="#engineonchild">engine.onChild()</a></li><li><a href="#engineonpage">engine.onPage()</a></li><li><a href="#engineonpriority">engine.onPriority()</a></li><li><a href="#engineonstop">engine.onStop()</a></li><li><a href="#addrequest">AddRequest</a></li><li><a href="#wantedfile">WantedFile</a></li><li><a href="#example">Example</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

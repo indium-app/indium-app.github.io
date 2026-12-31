@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Network - Indium</title>
+<meta name="description" content="HTTP, TCP, TLS and UDP connections. Programs can only connect to declared hosts.">
+<meta property="og:title" content="Network - Indium">
+<meta property="og:description" content="HTTP, TCP, TLS and UDP connections. Programs can only connect to declared hosts.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/network/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/network/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/network/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/network/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/network/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/network/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/" aria-current=page>Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 3 App</p><h1 id="network"><span id="網路"></span>Network</h1><p class="lead">HTTP, TCP, TLS and UDP connections. Programs can only connect to declared hosts.</p>
+<p>Programs can send HTTP requests and can also use TCP, TLS and UDP directly. All connections pass the app's <a href="/en/docs/permissions/#firewall">firewall</a> and only reach hosts that the plug-in has declared.</p>
+<p>Most plug-ins only need <code>fetch</code>, which supports logins, proxies and browser fingerprints. <code>indium.net</code> is for protocols other than HTTP and for accepting connections from outside. Large files should be downloaded with <a href="/en/docs/subtasks/">subtasks</a>.</p>
+<h2 id="integration"><span id="怎麼接"></span><span id="串接方式"></span>Integration</h2>
+<div class="table"><table><thead><tr><th>Runtime</th><th>HTTP</th><th>TCP, TLS, UDP</th></tr></thead><tbody><tr><td><a href="/en/docs/js/">JS</a></td><td><a href="#fetch"><code>fetch</code></a></td><td><a href="#netconnect"><code>indium.net</code></a></td></tr><tr><td><a href="/en/docs/wasm/#connections">WASM</a></td><td><code>http.fetch</code>, <code>wasi:http</code></td><td><code>wasi:sockets</code>, <code>wasi:tls</code></td></tr><tr><td><a href="/en/docs/linux/#firewall">Linux</a></td><td><code>http.fetch</code>, or connections of the program itself</td><td>The system's sockets</td></tr></tbody></table></div>
+<p>Only <code>fetch</code> and <code>http.fetch</code> support logins, proxies and fingerprints.</p>
+<h2 id="permissions"><span id="權限"></span>Permissions</h2>
+<div class="table"><table><thead><tr><th>Kind of connection</th><th>Required permissions</th></tr></thead><tbody><tr><td>HTTP</td><td><a href="/en/docs/permissions/"><code>network</code></a></td></tr><tr><td>TCP, TLS, UDP</td><td><a href="/en/docs/permissions/"><code>network</code></a>, and <code>tcp</code> or <code>udp</code> in <a href="/en/docs/permissions/"><code>sockets</code></a>. Accepting connections from outside also needs <code>listen</code></td></tr></tbody></table></div>
+<ul><li>When a daemon connects on behalf of a task, it should use <code>fetch</code> and <code>net</code> of <a href="/en/docs/daemon/#task"><code>indium.task(id)</code></a>, so that the firewall rules of the task apply.</li><li>A plug-in that declares both <code>sockets</code> and logins <a href="/en/docs/storage/#jarread">can read the cookies of the login</a>.</li></ul>
+<h2 id="functions"><span id="函式"></span>Functions</h2>
+<div class="table summary"><table><tbody><tr><td><a href="#fetch"><code>fetch()</code></a></td><td>Sends an HTTP request</td></tr><tr><td><a href="#netconnect"><code>net.connect()</code></a></td><td>Connects to a host with TCP or TLS</td></tr><tr><td><a href="#netlisten"><code>net.listen()</code></a></td><td>Accepts TCP connections from outside</td></tr><tr><td><a href="#netbind"><code>net.bind()</code></a></td><td>Creates a UDP socket</td></tr><tr><td><a href="#socket"><code>Socket</code></a></td><td>A TCP or TLS connection</td></tr></tbody></table></div>
+<h2 id="fetch"><code>fetch()</code></h2>
+<pre class="signature"><code class="language-ts">fetch(input: string | URL | Request, init?: FetchOptions): Promise&lt;Response&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>http.fetch</code></p>
+<p>Sends an HTTP request. It works like <code>fetch</code> in a browser, but without the same-origin policy. <code>init</code> supports these additional properties:</p>
+<dl><dt><code>credentials</code> <span class="type"><code>'jar'</code></span></dt><dd>Uses the plug-in's <a href="/en/docs/storage/#login">login</a> and stores cookies that the response sets. Without it, no cookies are sent</dd><dt><code>proxy</code>, <code>fingerprint</code>, <code>skipVerify</code></dt><dd>The same as in <a href="/en/docs/types/#requestspec"><code>RequestSpec</code></a></dd></dl>
+<p><strong>Errors</strong> A <code>TypeError</code> is thrown in these cases: there is no permission for the host, the connection fails, there are too many redirects, or the response is larger than 64 MB. If the request is cancelled with <code>signal</code>, an <code>AbortError</code> is thrown.</p>
+<p>The app passes the response to the program after it was received completely. Large files should therefore be downloaded with <a href="/en/docs/subtasks/">subtasks</a>. For protocols other than HTTP, use <a href="#netconnect"><code>indium.net</code></a>.</p>
+<pre><code class="language-js">const response = await fetch('https://photos.example/api/me', { credentials: 'jar' });
+if (!response.ok) throw new MessageError('The server does not respond.');
+const me = await response.json();
+</code></pre>
+<h2 id="netconnect"><code>net.connect()</code></h2>
+<pre class="signature"><code class="language-ts">indium.net.connect(address: string | { hostname: string; port: number }, options?: SocketOptions): Socket
+</code></pre>
+<p>Connects to a host with TCP or TLS. The function follows the <a href="https://sockets-api.proposal.wintertc.org/">Sockets API of WinterTC</a>. It returns a <code>Socket</code> immediately, and <code>opened</code> tells the result of the connection.</p>
+<p><strong>Parameter</strong> <code>SocketOptions</code></p>
+<dl><dt><code>secureTransport</code> <span class="type"><code>'off' | 'on' | 'starttls'</code></span></dt><dd>Whether to use TLS, <code>off</code> by default. The system verifies the certificate. <code>starttls</code> begins with a plain connection on which <code>startTls()</code> is called later</dd><dt><code>allowHalfOpen</code> <span class="type"><code>boolean</code></span></dt><dd>Whether the program can still send after the other side has stopped sending. The default is <code>false</code></dd><dt><code>sni</code> <span class="type"><code>string</code></span></dt><dd>The name for verifying the certificate. The default is <code>hostname</code></dd><dt><code>alpn</code> <span class="type"><code>string[]</code></span></dt><dd>The application protocols offered during the TLS negotiation</dd></dl>
+<p><strong>Return value</strong> A <a href="#socket"><code>Socket</code></a>.</p>
+<pre><code class="language-js">const socket = indium.net.connect('irc.example.com:6697', { secureTransport: 'on' });
+const writer = socket.writable.getWriter();
+await writer.write('NICK indium\r\n');
+for await (const chunk of socket.readable) indium.log(new TextDecoder().decode(chunk));
+</code></pre>
+<h2 id="netlisten"><code>net.listen()</code></h2>
+<pre class="signature"><code class="language-ts">indium.net.listen(options?: { hostname?: string; port?: number }): Promise&lt;Listener&gt;
+</code></pre>
+<p>Accepts TCP connections from outside. <code>hostname</code> is the address to listen on, <code>0.0.0.0</code> by default. Without <code>port</code>, the system chooses one.</p>
+<p>The returned <code>Listener</code> has these properties and functions:</p>
+<dl><dt><code>port</code> <span class="type"><code>number</code></span></dt><dd>The port</dd><dt><code>accept()</code> <span class="type"><code>Promise&lt;Socket&gt;</code></span></dt><dd>Waits for the next connection. Connections that the firewall blocks do not appear</dd><dt><code>close()</code> <span class="type"><code>Promise&lt;void&gt;</code></span></dt><dd>Stops listening</dd></dl>
+<h2 id="netbind"><code>net.bind()</code></h2>
+<pre class="signature"><code class="language-ts">indium.net.bind(options?: { hostname?: string; port?: number }): Promise&lt;UdpSocket&gt;
+</code></pre>
+<p>Creates a UDP socket. The returned <code>UdpSocket</code> has these properties and functions:</p>
+<dl><dt><code>port</code> <span class="type"><code>number</code></span></dt><dd>The port</dd><dt><code>send(data, address)</code> <span class="type"><code>Promise&lt;void&gt;</code></span></dt><dd>Sends a packet. <code>data</code> is a <code>Uint8Array</code> or text, and <code>address</code> has the format of <code>connect</code></dd><dt><code>receive()</code> <span class="type"><code>Promise&lt;{ data: Uint8Array; address: string; port: number }&gt;</code></span></dt><dd>Waits for the next packet. Packets from peers to which nothing was sent before need the permission <code>listen</code></dd><dt><code>close()</code> <span class="type"><code>Promise&lt;void&gt;</code></span></dt><dd>Closes the socket</dd></dl>
+<h2 id="socket"><code>Socket</code></h2>
+<p>A TCP or TLS connection.</p>
+<dl><dt><code>opened</code> <span class="type"><code>Promise&lt;{ remoteAddress, localAddress }&gt;</code></span></dt><dd>Fulfilled when the connection is established, rejected when it fails</dd><dt><code>closed</code> <span class="type"><code>Promise&lt;void&gt;</code></span></dt><dd>Fulfilled when the connection has ended</dd><dt><code>readable</code> <span class="type"><code>ReadableStream</code></span></dt><dd>The received data, in pieces of <code>Uint8Array</code></dd><dt><code>writable</code> <span class="type"><code>WritableStream</code></span></dt><dd>The data to send, as <code>Uint8Array</code> or text</dd><dt><code>startTls(options?)</code> <span class="type"><code>Socket</code></span></dt><dd>Upgrades the connection to TLS. The returned <code>Socket</code> must be used from then on</dd><dt><code>save(path, options?)</code> <span class="type"><code>Promise&lt;number&gt;</code></span></dt><dd>Writes the received data directly to a file and returns the size</dd><dt><code>sendFile(path, options?)</code> <span class="type"><code>Promise&lt;number&gt;</code></span></dt><dd>Sends the content of a file and returns the size</dd><dt><code>close()</code> <span class="type"><code>Promise&lt;void&gt;</code></span></dt><dd>Closes the connection</dd></dl>
+<p>With <strong><code>save</code> and <code>sendFile</code></strong>, the app transfers data between the connection and the file directly, without passing it through the program. This suits large files. <code>path</code> is a location in the folder of <a href="/en/docs/files/"><code>indium.fs</code></a>.</p>
+<dl><dt><code>offset</code> <span class="type"><code>number</code></span></dt><dd>The position in the file at which to begin, 0 by default</dd><dt><code>length</code> <span class="type"><code>number</code></span></dt><dd>The number of bytes. Without it, the transfer continues to the end</dd><dt><code>onProgress</code> <span class="type"><code>(bytes: number) =&gt; void</code></span></dt><dd>A function that receives the progress</dd></dl>
+<p><strong>Errors</strong></p>
+<ul><li><code>NotAllowedError</code>: the permission is not declared, or the firewall blocks the connection.</li><li><code>NotFoundError</code>: the host was not found.</li><li><code>TimeoutError</code>: the connection timed out.</li><li><code>NetworkError</code>: there is a problem with the connection or the certificate.</li></ul><p class="next"><a href="/en/docs/storage/">← Data</a><a href="/en/docs/files/">Files →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#integration">Integration</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#functions">Functions</a></li><li><a href="#fetch">fetch()</a></li><li><a href="#netconnect">net.connect()</a></li><li><a href="#netlisten">net.listen()</a></li><li><a href="#netbind">net.bind()</a></li><li><a href="#socket">Socket</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

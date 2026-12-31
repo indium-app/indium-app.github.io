@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
 <title>支援・Indium</title>
-<meta name="description" content="常見問題，以及怎麼回報 Indium 或插件的問題。">
+<meta name="description" content="Indium 的常見問題，以及回報問題的方式。">
 <meta property="og:title" content="支援・Indium">
-<meta property="og:description" content="常見問題，以及怎麼回報 Indium 或插件的問題。">
+<meta property="og:description" content="Indium 的常見問題，以及回報問題的方式。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/support/">
 <link rel="canonical" href="https://indium-app.github.io/support/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/support/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/support/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/support/">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -26,31 +30,34 @@
     <a href="/docs/" data-section="docs">文件</a>
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
+  <a class="language" href="/en/support/" lang="en" hreflang="en" data-language="en">English</a>
 </header>
-<main class="text"><h1 id="支援">支援</h1>
-<p><a href="/en/support/">English</a></p>
-<h2 id="常見問題">常見問題</h2>
-<h3 id="怎麼安裝插件">怎麼安裝插件</h3>
-<p>在「插件」分頁按「管理」，搜尋插件的名稱，按「安裝」。也可以在<a href="/se/">插件列表(SE)</a>或<a href="/extra/">插件商店(Extra)</a>的網頁上按下載的圖示。</p>
-<p>想在 App 裡瀏覽全部的插件，到「設定」打開「顯示未安裝的插件」。</p>
-<h3 id="下載的檔案在哪裡">下載的檔案在哪裡</h3>
-<p>在「檔案」App →「我的 iPhone」（或「我的 iPad」）→ Indium（或 Indium SE）。新增下載時可以選裡面的子資料夾。</p>
-<h3 id="離開-app-後下載停了">離開 App 後，下載停了</h3>
-<p>一般的檔案會在背景繼續。這幾種需要 App 開著：</p>
-<ul><li>有些插件自己的引擎；</li><li>網頁裡用程式產生的檔案；</li><li>用了代理、瀏覽器指紋或不檢查憑證的下載；</li><li>BitTorrent 和 ed2k。</li></ul>
-<p>iOS 26 起會向系統要求在背景繼續，系統同意的話這幾種也不會停。</p>
-<p>任務上會寫「需要前景」，回到 App 就會繼續。從 App 切換器把 Indium 往上滑掉，iOS 會連背景下載一起停止。</p>
-<h3 id="選資料夾時有些是灰色的">選資料夾時，有些是灰色的</h3>
-<p>那是某個任務自己的資料夾。刪除那個任務和檔案時，整個資料夾會一起刪掉，所以不能放別的東西進去。</p>
-<h3 id="插件寫著需要登入">插件寫著「需要登入」</h3>
-<p>按任務或插件設定裡的「登入」，會打開那個網站的登入頁。登入完成後，任務會自動繼續。</p>
-<h3 id="插件寫著已下架或版本已撤銷">插件寫著「已下架」或「版本已撤銷」</h3>
-<p>插件目錄把它撤下來了，原因會列在旁邊；或是它的更新源被刪除了（完整版的「設定 → 更新源」），加回來就恢復。已經裝好的還能用，要不要留著由你決定；有修好的新版就更新。</p>
-<h3 id="為什麼-indium-se-不能下載種子和-ed2k">為什麼 Indium SE 不能下載種子和 ed2k</h3>
-<p>BitTorrent 和 ed2k 只放在完整版。兩個版本的差別見<a href="/">首頁</a>。</p>
-<h2 id="回報問題">回報問題</h2>
-<div class="table"><table><thead><tr><th>哪裡有問題</th><th>到哪裡說</th></tr></thead><tbody><tr><td>App 本身</td><td><a href="https://github.com/HuJK/indium-download-manager/issues">App 的 GitHub</a></td></tr><tr><td>某一個插件</td><td>插件目錄上那個插件的「原始碼」，裡面有作者的 repo</td></tr><tr><td>發現插件做了不該做的事</td><td><a href="https://github.com/indium-app/indium-app-website/issues">插件目錄的 GitHub</a></td></tr></tbody></table></div>
-<p>請附上 App 的版本（設定 → 關於）、iOS 的版本，以及怎麼做會發生。插件的紀錄在插件的設定頁最下面。GitHub 是公開的，貼上之前請先拿掉密碼、金鑰和私人的網址。</p></main>
+<main class="text"><h1 id="support"><span id="支援"></span>支援</h1>
+<p>這一頁整理了使用 Indium 時的常見問題，以及回報問題的方式。</p>
+<h2 id="common-questions"><span id="常見問題"></span>常見問題</h2>
+<h3 id="how-to-install-a-plug-in"><span id="怎麼安裝插件"></span><span id="how-do-i-install-a-plug-in"></span><span id="如何安裝插件"></span>如何安裝插件</h3>
+<p>在「插件」分頁按下「管理」，搜尋插件的名稱，再按「安裝」。插件也可以從<a href="/se/">插件列表(SE)</a>和<a href="/extra/">插件商店(Extra)</a>的網頁安裝，方法是按下插件旁的下載圖示。</p>
+<p>要在 App 裡瀏覽所有的插件，可以在「設定」打開「顯示未安裝的插件」。</p>
+<h3 id="where-downloaded-files-are"><span id="where-are-my-downloads"></span><span id="下載的檔案在哪裡"></span>下載的檔案在哪裡</h3>
+<p>在 iPhone 和 iPad 上，檔案位於「檔案」App 的「我的 iPhone」（或「我的 iPad」）→ Indium（或 Indium SE）。新增下載時可以選擇其中的子資料夾。</p>
+<h3 id="downloads-stop-after-leaving-the-app"><span id="離開-app-後下載停了"></span><span id="why-did-a-download-stop-when-i-left-the-app"></span><span id="離開-app-後下載停止"></span>離開 App 後下載停止</h3>
+<p>一般的檔案會在背景繼續下載。以下幾種下載需要 App 保持開啟：</p>
+<ul><li>由部分插件自己的引擎執行的下載；</li><li>由網頁裡的程式產生的檔案；</li><li>使用代理、瀏覽器指紋或略過憑證檢查的下載；</li><li>BitTorrent 和 ed2k。</li></ul>
+<p>在 iOS 26 以上的版本，App 會向系統要求在背景繼續執行。系統同意時，上述的下載也不會停止。</p>
+<p>等待中的任務會顯示「已暫停・需要前景」，回到 App 後會自動繼續。在 App 切換器裡把 Indium 往上滑掉時，iOS 會一併停止背景下載。</p>
+<h3 id="some-folders-are-gray-when-choosing-a-folder"><span id="選資料夾時有些是灰色的"></span><span id="why-are-some-folders-gray-when-i-choose-where-to-save"></span><span id="選擇資料夾時部分資料夾是灰色的"></span>選擇資料夾時，部分資料夾是灰色的</h3>
+<p>灰色的資料夾屬於某個任務。刪除那個任務和它的檔案時，整個資料夾會一起刪除，所以不能用來存放其他檔案。</p>
+<h3 id="a-plug-in-shows-sign-in-needed"><span id="插件寫著需要登入"></span><span id="a-plug-in-says-that-i-need-to-sign-in"></span><span id="插件顯示需要登入"></span>插件顯示「需要登入」</h3>
+<p>按下任務或插件設定裡的「登入」，App 會打開該網站的登入頁。登入完成後，任務會自動繼續。</p>
+<h3 id="a-plug-in-shows-delisted-or-version-revoked"><span id="插件寫著已下架或版本已撤銷"></span><span id="插件顯示已下架或版本已撤銷"></span>插件顯示「已下架」或「版本已撤銷」</h3>
+<p>這表示插件目錄撤下了這個插件，原因會列在旁邊。另一種可能是插件的更新源已經刪除，在完整版的「設定 → 更新源」重新加入後就會恢復。已經安裝的插件仍然可以使用，是否保留由使用者決定。有修正的新版本時，建議更新。</p>
+<h3 id="indium-se-does-not-download-torrents-and-ed2k"><span id="為什麼-indium-se-不能下載種子和-ed2k"></span><span id="indium-se-不能下載種子和-ed2k"></span>Indium SE 不能下載種子和 ed2k</h3>
+<p>BitTorrent 和 ed2k 只包含在完整版裡。兩個版本的差別見<a href="/">首頁</a>的常見問題。</p>
+<h3 id="how-to-restore-purchases-in-indium-se"><span id="how-do-i-restore-purchases-in-indium-se"></span><span id="在-indium-se-還原購買項目"></span>在 Indium SE 還原購買項目</h3>
+<p>在「設定」按下「同時下載數」，選擇有鎖頭的選項。隨後打開的視窗裡有「還原購買」。</p>
+<h2 id="reporting-a-problem"><span id="report-a-problem"></span><span id="回報問題"></span>回報問題</h2>
+<div class="table"><table><thead><tr><th>有問題的部分</th><th>回報的地方</th></tr></thead><tbody><tr><td>App 本身</td><td><a href="https://github.com/HuJK/indium-download-manager/issues">App 的 GitHub</a></td></tr><tr><td>某一個插件</td><td>插件目錄上該插件的「原始碼」，會連到作者的儲存庫</td></tr><tr><td>插件做了不應該做的事</td><td><a href="https://github.com/indium-app/indium-app-website/issues">插件目錄的 GitHub</a></td></tr></tbody></table></div>
+<p>回報時請附上 App 的版本（在「設定 → 關於」）、系統的版本，以及重現問題的步驟。插件的紀錄位於插件設定頁的最下方。GitHub 上的內容是公開的，張貼之前請先移除密碼、金鑰和私人的網址。</p></main>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

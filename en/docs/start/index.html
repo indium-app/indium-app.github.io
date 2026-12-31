@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>The first plug-in - Indium</title>
+<meta name="description" content="Two files make a working plug-in that handles hello:// links and creates a text file.">
+<meta property="og:title" content="The first plug-in - Indium">
+<meta property="og:description" content="Two files make a working plug-in that handles hello:// links and creates a text file.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/start/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/start/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/start/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/start/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/start/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/start/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/" aria-current=page>The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a></p><h1 id="the-first-plug-in"><span id="第一個插件"></span>The first plug-in</h1><p class="lead">Two files make a working plug-in that handles hello:// links and creates a text file.</p>
+<p>This chapter makes a working plug-in from two files. The plug-in handles links that begin with <code>hello://</code> and creates a text file in the download folder. The chapter covers writing, installing and running it. No development tools are required.</p>
+<p>First, create a folder named <code>hello</code> and put these two files into it. <code>plugin.json</code> is the declaration. It states the plug-in's name, the file name of its program and the links that it handles:</p>
+<figure><figcaption>hello/plugin.json</figcaption><pre><code class="language-json">{
+  "id": "hello",
+  "name": "Hello",
+  "version": "1.0.0",
+  "apiVersion": "1.0.0",
+  "type": "task",
+  "engine": {
+    "env": "js",
+    "entry": "engine.js",
+    "accepts": { "schemes": ["hello"] }
+  }
+}
+</code></pre></figure>
+<p><code>engine.js</code> is the program. It registers two functions. <code>onAdd</code> runs when the user pastes a link and returns the files behind it. <code>onStart</code> runs when the task starts and creates the file:</p>
+<figure><figcaption>hello/engine.js</figcaption><pre><code class="language-js">// hello://world was pasted: say which files are in it.
+indium.engine.onAdd((request) =&gt; {
+  const name = new URL(request.url).hostname;
+  return { files: [{ name: `${name}.txt` }] };
+});
+
+// The user agreed: make the files in the task's folder.
+indium.engine.onStart((start) =&gt; {
+  const { name } = start.files[0];
+  indium.fs.writeText(name, 'Hello');
+  indium.files([{ path: name, size: 5 }]);
+  indium.state('completed');
+});
+</code></pre></figure>
+<h2 id="install"><span id="安裝"></span>Install</h2>
+<p>Installing a plug-in from a folder requires the full edition. It can be downloaded from the <a href="/en/">home page</a>, or built from the <a href="https://github.com/HuJK/indium-download-manager">source code</a> and run in the simulator.</p>
+<ol><li>In "Settings &gt; Sources", turn on "Unsigned Plug-ins".</li><li>Put the <code>hello</code> folder on the device. On iPhone and iPad, put it into the Files app.</li><li>In "Plug-ins &gt; Manage", tap the folder button at the top right and choose the folder.</li></ol>
+<h2 id="run"><span id="執行"></span>Run</h2>
+<ol><li>Add a download and paste <code>hello://world</code>. The file name is shown as <code>world.txt</code>, which is what <code>onAdd</code> returned.</li><li>Tap "Download". The app calls <code>onStart</code>, and the file appears in the download folder.</li></ol>
+<p>After a change to the program, increase <code>version</code> and install the plug-in again. An update keeps settings and data. If the version was not increased, running programs and the declaration of <code>engine</code> remain the old ones.</p>
+<p>The output of <code>indium.log()</code> and errors that the program did not handle are recorded in the <a href="/en/docs/runtime/#log">log</a> at the bottom of the plug-in's settings page.</p>
+<h2 id="downloading-actual-files"><span id="下載真的檔案"></span><span id="下載實際的檔案"></span>Downloading actual files</h2>
+<p>Most plug-ins only have to tell the app where the files are. If a plug-in has no <code>onStart</code>, the app downloads the files, including resuming, background downloads and progress. This plug-in resolves the link of an album into its photos:</p>
+<figure><figcaption>album/plugin.json</figcaption><pre><code class="language-json">{
+  "id": "album",
+  "name": "Sample Album",
+  "version": "1.0.0",
+  "apiVersion": "1.0.0",
+  "author": "Your name",
+  "summary": "Makes an album link of photos.example into one folder task.",
+  "type": "task",
+  "engine": {
+    "env": "js",
+    "entry": "engine.js",
+    "accepts": { "urls": ["*://photos.example/album/*"] },
+    "newTask": [
+      { "name": "size", "title": "Picture size", "type": "select", "value": "large",
+        "options": [ { "label": "Original", "value": "large" }, { "label": "Thumbnail", "value": "small" } ] }
+    ],
+    "permissions": { "network": ["photos.example"] }
+  }
+}
+</code></pre></figure>
+<figure><figcaption>album/engine.js</figcaption><pre><code class="language-js">indium.engine.onAdd(async (request, options) =&gt; {
+  // request.url is the link the user pasted: https://photos.example/album/42
+  const id = new URL(request.url).pathname.split('/')[2];
+  const response = await fetch(`https://photos.example/api/album/${id}`);
+  if (response.status === 404) throw new MessageError("This album wasn't found. It may have been deleted.");
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+  const album = await response.json();
+  return {
+    name: album.title,
+    files: album.photos.map((photo) =&gt; ({
+      name: photo.name,
+      request: { url: photo[options.size || 'large'], headers: { Referer: request.url } },
+    })),
+  };
+});
+</code></pre></figure>
+<p><code>network</code> must list every host that the plug-in connects to. See <a href="/en/docs/permissions/">Permissions</a> for the format.</p>
+<h2 id="further-reading"><span id="接下來"></span><span id="後續閱讀"></span>Further reading</h2>
+<ul><li><a href="/en/docs/#what-to-write">What to write</a>: the parts of a plug-in for each need.</li><li><a href="/en/docs/manifest/"><code>plugin.json</code></a>: all fields of the declaration.</li><li><a href="/en/docs/package/">Packaging and installing</a>: how to give a plug-in to other users.</li></ul>
+<p>The app's source code contains several complete plug-ins:</p>
+<div class="table pairs"><table><thead><tr><th>Location</th><th>Content</th></tr></thead><tbody><tr><td><code>App/PreinstalledPlugins/web-media</code></td><td>A browser that finds videos, decides about downloads and records</td></tr><tr><td><code>Samples/indium-plugin-hello</code></td><td>Pages, translations and choosing a folder</td></tr><tr><td><code>Samples/indium-plugin-ipfs</code></td><td>A daemon written in JavaScript</td></tr><tr><td><code>Samples/indium-plugin-unpack</code></td><td>A WASM task written in Rust</td></tr><tr><td><code>Samples/indium-plugin-linux-fetch</code></td><td>A Linux daemon written in Go</td></tr></tbody></table></div><p class="next"><a href="/en/docs/">← Architecture</a><a href="/en/docs/manifest/"><code>plugin.json</code> →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#install">Install</a></li><li><a href="#run">Run</a></li><li><a href="#downloading-actual-files">Downloading actual files</a></li><li><a href="#further-reading">Further reading</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

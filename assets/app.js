@@ -10,10 +10,15 @@ const here = document.currentScript.src;
 let texts = {}, language = 'en';
 const t = (english, ...values) => (texts[english] || english).replace(/\{(\d)\}/g, (_, i) => values[i]);
 
+// The reader's languages, best first; on a page written in one language that one comes before them.
+function readersLanguages() {
+  const page = document.documentElement;
+  return ('translate' in page.dataset ? [] : [page.lang]).concat(navigator.languages || [navigator.language || 'en']);
+}
+
 async function translate() {
   const page = document.documentElement;
-  const own = 'translate' in page.dataset ? navigator.languages || [navigator.language || 'en'] : [page.lang];
-  language = bestLanguage(own, LANGUAGES) || 'en';
+  language = bestLanguage(readersLanguages(), LANGUAGES) || 'en';
   if (language !== 'en') {
     try {
       const response = await fetch(new URL(`locales/${language}.json`, here));
@@ -110,7 +115,7 @@ function bestLanguage(preferred, available) {
 function localized(plugin) {
   const locales = plugin.locales && typeof plugin.locales === 'object' ? plugin.locales : {};
   const all = Object.keys(locales).concat(plugin.language || []);
-  const tag = bestLanguage(navigator.languages || [navigator.language || 'en'], all)
+  const tag = bestLanguage(readersLanguages(), all)
     || (plugin.defaultLanguage ? bestLanguage([plugin.defaultLanguage], all) : plugin.language && bestLanguage(['en'], all));
   const texts = (tag && tag !== plugin.language && locales[tag]) || {};
   return { ...plugin, original: [plugin.name, plugin.summary], name: texts.name || plugin.name, summary: texts.summary || plugin.summary, description: texts.description || plugin.description };

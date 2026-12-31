@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Running a plug-in directory - Indium</title>
+<meta name="description" content="A copy of one repository provides submissions, reviews, signing, publishing and web pages.">
+<meta property="og:title" content="Running a plug-in directory - Indium">
+<meta property="og:description" content="A copy of one repository provides submissions, reviews, signing, publishing and web pages.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/directory/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/directory/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/directory/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/directory/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/directory/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/directory/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/" aria-current=page>Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 5 Packaging</p><h1 id="running-a-plug-in-directory"><span id="插件目錄範本"></span><span id="架設插件目錄"></span>Running a plug-in directory</h1><p class="lead">A copy of one repository provides submissions, reviews, signing, publishing and web pages.</p>
+<p>A plug-in directory is where the app gets plug-ins from. Anyone can create one by copying the repository of the template. It includes receiving PRs, review reports, signing, publishing, and web pages for users. The official plug-in directory uses the same programs and the same format.</p>
+<ul><li>The <a href="/en/docs/publish/">publishing guide</a> describes how to publish a plug-in.</li><li>This page describes how to run a plug-in directory.</li><li><code>docs/market.md</code> in the source code of Indium documents the format of the lists, the trust model and the checks that the app performs.</li></ul>
+<h2 id="how-it-works"><span id="怎麼運作"></span><span id="運作方式"></span>How it works</h2>
+<ol><li>An author opens a PR with <code>market-tool publish</code>. The PR only adds one file, <code>lists/&lt;list&gt;/plugins/&lt;id&gt;.json</code>, with the location of the repository, the signed commit and the public key of the author.</li><li>The job <code>review</code> makes the plug-in's bundle in the same way, verifies the author's signature and posts a report as a comment on the PR.</li><li>A maintainer reviews and merges the PR.</li><li>The job <code>publish</code> puts the new bundle into a release of this repository, updates and signs <code>&lt;list&gt;.json</code>, and deploys to GitHub Pages.</li></ol>
+<p>Published versions are not made again. When a list is signed again each week, the existing files are used. If the content of a version has changed, publishing is refused.</p>
+<pre><code class="language-text">market.json                    settings: URLs, version of market-tool, every list
+lists/&lt;list&gt;/plugins/&lt;id&gt;.json  one file per plug-in
+pages/                         web pages for users
+scripts/                       scripts for CI
+.github/workflows/review.yml          PR: makes the bundle and the review report, without any permissions
+.github/workflows/review-comment.yml  posts the report on the PR; merges automatically if the list has autoApprove
+.github/workflows/publish.yml         main: signs and publishes
+</code></pre>
+<h2 id="setup"><span id="架設"></span><span id="架設步驟"></span>Setup</h2>
+<p>Creating the keys requires a computer with Swift 6, running macOS or Linux.</p>
+<ol><li><p>Create a new public repository from the <a href="https://github.com/HuJK/indium-download-manager/tree/main/market-template">template</a>.</p></li><li><p>Create a signing key:</p>
+<pre><code class="language-sh">git clone https://github.com/HuJK/indium-download-manager
+cd indium-download-manager/Packages/DMKit
+swift run market-tool keygen
+</code></pre>
+<p>The command prints <code>private</code>, <code>public</code> and <code>fingerprint</code>. The private key must not be put into any repository. A secret on GitHub cannot be read again, so a separate backup is needed.</p></li><li><p>Make these settings on GitHub:</p>
+<ul><li>In Settings → Pages, set Source to <strong>GitHub Actions</strong>.</li><li>In Settings → Environments → <code>github-pages</code>, add a secret for each list. Its content is the private key of that list, and its name is <code>signingKeySecret</code> in <code>market.json</code>. Only keep <code>main</code> under Deployment branches.</li><li>Protect the branch <code>main</code> so that only maintainers can merge.</li></ul></li><li><p>Change <code>market.json</code> as described in the next section.</p></li><li><p>Delete <code>lists/index/plugins/example.json</code>. This example points to a repository that does not exist.</p></li><li><p>Push to <code>main</code>. The web page is then at <code>https://OWNER.github.io/REPO/</code> and the list at <code>https://OWNER.github.io/REPO/index.json</code>.</p></li><li><p>Give the <strong>URL of the web page</strong> to users. In the full edition of the app, they can paste it in "Settings &gt; Sources &gt; +", or tap "Add as Update Source" on the web page. The app shows the fingerprint of the public key. The fingerprint should also be published in another way, so that users can compare it.</p></li></ol>
+<h2 id="marketjson">market.json</h2>
+<div class="table pairs"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td><code>homepage</code></td><td>The home page of the plug-in directory, shown at the bottom of the web page</td></tr><tr><td><code>siteURL</code></td><td>The URL where the lists are published. CI downloads the current lists from there and compares them, so that no plug-in disappears and no published version is replaced</td></tr><tr><td><code>bundleURLs</code></td><td>The URLs for downloading bundles. The app tries them in order. <code>{list}</code>, <code>{id}</code>, <code>{version}</code> and <code>{sha256}</code> are replaced by the actual values. The default is a release of this repository</td></tr><tr><td><code>serialOffset</code></td><td>Adjusts the serial number of the lists, see <a href="#serial">serial</a></td></tr><tr><td><code>tool.repo</code>, <code>tool.commit</code></td><td>The repository of <code>market-tool</code> and the pinned commit. CI always compiles it from source</td></tr><tr><td><code>signingEnvironment</code></td><td>Optional. The environment with the private keys, <code>github-pages</code> by default</td></tr><tr><td><code>pagesRepo</code></td><td>Optional, in the form <code>owner/repo</code>. For web pages in another repository, see <a href="#web-pages-in-another-repository">Web pages in another repository</a></td></tr><tr><td><code>lists</code></td><td>All lists, one item for each</td></tr></tbody></table></div>
+<p>Each list has these fields:</p>
+<div class="table pairs"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td>The name of the list, in lowercase letters and digits. Its folder is <code>lists/&lt;name&gt;/</code>, and it is published as <code>&lt;name&gt;.json</code></td></tr><tr><td><code>id</code>, <code>title</code>, <code>description</code></td><td>The identifier, title and description of the plug-in directory. Each list needs a different <code>id</code>, which must not change after publication</td></tr><tr><td><code>publicKey</code></td><td>The public key of the list</td></tr><tr><td><code>signingKeySecret</code></td><td>The name of the secret with the private key. The job of a list can only access its own key</td></tr><tr><td><code>accepts</code></td><td>The kinds of plug-ins that are accepted. <code>"build"</code> stands for plug-ins that the directory makes from source, <code>"prebuilt"</code> for plug-ins that the author builds. The default is only <code>build</code></td></tr><tr><td><code>prebuiltNeedsSource</code></td><td>If <code>true</code>, plug-ins built by the author must have public source code as well</td></tr><tr><td><code>autoApprove</code></td><td>If <code>true</code>, updates that the same author signed and that need no more permissions are merged automatically. By default, a person reviews them</td></tr><tr><td><code>maxBundleMiB</code></td><td>The greatest size of a bundle in MiB. The default is 64 and the maximum is 256, which is also the limit of the app</td></tr><tr><td><code>expiresDays</code></td><td>The number of days for which a list is valid, 30 by default. Lists are signed again every week, so it must be greater than 7</td></tr><tr><td><code>previousPublicKey</code></td><td>The old public key. Only needed for the first publication after the key was replaced</td></tr></tbody></table></div>
+<p>To add a list, add an item to <code>lists</code> and create the folder <code>lists/&lt;name&gt;/plugins/</code>.</p>
+<p><strong>If CI cannot handle the builds</strong>, add <code>"prebuilt"</code> to <code>accepts</code>. CI then only downloads and checks files and does not build. The disadvantage is that nobody confirms that a file matches the source code.</p>
+<p><strong>A limit of <code>autoApprove</code></strong>: if the branch <code>main</code> requires an approval, automatic merging fails.</p>
+<h2 id="review-guide"><span id="審查指南"></span>Review guide</h2>
+<p>When somebody contributes for the first time, a maintainer must click "Approve and run" on the PR before CI runs.</p>
+<p>The report states the level of the review:</p>
+<ul><li><strong>Light review</strong>: no additional permissions, and only the runtime <code>js</code>. It is enough to check the changes of the source code. The main points are connections to new hosts and obfuscated code.</li><li><strong>Full review</strong>: new plug-ins, additional permissions, another repository, runtimes other than <code>js</code>, use of sockets, daemons, and all files built by the author.</li></ul>
+<p>A review has these steps:</p>
+<ol><li>Open the comparison linked in the report and check the changes of the source code. Dependencies and lock files are code as well and need to be checked, too.</li><li>Compare the permissions. All hosts to which the program actually connects must be listed, and the list must not be too broad, for example <code>*</code>.</li><li>Check whether the build command in <code>indium-build.json</code> is reasonable.</li><li>Check whether the licence allows redistribution.</li><li>For plug-ins built by the author, <strong>merging means trusting the author</strong>. The report lists the files in the bundle and, for updates, the differences from the previous content.</li><li>For plug-ins without public source code, check whether the README states the servers to which the plug-in connects and the data it sends. Deliberately obfuscated code is not accepted.</li><li>For daemons, check whether they <strong>follow the firewall of each task</strong>, as described in the next section.</li></ol>
+<h3 id="daemons-and-the-firewall-of-a-task"><span id="守護進程型每個任務的防火牆"></span><span id="守護進程和任務的防火牆"></span>Daemons and the firewall of a task</h3>
+<p>A daemon serves all tasks with one program. The app only knows that a plug-in is connecting and cannot tell to which task a connection belongs. The app therefore passes the rules of a task to the program as the parameter <code>firewall</code>, and the program applies them itself. The app can only block connections for the whole app and for the whole plug-in. <strong>On the level of a task, the plug-in must follow the rules, and only the review can confirm that it does.</strong> A plug-in that does not follow them cannot be published.</p>
+<p>The review checks these points:</p>
+<ul><li><code>parameters</code> contains <code>firewall</code>, and the program actually uses the rules it receives.</li><li><strong>Every</strong> connection for a task applies the rules of that task. This includes TCP, UDP, domain lookups, addresses after a redirect, and connections made by libraries or external programs.</li><li>If the rules change while a task is running (<code>update</code>), the new rules apply immediately.</li><li>If the program cannot understand or apply a rule, it refuses the connection. It must not treat this as permission.</li><li>The README describes shared connections that do not belong to a task (such as the DHT), with their purpose and destination.</li></ul>
+<p>Every update of a daemon needs a full review. <code>autoApprove</code> cannot be used for it. If a published plug-in turns out not to follow the rules, delist it or revoke that version as described in the next section.</p>
+<p>This requirement applies from the version of Indium that supports the parameter <code>firewall</code>.</p>
+<p>If a PR changes <code>scripts/</code>, <code>.github/</code>, <code>pages/</code> or <code>market.json</code>, the report was made by the programs of the PR itself. It <strong>cannot be trusted</strong>, and every line must be checked.</p>
+<p><strong>Marking a plug-in as "Source checked"</strong>: for a plug-in that is built by its author and has public source code, a maintainer, or somebody whom the maintainer trusts, can build it from source. If the <code>sha256</code> is the same, this can be added to the file of the plug-in:</p>
+<pre><code class="language-json">"verified": { "sha256": "…64 digits…", "by": "who checked it" }
+</code></pre>
+<p>It only applies to that file. A new version has to be checked again.</p>
+<h2 id="delisting-and-revoking"><span id="下架與撤銷"></span>Delisting and revoking</h2>
+<p>A published plug-in <strong>stays in the list forever</strong>, and its registry file must not be deleted. Both delisting a plug-in and revoking old versions are done by changing <code>minimumVersion</code> in the registry file:</p>
+<ul><li><strong>Delist</strong>: set <code>"minimumVersion": "inf"</code>. All versions are revoked. The item stays in the list but can no longer be downloaded.</li><li><strong>State the reason</strong>: set <code>"revocationReason": "Contains a malicious script"</code>. This field is optional and can have up to 300 characters. The app shows it in its notice.</li><li><strong>Restore after a correction</strong>: the author submits a new version in a PR (a change of <code>commit</code>), and <code>minimumVersion</code> is set to the corrected version, for example <code>"1.2.1"</code>. Older versions count as revoked.</li></ul>
+<pre><code class="language-json">{
+  "authorKey": "ssh-ed25519 AAAA…",
+  "commit": "the commit of the corrected version",
+  "minimumVersion": "1.2.1",
+  "repo": "https://github.com/OWNER/bad-plugin",
+  "revocationReason": "1.2.0 writes login data into its log file"
+}
+</code></pre>
+<p>The app stores each list that it downloads until the next download replaces it. A plug-in below <code>minimumVersion</code> can no longer be installed from the plug-in directory or from a file. Installed plug-ins can still be used. The app informs the user that the plug-in was delisted or that this version was revoked, and shows the reason. The user decides whether to remove it. The app downloads the lists again when "Manage Plug-ins" is opened, and once every few hours when "Plug-ins" is opened.</p>
+<p>A registry file must not be deleted because the item would then be missing from the list, and the app could not learn that the plug-in was revoked. <code>publish</code> downloads the current lists from the website (<code>siteURL</code> in <code>market.json</code>) for a comparison and refuses to publish if an item is missing. The review report also marks a deletion as a failure.</p>
+<h2 id="other-settings"><span id="其他設定"></span>Other settings</h2>
+<h3 id="web-pages-in-another-repository"><span id="網站放在另一個-repo"></span><span id="把網頁放在另一個儲存庫"></span>Web pages in another repository</h3>
+<p>If the plug-in directory is part of a larger website, or its URL should be the root domain of an organization, the web pages can be in another repository. With <code>pagesRepo</code> in <code>market.json</code>, <code>publish</code> does not deploy to its own Pages but pushes the whole website to the branch <code>main</code> of that repository, whose Pages must be deployed from <code>main</code>.</p>
+<ul><li>This needs a deploy key of that repository with write access. The private key belongs in the environment used for signing, under the name <code>SITE_DEPLOY_KEY</code>.</li><li>For customized web pages, add <code>site/build.py</code>, which receives the output folder. Without this file, the content of <code>pages/</code> is used.</li></ul>
+<h3 id="mirrors"><span id="鏡像例如中國大陸"></span><span id="鏡像"></span>Mirrors</h3>
+<p>Bundles are verified with the signed list, so they can be stored anywhere, for example in a place from which users in mainland China can download. Put the same files there and add the URL to <code>bundleURLs</code>.</p>
+<h3 id="serial">serial</h3>
+<p><code>serial</code> is the serial number of a list. It is the run number of the workflow plus <code>serialOffset</code> in <code>market.json</code>. The app refuses a list whose serial number is lower than before. If the publish workflow is deleted and created again, the run number starts from 1. The same happens after moving to a new repository. In both cases, <code>serialOffset</code> must be set to a number greater than the serial number published last.</p>
+<h3 id="replacing-a-key"><span id="金鑰外洩或輪替"></span><span id="更換金鑰"></span>Replacing a key</h3>
+<p>Each list has a key of its own. If a key was leaked, replace it as follows: delete the secret immediately, create a new key, and update <code>publicKey</code> of that list in <code>market.json</code> and the secret (with the old public key in <code>previousPublicKey</code> for the first publication). Then publish again and ask users to remove the old plug-in directory and to add it again with the new public key. The serial number of the new list must still be greater than that of the old one. In the same repository, the run number continues to increase, so usually nothing has to be done. After moving to a new repository, <code>serialOffset</code> must be set.</p>
+<h2 id="summary-of-the-security-design"><span id="安全設計摘要"></span>Summary of the security design</h2>
+<ul><li>Every version must have a signature of the author, always with the same key. The app checks it as well, so even an attacker who controls the plug-in directory cannot replace installed plug-ins.</li><li>The build commands of plug-ins are untrusted code. They run in a container, and that job has no secrets and only read access. <code>review.yml</code> must not be changed to use <code>pull_request_target</code>.</li><li>CI only downloads files built by authors, compares them and lists their content. It does not run them.</li><li>Jobs with a signing key do not run code of plug-ins. Every job compiles <code>market-tool</code> from the pinned commit.</li><li>The job for automatic merging only reads a PR as data, and the bundle in the report must be exactly the one that the author signed.</li><li>Only one <code>publish</code> runs at a time, so an older serial number does not replace a newer one.</li><li>Lists expire and are signed again every week.</li><li>For production use, it is recommended to pin the actions in the workflows to commit SHAs as well.</li></ul><p class="next"><a href="/en/docs/publish/">← Publishing guide</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#setup">Setup</a></li><li><a href="#marketjson">market.json</a></li><li><a href="#review-guide">Review guide</a></li><li><a href="#delisting-and-revoking">Delisting and revoking</a></li><li><a href="#other-settings">Other settings</a></li><li><a href="#summary-of-the-security-design">Summary of the security design</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

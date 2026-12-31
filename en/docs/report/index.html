@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Reports - Indium</title>
+<meta name="description" content="Reporting the progress, files and state of a task to the app, and saving what is needed to continue later.">
+<meta property="og:title" content="Reports - Indium">
+<meta property="og:description" content="Reporting the progress, files and state of a task to the app, and saving what is needed to continue later.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/report/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/report/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/report/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/report/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/report/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/report/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/" aria-current=page>Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 3 App</p><h1 id="reports"><span id="回報"></span>Reports</h1><p class="lead">Reporting the progress, files and state of a task to the app, and saving what is needed to continue later.</p>
+<p>The app does not work out by itself how far a plug-in's download is. The progress, the files and the state that a task shows all come from reports of the program. A program also uses these functions to save its progress, so that an interrupted task can continue.</p>
+<div class="table"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody><tr><td>Available in</td><td>Task. A daemon uses the functions of the same name in <a href="/en/docs/daemon/#task"><code>indium.task(id)</code></a></td></tr></tbody></table></div>
+<p>All of these functions are synchronous and return nothing.</p>
+<div class="table summary"><table><tbody><tr><td><a href="#stages"><code>stages()</code></a></td><td>Divides the task into stages, for example downloading and then converting</td></tr><tr><td><a href="#progress"><code>progress()</code></a></td><td>Reports the progress</td></tr><tr><td><a href="#fields"><code>fields()</code></a></td><td>Changes the state of <a href="/en/docs/settings/#placement"><code>taskOptions</code></a> fields on the details page of the task: their value, whether they can be used, whether they are shown, and their title</td></tr><tr><td><a href="#files"><code>files()</code></a></td><td>Reports which files the task has</td></tr><tr><td><a href="#state"><code>state()</code></a></td><td>Changes the state of the task</td></tr><tr><td><a href="#save"><code>save()</code></a></td><td>Saves what is needed to continue the download</td></tr><tr><td><a href="#setfilename"><code>setFileName()</code></a></td><td>Sets the name of the task</td></tr><tr><td><a href="#film"><code>Film</code></a></td><td>Information about a video that is played by time</td></tr></tbody></table></div>
+<h2 id="stages"><code>stages()</code></h2>
+<pre class="signature"><code class="language-ts">indium.stages(stages: { id: string; title: string; weight?: number }[]): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>report.stages</code></p>
+<p>Divides the task into stages, for example downloading and then converting. The app shows the name and the progress of the current stage. Places with a single progress bar, such as Live Activities, use <code>weight</code> to calculate the overall progress.</p>
+<ul><li>Without this call, the task has one stage.</li><li>It can be called again at any time to replace the stages.</li><li><code>weight</code> is the share of a stage compared with the others. The default is <code>1</code>.</li></ul>
+<pre><code class="language-js">indium.stages([{ id: 'download', title: 'Downloading', weight: 80 }, { id: 'convert', title: 'Converting', weight: 20 }]);
+indium.progress({ stage: 'convert', fraction: 0.3 });  // 30% of this stage, 86% overall
+</code></pre>
+<h2 id="progress"><code>progress()</code></h2>
+<pre class="signature"><code class="language-ts">indium.progress(progress: Progress): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>report.progress</code></p>
+<p>Reports the progress. If the task has stages, this is the progress of one of them.</p>
+<dl><dt><code>stage</code> <span class="type"><code>string</code></span></dt><dd>The <code>id</code> of the stage. The default is the current stage</dd><dt><code>received</code> <span class="type"><code>number</code></span></dt><dd>The number of bytes received</dd><dt><code>expected</code> <span class="type"><code>number</code></span></dt><dd>The total number of bytes</dd><dt><code>fraction</code> <span class="type"><code>number</code></span></dt><dd>The progress from 0 to 1, for work that is not measured in bytes</dd><dt><code>rate</code>, <code>uploadRate</code> <span class="type"><code>number</code></span></dt><dd>The speeds of downloading and uploading in bytes per second</dd><dt><code>phase</code> <span class="type"><code>string</code></span></dt><dd>A text that describes the current work</dd><dt><code>info</code> <span class="type"><code>object</code></span></dt><dd>The values of the <a href="/en/docs/settings/#placement"><code>taskInfo</code></a> fields. Every call must contain all of them</dd></dl>
+<pre><code class="language-js">indium.progress({ received: 1200, expected: 5000, phase: 'Part 3', info: { peers: 3 } });
+</code></pre>
+<h2 id="fields"><code>fields()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fields(fields: { [name: string]: { value?: any; enabled?: boolean; shown?: boolean; title?: string } }): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>report.fields</code></p>
+<p>Changes the state of <a href="/en/docs/settings/#placement"><code>taskOptions</code></a> fields on the details page of the task: their value, whether they can be used, whether they are shown, and their title. Fields and properties that are not listed stay the same.</p>
+<pre><code class="language-js">indium.fields({ finish: { shown: true, title: 'Stop here and save' } });
+</code></pre>
+<h2 id="files"><code>files()</code></h2>
+<pre class="signature"><code class="language-ts">indium.files(files: FileReport[]): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>report.files</code></p>
+<p>Reports which files the task has. Every call must contain the whole list.</p>
+<dl><dt><code>path</code> <span class="type"><code>string</code></span></dt><dd>The location of the file in the task's folder. It must match the name on the disk</dd><dt><code>size</code> <span class="type"><code>number</code></span></dt><dd>The size of the file, only if it is certain</dd><dt><code>received</code> <span class="type"><code>number</code></span></dt><dd>The number of bytes received</dd><dt><code>ready</code> <span class="type"><code>number | [number, number][]</code></span></dt><dd>The part that can already be read: a length from the beginning, or several ranges <code>[start, end]</code>. With it, the user can play the file while it downloads</dd><dt><code>film</code> <span class="type"><a href="#film"><code>Film</code></a></span></dt><dd>Information about a video that is played by time</dd><dt><code>origin</code> <span class="type"><code>string | </code><a href="/en/docs/types/#requestspec"><code>RequestSpec</code></a></span></dt><dd>Where parts that are not downloaded yet can be read. With it, the user can play the file while it downloads</dd></dl>
+<p><a href="/en/docs/engine/#engineonstart"><code>start.kind</code></a> decides which files are kept when the task has finished:</p>
+<div class="table"><table><thead><tr><th><code>kind</code></th><th>What is kept</th></tr></thead><tbody><tr><td><code>file</code></td><td>The one file that was reported</td></tr><tr><td><code>folder</code></td><td>The whole folder</td></tr><tr><td><code>unknown</code></td><td>One reported file results in a file, several in a folder. Files that were not reported are deleted</td></tr></tbody></table></div>
+<pre><code class="language-js">indium.files([{ path: 'a.mp4', size: 9000000, received: 3000000, ready: [[0, 2000000], [8000000, 9000000]] }]);
+</code></pre>
+<h2 id="state"><code>state()</code></h2>
+<pre class="signature"><code class="language-ts">indium.state(state: State): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>report.state</code></p>
+<p>Changes the state of the task.</p>
+<div class="table pairs"><table><thead><tr><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>'running'</code></td><td>The task is running</td></tr><tr><td><code>'elsewhere'</code></td><td>The task is running, and the work continues elsewhere, for example on a server, while the app is not in the foreground</td></tr><tr><td><code>'completed'</code></td><td>The task has finished. <code>files</code> must be reported before</td></tr><tr><td><code>'seeding'</code></td><td>The download has finished, and the task is still uploading. After the app was restarted or returned to the foreground, <a href="/en/docs/engine/#engineonstart"><code>onStart</code></a> is called again and the state stays the same. When the user stops the upload, the program receives <code>pause</code> through <a href="/en/docs/engine/#engineonstop"><code>onStop</code></a>, and the task is finished</td></tr><tr><td><code>{ failed: string }</code></td><td>The task failed. The value is the reason</td></tr><tr><td><code>{ needsUser: string }</code></td><td>The task waits until the user continues it. The value is an explanation. To ask the user something, use <a href="/en/docs/prompt/"><code>indium.prompt</code></a> instead</td></tr><tr><td><code>{ needsLogin: string | true, message?: string }</code></td><td>The login has expired. The task continues automatically after the user has signed in again. The value is the id of the <a href="/en/docs/settings/#accounts">account</a>, and <code>true</code> stands for the first one</td></tr></tbody></table></div>
+<p>The program ends after it has reported <code>completed</code>, <code>failed</code> or <code>needsLogin</code>.</p>
+<h2 id="save"><code>save()</code></h2>
+<pre class="signature"><code class="language-ts">indium.save(value: any): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>report.save</code></p>
+<p>Saves what is needed to continue the download. It is available in <code>start.saved</code> at the next start. The value must be convertible to JSON.</p>
+<h2 id="setfilename"><code>setFileName()</code></h2>
+<pre class="signature"><code class="language-ts">indium.setFileName(name: string): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>report.setFileName</code></p>
+<p>Sets the name of the task. It has no effect if the user has already given it a name (<code>start.name</code> is not <code>null</code>). It can be called until the task has finished, but only once for a folder.</p>
+<h2 id="film"><code>Film</code></h2>
+<p>Information about a video that is played by time. It is for videos that keep growing or are not downloaded in order. Times are in seconds. The file must be a fragmented MP4 (fMP4), and <code>size</code> must not be given.</p>
+<dl><dt><code>from</code>, <code>to</code> <span class="type"><code>number</code></span></dt><dd>The range of time that is available</dd><dt><code>live</code> <span class="type"><code>boolean</code></span></dt><dd>Whether it is a live stream</dd><dt><code>lost</code> <span class="type"><code>[number, number][]</code></span></dt><dd>The parts that will never be available. The player does not wait for them, but it does wait for other parts that are missing</dd></dl>
+<pre><code class="language-js">indium.files([{ path: 'a.mp4', ready: 52000000, film: { from: 0, to: 6000, live: false, lost: [[750, 756]] } }]);
+</code></pre><p class="next"><a href="/en/docs/tasks/">← Creating tasks</a><a href="/en/docs/subtasks/">Subtasks →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#stages">stages()</a></li><li><a href="#progress">progress()</a></li><li><a href="#fields">fields()</a></li><li><a href="#files">files()</a></li><li><a href="#state">state()</a></li><li><a href="#save">save()</a></li><li><a href="#setfilename">setFileName()</a></li><li><a href="#film">Film</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

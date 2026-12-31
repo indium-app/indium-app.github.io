@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Prompts - Indium</title>
+<meta name="description" content="The app asks the user on behalf of a plug-in, with forms, a choice of files or a folder, a website, or a page of the plug-in.">
+<meta property="og:title" content="Prompts - Indium">
+<meta property="og:description" content="The app asks the user on behalf of a plug-in, with forms, a choice of files or a folder, a website, or a page of the plug-in.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/prompt/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/prompt/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/prompt/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/prompt/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/prompt/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/prompt/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/" aria-current=page>Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 3 App</p><h1 id="prompts"><span id="提問"></span>Prompts</h1><p class="lead">The app asks the user on behalf of a plug-in, with forms, a choice of files or a folder, a website, or a page of the plug-in.</p>
+<p>When a program needs information or a decision from the user, it asks with <code>indium.prompt</code>. The app shows the question and passes the answer to the program. There are five kinds: filling in a form, selecting files to download, choosing a folder, doing something on a website, and a page that the plug-in provides.</p>
+<div class="table"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody><tr><td>Available in</td><td>Task, UI, daemon (with <a href="/en/docs/daemon/#task"><code>indium.task(id).prompt</code></a> on behalf of a task)</td></tr><tr><td>Permission</td><td>Only <code>web()</code> needs <a href="/en/docs/permissions/#web"><code>web.navigate</code></a></td></tr></tbody></table></div>
+<h2 id="integration"><span id="怎麼接"></span><span id="串接方式"></span>Integration</h2>
+<p>In every runtime, the program calls a function and waits for the answer.</p>
+<div class="table"><table><thead><tr><th>Runtime</th><th>Form</th></tr></thead><tbody><tr><td><a href="/en/docs/js/">JS</a></td><td><code>await indium.prompt.form({ … })</code></td></tr><tr><td><a href="/en/docs/wasm/">WASM</a></td><td><code>prompt::form(Some(task), …).await</code></td></tr><tr><td><a href="/en/docs/linux/#format">Linux</a></td><td>Send <code>prompt.form</code>. The answer is in the <code>reply</code></td></tr></tbody></table></div>
+<h2 id="functions"><span id="函式"></span>Functions</h2>
+<div class="table summary"><table><tbody><tr><td><a href="#promptform"><code>prompt.form()</code></a></td><td>Shows a form and returns the value of each field</td></tr><tr><td><a href="#promptfiles"><code>prompt.files()</code></a></td><td>Lets the user select the files to download and returns the selected ones</td></tr><tr><td><a href="#promptfolder"><code>prompt.folder()</code></a></td><td>Lets the user choose a folder and returns it as a <a href="/en/docs/files/#folder"><code>Folder</code></a></td></tr><tr><td><a href="#promptweb"><code>prompt.web()</code></a></td><td>Shows a website on which the user does something, for example solves a captcha</td></tr><tr><td><a href="#promptpage"><code>prompt.page()</code></a></td><td>Shows an HTML page of the plug-in and returns the value that the page provides</td></tr></tbody></table></div>
+<p><code>form()</code>, <code>folder()</code>, <code>web()</code> and <code>page()</code> all accept these properties:</p>
+<dl><dt><code>title</code> <span class="type"><code>string</code></span> <span class="other">default the name of the plug-in</span></dt><dd>The title of the question</dd><dt><code>message</code> <span class="type"><code>string</code></span></dt><dd>An explanation of the question</dd><dt><code>id</code> <span class="type"><code>string</code></span> <span class="other">default the kind and the title</span></dt><dd>An identifier by which the same question is recognized</dd></dl>
+<p>These rules apply to all prompts:</p>
+<ul><li>If the user cancels, the result is <code>null</code>.</li><li>If the user is looking at the task, the question appears directly. Otherwise the task is marked "Needs You".</li><li>The time spent waiting for an answer does not count toward the time limit of a handler.</li><li><strong>The program may end while it is waiting.</strong> When it has started again and asks with the same <code>id</code>, a question that was answered returns the answer immediately, and a question that is still open is continued. A question whose title changes should be given an <code>id</code>.</li><li>Prompts must not be used to ask for the password of a website. Use a <a href="/en/docs/settings/#accounts">login</a> for that.</li></ul>
+<h2 id="promptform"><code>prompt.form()</code></h2>
+<pre class="signature"><code class="language-ts">indium.prompt.form(options: { title?, message?, id?, fields: Field[] }): Promise&lt;object | null&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>prompt.form</code></p>
+<p>Shows a form and returns the value of each field. <code>fields</code> is a list of <a href="/en/docs/settings/#field">fields</a> in the same format as in the settings.</p>
+<pre><code class="language-js">const answer = await indium.prompt.form({
+  title: 'Verification code',
+  fields: [{ name: 'code', title: 'Verification code', type: 'string', required: true }],
+});
+</code></pre>
+<h2 id="promptfiles"><code>prompt.files()</code></h2>
+<pre class="signature"><code class="language-ts">indium.prompt.files(files: { name: string; path?: string; size?: number }[]): Promise&lt;object[] | null&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>prompt.files</code></p>
+<p>Lets the user select the files to download and returns the selected ones. These are the same objects that were passed in. The function should be called when <a href="/en/docs/engine/#engineonstart"><code>start.choose</code></a> is <code>true</code>.</p>
+<ul><li>If there is only one file, the user is not asked, and that file is returned.</li><li>The selection is saved with the task. Asking again with the same list returns the answer immediately.</li></ul>
+<pre><code class="language-js">const chosen = start.choose ? await indium.prompt.files(files) : files;
+</code></pre>
+<h2 id="promptfolder"><code>prompt.folder()</code></h2>
+<pre class="signature"><code class="language-ts">indium.prompt.folder(options: { title?, message?, id?, write?: boolean, again?: boolean }): Promise&lt;Folder | null&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>prompt.folder</code></p>
+<p>Lets the user choose a folder and returns it as a <a href="/en/docs/files/#folder"><code>Folder</code></a>. The folder can be on an external drive.</p>
+<dl><dt><code>write</code> <span class="type"><code>boolean</code></span> <span class="other">default <code>false</code></span></dt><dd>Whether the program needs to write. The app tells the user whether the plug-in asks for reading or for writing</dd><dt><code>again</code> <span class="type"><code>boolean</code></span> <span class="other">default <code>false</code></span></dt><dd>Asks again even if a folder was chosen before</dd></dl>
+<ul><li>The app remembers the choice. If the same task asks again with the same <code>id</code>, it receives the folder chosen before, even after the app was restarted. Questions by the UI or by the daemon itself are remembered for the plug-in.</li><li>On the plug-in's settings page, the user can see which folders were given and take back access.</li><li>Folders in iCloud Drive cannot be chosen.</li></ul>
+<pre><code class="language-js">const folder = await indium.prompt.folder({ title: 'Back up to', write: true });
+await folder.write('log.txt', 'Done');
+</code></pre>
+<h2 id="promptweb"><code>prompt.web()</code></h2>
+<pre class="signature"><code class="language-ts">indium.prompt.web(options: { url: string; title?, message?, id? }, fn: (page: Page) =&gt; Promise&lt;any&gt;): Promise&lt;any&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>prompt.web</code>, <code>prompt.closed</code>, <code>prompt.end</code></p>
+<p>Shows a website on which the user does something, for example solves a captcha. <code>fn</code> receives the page and decides when it is over. The website closes when <code>fn</code> ends, and the result of <code>fn</code> is the return value of this function.</p>
+<p><strong>Errors</strong> If the website is not listed in <code>web.navigate</code>, a <code>NotAllowedError</code> is thrown.</p>
+<pre><code class="language-js">const passed = await indium.prompt.web({ url: 'https://locker.example/check', title: 'Are you human?' }, async (page) =&gt; {
+  while (!(await page.evaluate(() =&gt; document.body.dataset.passed))) await new Promise((next) =&gt; setTimeout(next, 500));
+  return true;
+});
+</code></pre>
+<h2 id="promptpage"><code>prompt.page()</code></h2>
+<pre class="signature"><code class="language-ts">indium.prompt.page(options: { entry: string; params?: any; title?, message?, id? }): Promise&lt;any&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>prompt.page</code></p>
+<p>Shows an HTML page of the plug-in and returns the value that the page provides. <code>entry</code> is a file name in the plug-in, and <code>params</code> is data for the page.</p>
+<p>The page can use the object <code>indiumPrompt</code>:</p>
+<div class="table pairs"><table><thead><tr><th>Property or function</th><th>Description</th></tr></thead><tbody><tr><td><code>indiumPrompt.params</code></td><td>The <code>params</code> that were passed in</td></tr><tr><td><code>indiumPrompt.done(value)</code></td><td>Answers the question with <code>value</code></td></tr><tr><td><code>indiumPrompt.cancel()</code></td><td>Cancels</td></tr></tbody></table></div><p class="next"><a href="/en/docs/subtasks/">← Subtasks</a><a href="/en/docs/storage/">Data →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#integration">Integration</a></li><li><a href="#functions">Functions</a></li><li><a href="#promptform">prompt.form()</a></li><li><a href="#promptfiles">prompt.files()</a></li><li><a href="#promptfolder">prompt.folder()</a></li><li><a href="#promptweb">prompt.web()</a></li><li><a href="#promptpage">prompt.page()</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

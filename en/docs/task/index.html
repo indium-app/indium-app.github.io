@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Tasks - Indium</title>
+<meta name="description" content="The rows in the download list, and what a plug-in and the app exchange about them.">
+<meta property="og:title" content="Tasks - Indium">
+<meta property="og:description" content="The rows in the download list, and what a plug-in and the app exchange about them.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/task/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/task/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/task/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/task/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/task/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/task/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/" aria-current=page>Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 3 App</p><h1 id="tasks"><span id="任務"></span>Tasks</h1><p class="lead">The rows in the download list, and what a plug-in and the app exchange about them.</p>
+<p>A task is a row in the download list. It is one file or one folder. The app stores tasks, shows their state and handles the user's actions. The plug-in states which files a task has and, where needed, downloads them.</p>
+<p>They exchange the following:</p>
+<ul><li><strong>Resolving links</strong>: the app passes the URL or file that the user provided to the plug-in, with the options that the user filled in. The plug-in returns the files behind it.</li><li><strong>Downloading</strong>: the app passes what to download and the progress saved last to the plug-in. The plug-in reports progress, files and results.</li><li><strong>Subtasks</strong>: the plug-in can have files downloaded by the engines built into the app, and receives news about these subtasks.</li><li><strong>Playback</strong>: while the user plays a file that is still downloading, the app tells the plug-in which part is being played, so that the plug-in can download this part first.</li><li><strong>Creating and managing tasks</strong>: the plug-in can ask the user to add a task, and can look up which tasks it has.</li></ul>
+<h2 id="integration"><span id="怎麼接"></span><span id="串接方式"></span>Integration</h2>
+<div class="table"><table><thead><tr><th>Runtime</th><th>Receiving calls from the app</th><th>Calling the app</th></tr></thead><tbody><tr><td><a href="/en/docs/js/">JS</a></td><td>Register <a href="/en/docs/engine/"><code>indium.engine.onAdd()</code>, <code>onStart()</code></a> and so on, and answer with the return value</td><td>Use <code>indium.progress()</code>, <code>indium.create()</code> and <code>indium.tasks.create()</code></td></tr><tr><td><a href="/en/docs/wasm/">WASM</a></td><td>Export <code>engine.add</code>, <code>engine.start</code> and so on, and answer with the return value</td><td>Use the imported <code>report.*</code>, <code>subtasks.*</code> and <code>tasks.*</code></td></tr><tr><td><a href="/en/docs/linux/#format">Linux</a></td><td>Receive a <code>call</code> such as <code>engine.start</code> and answer with <code>reply</code></td><td>Send a <code>call</code> such as <code>report.progress</code></td></tr></tbody></table></div>
+<h2 id="functions"><span id="函式"></span>Functions</h2>
+<div class="table"><table><thead><tr><th>Chapter</th><th>Content</th></tr></thead><tbody><tr><td><a href="/en/docs/engine/">Task</a></td><td>Functions that the app calls</td></tr><tr><td><a href="/en/docs/tasks/">Creating tasks</a></td><td>Asking the user to add a download, and managing the plug-in's own tasks</td></tr><tr><td><a href="/en/docs/report/">Reports</a></td><td>Reporting progress, files and state</td></tr><tr><td><a href="/en/docs/subtasks/">Subtasks</a></td><td>Downloading files with the built-in engines</td></tr></tbody></table></div><p class="next"><a href="/en/docs/web/">← Background pages</a><a href="/en/docs/tasks/">Creating tasks →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#integration">Integration</a></li><li><a href="#functions">Functions</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

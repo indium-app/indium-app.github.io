@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Support・Indium</title>
-<meta name="description" content="Common questions, and how to report a problem with Indium or a plug-in.">
-<meta property="og:title" content="Support・Indium">
-<meta property="og:description" content="Common questions, and how to report a problem with Indium or a plug-in.">
+<script src="/assets/language.js"></script>
+<title>Support - Indium</title>
+<meta name="description" content="Common questions about Indium, and how to report a problem.">
+<meta property="og:title" content="Support - Indium">
+<meta property="og:description" content="Common questions about Indium, and how to report a problem.">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/en/support/">
 <link rel="canonical" href="https://indium-app.github.io/en/support/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/support/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/support/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/support/">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -18,35 +22,52 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
   <nav aria-label="Site">
-    <a href="/en/support/">Support</a>
-    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" data-section="docs">Docs</a>
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
+  <a class="language" href="/support/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
 </header>
-<main class="text"><h1 id="support">Support</h1>
-<h2 id="common-questions">Common questions</h2>
-<h3 id="how-do-i-install-a-plug-in">How do I install a plug-in?</h3>
-<p>In "Plug-ins", tap "Manage", search for the plug-in and tap "Install".</p>
+<main class="text"><h1 id="support"><span id="支援"></span>Support</h1>
+<p>This page answers common questions about Indium and explains how to report a problem.</p>
+<h2 id="common-questions"><span id="常見問題"></span>Common questions</h2>
+<h3 id="how-to-install-a-plug-in"><span id="怎麼安裝插件"></span><span id="how-do-i-install-a-plug-in"></span><span id="如何安裝插件"></span>How to install a plug-in</h3>
+<p>In "Plug-ins", tap "Manage", search for the name of the plug-in and tap "Install". Plug-ins can also be installed from the web pages <a href="/en/se/">Plug-in List (SE)</a> and <a href="/en/extra/">Plug-in Store (Extra)</a> with the download icon beside each plug-in.</p>
 <p>To browse all plug-ins in the app, turn on "Show Uninstalled Plug-ins" in Settings.</p>
-<h3 id="where-are-my-downloads">Where are my downloads?</h3>
-<p>In the Files app: On My iPhone (or On My iPad) &gt; Indium (or Indium SE). You can choose a folder in there for each new download.</p>
-<h3 id="why-did-a-download-stop-when-i-left-the-app">Why did a download stop when I left the app?</h3>
-<p>Ordinary files go on in the background. These need the app to be open:</p>
-<ul><li>engines that some plug-ins bring;</li><li>files a web page makes itself;</li><li>downloads with a proxy, a browser fingerprint or without a certificate check;</li><li>BitTorrent and ed2k (Indium only).</li></ul>
-<p>On iOS 26 and later the app asks the system to go on in the background. If the system agrees, these go on too.</p>
-<p>A task that waits says "Paused · Needs the App Open" and goes on when you return. If you swipe the app away in the app switcher, iOS also stops its background downloads.</p>
-<h3 id="why-are-some-folders-gray-when-i-choose-where-to-save">Why are some folders gray when I choose where to save?</h3>
-<p>Each of them belongs to a task. Deleting that task with its files deletes the whole folder, so nothing else can be saved there.</p>
-<h3 id="a-plug-in-says-that-i-need-to-sign-in">A plug-in says that I need to sign in</h3>
-<p>Tap "Sign In" on the task or in the plug-in's settings. The site's own sign-in page opens. The task goes on by itself afterwards.</p>
-<h3 id="how-do-i-restore-purchases-in-indium-se">How do I restore purchases in Indium SE?</h3>
-<p>In Settings, tap "Simultaneous Downloads" and pick an option with a lock. "Restore Purchases" is in the window that opens.</p>
-<h2 id="report-a-problem">Report a problem</h2>
-<div class="table pairs"><table><thead><tr><th>What is wrong</th><th>Where to report it</th></tr></thead><tbody><tr><td>The app itself</td><td><a href="https://github.com/HuJK/indium-download-manager/issues">The app on GitHub</a></td></tr><tr><td>A plug-in does something it should not do</td><td><a href="https://github.com/indium-app/indium-app-website/issues">The plug-in list on GitHub</a></td></tr></tbody></table></div>
-<p>Please say which version of the app (Settings &gt; About) and of iOS you use, and how the problem can be repeated. GitHub is public. Remove passwords, keys and private links before you post.</p></main>
+<h3 id="where-downloaded-files-are"><span id="where-are-my-downloads"></span><span id="下載的檔案在哪裡"></span>Where downloaded files are</h3>
+<p>On iPhone and iPad, the files are in the Files app under On My iPhone (or On My iPad) &gt; Indium (or Indium SE). Each new download can go into a folder in there.</p>
+<h3 id="downloads-stop-after-leaving-the-app"><span id="離開-app-後下載停了"></span><span id="why-did-a-download-stop-when-i-left-the-app"></span><span id="離開-app-後下載停止"></span>Downloads stop after leaving the app</h3>
+<p>Ordinary files continue to download in the background. These downloads need the app to stay open:</p>
+<ul><li>downloads by engines that some plug-ins bring;</li><li>files that a program in a web page creates;</li><li>downloads with a proxy, a browser fingerprint or without a certificate check;</li><li>BitTorrent and ed2k.</li></ul>
+<p>On iOS 26 and later, the app asks the system for permission to continue in the background. If the system agrees, these downloads do not stop either.</p>
+<p>A waiting task shows "Paused · Needs the App Open" and continues automatically when the app is open again. If Indium is swiped away in the app switcher, iOS also stops its background downloads.</p>
+<h3 id="some-folders-are-gray-when-choosing-a-folder"><span id="選資料夾時有些是灰色的"></span><span id="why-are-some-folders-gray-when-i-choose-where-to-save"></span><span id="選擇資料夾時部分資料夾是灰色的"></span>Some folders are gray when choosing a folder</h3>
+<p>A gray folder belongs to a task. Deleting that task together with its files deletes the whole folder, so other files cannot be saved there.</p>
+<h3 id="a-plug-in-shows-sign-in-needed"><span id="插件寫著需要登入"></span><span id="a-plug-in-says-that-i-need-to-sign-in"></span><span id="插件顯示需要登入"></span>A plug-in shows "Sign-in Needed"</h3>
+<p>Tap "Sign In" on the task or in the plug-in's settings. The app opens the sign-in page of the website. The task continues automatically after the login.</p>
+<h3 id="a-plug-in-shows-delisted-or-version-revoked"><span id="插件寫著已下架或版本已撤銷"></span><span id="插件顯示已下架或版本已撤銷"></span>A plug-in shows "Delisted" or "Version revoked"</h3>
+<p>The plug-in directory has withdrawn this plug-in. The reason is shown beside it. It is also possible that the source of the plug-in was deleted. In the full edition, adding it again in "Settings &gt; Sources" restores the plug-in. Installed plug-ins can still be used, and the user decides whether to keep them. If a corrected version is available, an update is recommended.</p>
+<h3 id="indium-se-does-not-download-torrents-and-ed2k"><span id="為什麼-indium-se-不能下載種子和-ed2k"></span><span id="indium-se-不能下載種子和-ed2k"></span>Indium SE does not download torrents and ed2k</h3>
+<p>BitTorrent and ed2k are only part of the full edition. The FAQ on the <a href="/en/">home page</a> explains how the two editions differ.</p>
+<h3 id="how-to-restore-purchases-in-indium-se"><span id="how-do-i-restore-purchases-in-indium-se"></span><span id="在-indium-se-還原購買項目"></span>How to restore purchases in Indium SE</h3>
+<p>In Settings, tap "Simultaneous Downloads" and choose an option with a lock. The window that opens contains "Restore Purchases".</p>
+<h2 id="reporting-a-problem"><span id="report-a-problem"></span><span id="回報問題"></span>Reporting a problem</h2>
+<div class="table pairs"><table><thead><tr><th>What the problem is about</th><th>Where to report it</th></tr></thead><tbody><tr><td>The app itself</td><td><a href="https://github.com/HuJK/indium-download-manager/issues">The app on GitHub</a></td></tr><tr><td>A plug-in</td><td>"Source" beside the plug-in in the plug-in directory leads to the author's repository</td></tr><tr><td>A plug-in that does something it should not do</td><td><a href="https://github.com/indium-app/indium-app-website/issues">The plug-in directory on GitHub</a></td></tr></tbody></table></div>
+<p>A report should contain the version of the app ("Settings &gt; About"), the version of the system and the steps that reproduce the problem. The log of a plug-in is at the bottom of its settings page. Everything on GitHub is public. Remove passwords, keys and private links before posting.</p></main>
 <footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
   <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
 </footer>
 <script src="/assets/docs.js" defer></script>

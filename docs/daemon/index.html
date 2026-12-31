@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
 <title>守護進程・Indium</title>
-<meta name="description" content="一支程式做全部：畫面、瀏覽器、每個任務。">
+<meta name="description" content="取代 UI 和 Task 的另一種寫法，由一支程式負責整個插件。">
 <meta property="og:title" content="守護進程・Indium">
-<meta property="og:description" content="一支程式做全部：畫面、瀏覽器、每個任務。">
+<meta property="og:description" content="取代 UI 和 Task 的另一種寫法，由一支程式負責整個插件。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/daemon/">
 <link rel="canonical" href="https://indium-app.github.io/docs/daemon/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/daemon/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/daemon/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/daemon/">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -26,37 +30,39 @@
     <a href="/docs/" aria-current="page">文件</a>
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
+  <a class="language" href="/en/docs/daemon/" lang="en" hreflang="en" data-language="en">English</a>
 </header>
-<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/" aria-current=page>守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架說明</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 2 程式</p><h1 id="守護進程">守護進程</h1><p class="lead">一支程式做全部：畫面、瀏覽器、每個任務。</p>
-<div class="table"><table><thead><tr><th>你拿到</th><th>你給</th></tr></thead><tbody><tr><td><a href="/docs/ui/">UI</a> 和 <a href="/docs/engine/">Task</a> 拿到的全部</td><td>UI 和 Task 給的全部</td></tr><tr><td>啟動時，App 記著的任務</td><td></td></tr></tbody></table></div>
-<div class="table"><table><tbody><tr><td>宣告</td><td><code>type: "daemon"</code> 和 <a href="/docs/manifest/#runtime"><code>runtime</code></a></td></tr><tr><td>runtime</td><td><a href="/docs/js/"><code>js</code></a>、<a href="/docs/wasm/"><code>wasm</code></a>、<a href="/docs/linux/"><code>linux</code></a></td></tr><tr><td>可以用</td><td>全部</td></tr></tbody></table></div>
-<p>用在很多任務要共用東西時，例如一個連線、一份節點清單，或本來就是一支服務的程式。其他時候用 <a href="/docs/engine/">Task</a>。</p>
-<p>沒有分區，連結、畫面、任務都送給同一支程式：</p>
-<div class="table pairs"><table><thead><tr><th>App 呼叫</th><th>寫在</th></tr></thead><tbody><tr><td><code>onAdd</code>、<code>onStart</code>、…</td><td><a href="/docs/engine/">Task</a>，每個事件多一個 <code>task</code></td></tr><tr><td><code>onRequest</code>、<code>indium.on</code></td><td><a href="/docs/ui/">UI</a>、<a href="/docs/browser/">瀏覽器</a></td></tr><tr><td><code>onTasks</code></td><td><a href="#daemonontasks">下面</a></td></tr></tbody></table></div>
-<div class="table summary"><table><tbody><tr><td><a href="#daemonontasks"><code>daemon.onTasks()</code></a></td><td>啟動後的第一件事：App 記著的任務</td></tr><tr><td><a href="#task"><code>task()</code></a></td><td>一個任務的函式</td></tr></tbody></table></div>
-<h2 id="生命週期">生命週期</h2>
-<p>這些時候才跑，都沒有就在 30 秒後結束：</p>
-<ul><li>有任務在跑；</li><li>畫面或分頁開著；</li><li>正在回答請求，或在等使用者回答。</li></ul>
-<p>App 進背景時也會結束，有 2 秒收尾。子任務會繼續，回到前景再啟動。</p>
-<p>啟動後依序呼叫：</p>
-<ol><li><a href="#daemonontasks"><code>onTasks</code></a>；</li><li>每個要繼續的任務各一次 <a href="/docs/engine/#engineonstart"><code>onStart</code></a>。</li></ol>
-<p><a href="/docs/engine/#engineonadd"><code>onAdd</code></a> 問的也是這支程式，查到的東西可以留給 <code>onStart</code>。</p>
-<p>處理函式要很快結束，長的工作讓它在背後跑。</p>
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/" aria-current=page>守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架說明</a></li><li><a href="/docs/directory/">架設插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 2 程式</p><h1 id="daemon"><span id="守護進程"></span>守護進程</h1><p class="lead">取代 UI 和 Task 的另一種寫法，由一支程式負責整個插件。</p>
+<p>守護進程是 <a href="/docs/ui/">UI</a> 和 <a href="/docs/engine/">Task</a> 之外的另一種寫法。一般的插件由 UI 和每個任務各自執行一份程式，守護進程則由同一支程式處理畫面、瀏覽器和所有的任務。</p>
+<p>這種寫法適合多個任務需要共用資源的情況，例如共用一個連線或一份節點清單，也適合本來就以服務形式執行的程式。其他情況建議使用 Task，因為每個任務獨立執行，寫法比較簡單。</p>
+<div class="table"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>宣告</td><td><code>type: "daemon"</code> 和 <a href="/docs/manifest/#runtime"><code>runtime</code></a></td></tr><tr><td>runtime</td><td><a href="/docs/js/"><code>js</code></a>、<a href="/docs/wasm/"><code>wasm</code></a>、<a href="/docs/linux/"><code>linux</code></a></td></tr><tr><td>可用的功能</td><td>所有功能</td></tr></tbody></table></div>
+<p>守護進程會收到 UI 和 Task 收到的所有呼叫，另外在啟動時收到 App 記錄的任務清單：</p>
+<div class="table pairs"><table><thead><tr><th>App 呼叫的函式</th><th>說明的位置</th></tr></thead><tbody><tr><td><code>onAdd</code>、<code>onStart</code> 等</td><td><a href="/docs/engine/">Task</a>。每個事件多一個 <code>task</code> 屬性</td></tr><tr><td><code>onRequest</code>、<code>indium.on</code></td><td><a href="/docs/ui/">UI</a>、<a href="/docs/browser/">瀏覽器</a></td></tr><tr><td><code>onTasks</code></td><td><a href="#daemonontasks">本頁</a></td></tr></tbody></table></div>
+<div class="table summary"><table><tbody><tr><td><a href="#daemonontasks"><code>daemon.onTasks()</code></a></td><td>註冊接收任務清單的函式</td></tr><tr><td><a href="#task"><code>task()</code></a></td><td>取得一個任務專用的函式</td></tr></tbody></table></div>
+<h2 id="life-cycle"><span id="生命週期"></span>生命週期</h2>
+<p>守護進程只在需要時執行。以下的條件都不成立時，程式會在 30 秒後結束：</p>
+<ul><li>有任務正在執行；</li><li>插件的頁面或瀏覽器的分頁開著；</li><li>正在處理請求，或正在等待使用者回答。</li></ul>
+<p>App 進入背景時，守護進程也會結束，並有 2 秒的時間收尾。子任務會繼續下載，App 回到前景後再啟動守護進程。</p>
+<p>程式啟動後，App 依序呼叫以下的函式：</p>
+<ol><li><a href="#daemonontasks"><code>onTasks</code></a>。</li><li>對每個要繼續的任務各呼叫一次 <a href="/docs/engine/#engineonstart"><code>onStart</code></a>。</li></ol>
+<p><a href="/docs/engine/#engineonadd"><code>onAdd</code></a> 也由同一支程式處理，因此解析時取得的資料可以留給 <code>onStart</code> 使用。</p>
+<p>處理函式應該盡快結束。需要較長時間的工作，應該在函式結束後繼續在背景執行。</p>
 <h2 id="daemonontasks"><code>daemon.onTasks()</code></h2>
 <pre class="signature"><code class="language-ts">indium.daemon.onTasks(fn: (tasks: { task, title, state, descriptor, saved }[]) =&gt; void): void
 </code></pre>
-<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>daemon.tasks</code></p>
-<p>啟動後的第一件事：App 記著的任務。<code>task</code> 是任務的 id。</p>
+<p class="call"><a href="/docs/runtime/#functions-the-program-calls">介面</a> <code>daemon.tasks</code></p>
+<p>註冊接收任務清單的函式。這是程式啟動後第一個被呼叫的函式，內容是 App 記錄的所有任務。<code>task</code> 是任務的 id。</p>
 <h2 id="task"><code>task()</code></h2>
 <pre class="signature"><code class="language-ts">indium.task(id: string): TaskScope
 </code></pre>
-<p>一個任務的函式。WASM 和 Linux 沒有它，直接把 <code>task</code> 當參數。</p>
-<div class="table pairs"><table><thead><tr><th>屬性</th><th></th></tr></thead><tbody><tr><td><code>id</code></td><td></td></tr><tr><td><code>stages()</code>、<code>progress()</code>、<code>fields()</code>、<code>files()</code>、<code>state()</code>、<code>save()</code>、<code>setFileName()</code></td><td><a href="/docs/report/">回報</a></td></tr><tr><td><code>create()</code></td><td><a href="/docs/subtasks/">子任務</a></td></tr><tr><td><code>ffmpeg()</code>、<code>ffprobe()</code></td><td><a href="/docs/media/">FFmpeg</a></td></tr><tr><td><code>web</code>、<code>prompt</code></td><td><a href="/docs/web/">背景網頁</a>、<a href="/docs/prompt/">提問</a></td></tr><tr><td><code>fs</code></td><td>任務的<a href="/docs/files/">資料夾</a></td></tr><tr><td><code>fetch()</code>、<code>net</code></td><td>照任務的防火牆<a href="/docs/network/">連線</a></td></tr></tbody></table></div>
-<h2 id="任務的防火牆">任務的防火牆</h2>
-<p>一支程式服務全部的任務，App 分不出哪條連線是誰的，所以由程式遵守：</p>
-<ul><li><code>runtime.parameters</code> 一定要有 <code>firewall</code>，沒有就不能安裝。</li><li><code>indium.task(id)</code> 的 <code>fetch</code>、<code>net</code>、<code>create</code>、<code>ffmpeg</code> 自動照任務的規則。</li><li>直接用 <code>fetch</code>、<code>indium.net</code> 只照插件的規則，留給不屬於任何任務的連線。</li></ul>
-<p>規則在 <a href="/docs/types/#taskdescriptor"><code>start.descriptor.firewall</code></a>。上架審查會看這一點。</p>
-<h2 id="範例">範例</h2>
+<p>取得一個任務專用的函式。Task 裡直接呼叫的函式，在守護進程裡要透過這個物件呼叫，讓 App 知道對象是哪個任務。WASM 和 Linux 沒有這個函式，而是把 <code>task</code> 當成參數傳入。</p>
+<div class="table pairs"><table><thead><tr><th>屬性</th><th>說明</th></tr></thead><tbody><tr><td><code>id</code></td><td>任務的 id</td></tr><tr><td><code>stages()</code>、<code>progress()</code>、<code>fields()</code>、<code>files()</code>、<code>state()</code>、<code>save()</code>、<code>setFileName()</code></td><td><a href="/docs/report/">回報</a></td></tr><tr><td><code>create()</code></td><td>建立<a href="/docs/subtasks/">子任務</a></td></tr><tr><td><code>ffmpeg()</code>、<code>ffprobe()</code></td><td><a href="/docs/media/">FFmpeg</a></td></tr><tr><td><code>web</code>、<code>prompt</code></td><td><a href="/docs/web/">背景網頁</a>和<a href="/docs/prompt/">提問</a></td></tr><tr><td><code>fs</code></td><td>任務的<a href="/docs/files/">資料夾</a></td></tr><tr><td><code>fetch()</code>、<code>net</code></td><td>依照任務的防火牆規則<a href="/docs/network/">連線</a></td></tr></tbody></table></div>
+<h2 id="firewall-of-a-task"><span id="任務的防火牆"></span>任務的防火牆</h2>
+<p>使用者可以替每個任務設定防火牆規則。守護進程用一支程式服務所有的任務，App 無法判斷一條連線屬於哪個任務，所以任務的規則必須由程式自己遵守：</p>
+<ul><li><code>runtime.parameters</code> 必須包含 <code>firewall</code>，否則插件不能安裝。</li><li><code>indium.task(id)</code> 的 <code>fetch</code>、<code>net</code>、<code>create</code>、<code>ffmpeg</code> 會自動套用該任務的規則。</li><li>直接使用的 <code>fetch</code> 和 <code>indium.net</code> 只套用插件的規則，應該只用在不屬於任何任務的連線。</li></ul>
+<p>任務的規則在 <a href="/docs/types/#taskdescriptor"><code>start.descriptor.firewall</code></a>。上架審查時會檢查插件是否遵守。</p>
+<h2 id="example"><span id="範例"></span>範例</h2>
+<p>以下的插件把使用者加入的每個連結放進同一個資料夾任務，使用者只需要確認一次。</p>
 <figure><figcaption>inbox/plugin.json</figcaption><pre><code class="language-json">{
   "id": "inbox",
   "name": "Inbox",
@@ -156,7 +162,7 @@ indium.operation.onRequest(async (req) =&gt; {
   };
 &lt;/script&gt;
 &lt;/html&gt;
-</code></pre></figure><p class="next"><a href="/docs/engine/">← Task</a><a href="/docs/scripts/">網頁腳本 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#生命週期">生命週期</a></li><li><a href="#daemonontasks">daemon.onTasks()</a></li><li><a href="#task">task()</a></li><li><a href="#任務的防火牆">任務的防火牆</a></li><li><a href="#範例">範例</a></li></ul></aside></div>
+</code></pre></figure><p class="next"><a href="/docs/engine/">← Task</a><a href="/docs/scripts/">網頁腳本 →</a></p></main><aside class="toc"><h2>本頁內容</h2><ul><li><a href="#life-cycle">生命週期</a></li><li><a href="#daemonontasks">daemon.onTasks()</a></li><li><a href="#task">task()</a></li><li><a href="#firewall-of-a-task">任務的防火牆</a></li><li><a href="#example">範例</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

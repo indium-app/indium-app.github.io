@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Files - Indium</title>
+<meta name="description" content="The folder of a task, the own folder of a daemon, and files and folders that the user chose.">
+<meta property="og:title" content="Files - Indium">
+<meta property="og:description" content="The folder of a task, the own folder of a daemon, and files and folders that the user chose.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/files/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/files/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/files/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/files/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/files/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/files/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/" aria-current=page>Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 3 App</p><h1 id="files"><span id="檔案"></span>Files</h1><p class="lead">The folder of a task, the own folder of a daemon, and files and folders that the user chose.</p>
+<p>Programs can access files in three places:</p>
+<ul><li><strong>The folder of the task</strong> contains the files that this task downloads. The user sees them after the program has <a href="/en/docs/report/#files">reported</a> them.</li><li><strong>The own folder</strong> only exists for daemons. It is for files that do not belong to a task, and its content is kept after the program ends.</li><li><strong><a href="#pickedfile">Files</a> and <a href="#folder">folders</a> that the user chose</strong> can only be accessed after the user has chosen them. For folders, the user can also grant write access.</li></ul>
+<p>Programs cannot access any other files on the device.</p>
+<h2 id="integration"><span id="怎麼接"></span><span id="串接方式"></span>Integration</h2>
+<div class="table"><table><thead><tr><th>Runtime</th><th>Folder of the task</th><th>Own folder</th><th>Files and folders that the user chose</th></tr></thead><tbody><tr><td><a href="/en/docs/js/">JS</a></td><td><a href="#indiumfs"><code>indium.fs</code></a>, in a daemon <a href="/en/docs/daemon/#task"><code>indium.task(id).fs</code></a></td><td><code>indium.fs</code></td><td><a href="#pickedfile"><code>PickedFile</code></a>, <a href="#folder"><code>Folder</code></a>, or mounted with <a href="#fsmount"><code>fs.mount()</code></a></td></tr><tr><td><a href="/en/docs/wasm/#files">WASM</a></td><td><code>/task</code>, in a daemon <code>/tasks/&lt;task id&gt;</code></td><td><code>/data</code></td><td>Mounted at <code>/mnt/&lt;id&gt;</code> with <code>files.mount</code></td></tr><tr><td><a href="/en/docs/linux/#files">Linux</a></td><td><code>/indium/tasks/&lt;task id&gt;</code></td><td><code>/indium/data</code></td><td>Mounted with <a href="/en/docs/linux/#mounting"><code>mount -t indium</code></a></td></tr></tbody></table></div>
+<h2 id="indiumfs"><code>indium.fs</code></h2>
+<p><code>indium.fs</code> contains the functions with which JavaScript accesses folders. All of them are synchronous. Paths begin at the folder, and a path that leads out of it throws a <code>TypeError</code>. Writing a file creates the folders on the way to it.</p>
+<p><a href="#file-names">File names</a> are exactly the same in the app and on the disk. A name that the disk does not support throws a <code>TypeError</code>. The app does not change names by itself.</p>
+<div class="table summary"><table><tbody><tr><td><a href="#fsreadtext"><code>fs.readText()</code></a></td><td>Reads a whole file as text</td></tr><tr><td><a href="#fswritetext"><code>fs.writeText()</code></a></td><td>Writes text to a file and replaces its content</td></tr><tr><td><a href="#fsappendtext"><code>fs.appendText()</code></a></td><td>Adds text at the end of a file</td></tr><tr><td><a href="#fsreadbase64"><code>fs.readBase64()</code></a></td><td>Reads binary content and returns it as base64</td></tr><tr><td><a href="#fswritebase64"><code>fs.writeBase64()</code></a></td><td>Writes binary content, given as base64, to a file and replaces its content</td></tr><tr><td><a href="#fsappendbase64"><code>fs.appendBase64()</code></a></td><td>Adds binary content, given as base64, at the end of a file</td></tr><tr><td><a href="#fssize"><code>fs.size()</code></a></td><td>Returns the size of a file in bytes, or <code>null</code> if the file does not exist</td></tr><tr><td><a href="#fsexists"><code>fs.exists()</code></a></td><td>Checks whether a file or folder exists</td></tr><tr><td><a href="#fslist"><code>fs.list()</code></a></td><td>Lists all files, including those in subfolders</td></tr><tr><td><a href="#fsmove"><code>fs.move()</code></a></td><td>Moves or renames a file</td></tr><tr><td><a href="#fsremove"><code>fs.remove()</code></a></td><td>Deletes a file or folder</td></tr><tr><td><a href="#fsmount"><code>fs.mount()</code></a></td><td>Mounts a <a href="#pickedfile">file</a> or <a href="#folder">folder</a> that the user chose, so that the other functions of <code>indium.fs</code> can access it</td></tr><tr><td><a href="#fsunmount"><code>fs.unmount()</code></a></td><td>Unmounts a file or folder early</td></tr><tr><td><a href="#fsinfo"><code>fs.info()</code></a></td><td>Returns what the disk with the folder supports, for example which file names</td></tr><tr><td><a href="#pickedfile"><code>PickedFile</code></a></td><td>A file that the user chose</td></tr><tr><td><a href="#folder"><code>Folder</code></a></td><td>A folder that the user chose, returned by <a href="/en/docs/prompt/#promptfolder"><code>prompt.folder()</code></a></td></tr></tbody></table></div>
+<h2 id="fsreadtext"><code>fs.readText()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.readText(path: string): string | null
+</code></pre>
+<p>Reads a whole file as text. The result is <code>null</code> if the file does not exist.</p>
+<h2 id="fswritetext"><code>fs.writeText()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.writeText(path: string, text: string): void
+</code></pre>
+<p>Writes text to a file and replaces its content.</p>
+<h2 id="fsappendtext"><code>fs.appendText()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.appendText(path: string, text: string): void
+</code></pre>
+<p>Adds text at the end of a file.</p>
+<h2 id="fsreadbase64"><code>fs.readBase64()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.readBase64(path: string, offset?: number, length?: number): string | null
+</code></pre>
+<p>Reads binary content and returns it as base64. Without <code>offset</code>, the whole file is read. With <code>offset</code>, <code>length</code> is required, and up to 16 MB can be read at a time. The result is <code>null</code> if the file does not exist.</p>
+<h2 id="fswritebase64"><code>fs.writeBase64()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.writeBase64(path: string, base64: string): void
+</code></pre>
+<p>Writes binary content, given as base64, to a file and replaces its content.</p>
+<h2 id="fsappendbase64"><code>fs.appendBase64()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.appendBase64(path: string, base64: string): void
+</code></pre>
+<p>Adds binary content, given as base64, at the end of a file.</p>
+<h2 id="fssize"><code>fs.size()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.size(path: string): number | null
+</code></pre>
+<p>Returns the size of a file in bytes, or <code>null</code> if the file does not exist.</p>
+<h2 id="fsexists"><code>fs.exists()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.exists(path: string): boolean
+</code></pre>
+<p>Checks whether a file or folder exists.</p>
+<h2 id="fslist"><code>fs.list()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.list(path?: string): string[]
+</code></pre>
+<p>Lists all files, including those in subfolders. With <code>path</code>, it only lists the content of that folder.</p>
+<h2 id="fsmove"><code>fs.move()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.move(from: string, to: string): void
+</code></pre>
+<p>Moves or renames a file. It replaces a target that already exists.</p>
+<h2 id="fsremove"><code>fs.remove()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.remove(path: string): void
+</code></pre>
+<p>Deletes a file or folder. It is not an error if the target does not exist.</p>
+<h2 id="fsmount"><code>fs.mount()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.mount(handle: PickedFile | Folder): Promise&lt;string&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>files.mount</code></p>
+<p>Mounts a <a href="#pickedfile">file</a> or <a href="#folder">folder</a> that the user chose, so that the other functions of <code>indium.fs</code> can access it. The result is the path, for example <code>/mnt/f_1a2b3c4d/video.zip</code>.</p>
+<ul><li>A file can only be read. For a folder, <code>writable</code> states whether it can be written. Writing to a read-only folder throws a <code>NotAllowedError</code>.</li><li>In a folder of the user, <code>remove()</code> only deletes files and empty folders, and <code>move()</code> does not replace a folder that has content. Both throw an <code>InvalidModificationError</code> in such a case.</li><li>Everything is unmounted when the program ends.</li></ul>
+<pre><code class="language-js">const folder = await indium.prompt.folder({ title: 'Where are the subtitles?' });
+const at = await indium.fs.mount(folder);
+for (const path of indium.fs.list(at)) indium.log(path, indium.fs.size(path));
+</code></pre>
+<h2 id="fsunmount"><code>fs.unmount()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.unmount(handle: PickedFile | Folder): Promise&lt;void&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>files.unmount</code></p>
+<p>Unmounts a file or folder early. The handle itself can still be used.</p>
+<h2 id="fsinfo"><code>fs.info()</code></h2>
+<pre class="signature"><code class="language-ts">indium.fs.info(): {
+  type: string
+  mode: 'direct'
+  caseSensitive: boolean
+  normalized: boolean
+  names: 'utf8'
+  forbidden: string
+  reserved: boolean
+  maxName: number
+  maxFile?: number
+  sparse: boolean
+  permissions: boolean
+}
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>files.info</code></p>
+<p>Returns what the disk with the folder supports, for example which file names. The user can keep downloads on an external drive, so the result can differ from task to task.</p>
+<div class="table"><table><thead><tr><th>Property</th><th>Description</th></tr></thead><tbody><tr><td><code>type</code></td><td>The name of the file system, for example <code>apfs</code> or <code>exfat</code>. Only meant to be shown</td></tr><tr><td><code>mode</code></td><td>How file names are treated. With <code>direct</code>, names are the same in the app and on the disk, and names that the disk does not support are refused</td></tr><tr><td><code>caseSensitive</code></td><td>Whether upper and lower case differ, so that <code>A</code> and <code>a</code> are two files</td></tr><tr><td><code>normalized</code></td><td>Characters with accents can be encoded in two ways. If <code>true</code>, both count as the same name</td></tr><tr><td><code>names</code></td><td>The encoding of names. <code>utf8</code> means that they must be UTF-8</td></tr><tr><td><code>forbidden</code></td><td>The characters that names cannot contain, besides <code>/</code></td></tr><tr><td><code>reserved</code></td><td>If <code>true</code>, names cannot end with <code>.</code> or a space and cannot be device names of Windows such as <code>CON</code> and <code>NUL</code></td></tr><tr><td><code>maxName</code></td><td>The greatest length of a name in UTF-16 code units</td></tr><tr><td><code>maxFile</code></td><td>The greatest size of a file in bytes. Without this property there is no limit</td></tr><tr><td><code>sparse</code></td><td>Whether parts of a file that were not written take no space</td></tr><tr><td><code>permissions</code></td><td>Whether file permissions can be stored</td></tr></tbody></table></div>
+<h2 id="pickedfile"><code>PickedFile</code></h2>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>file.read</code>, <code>file.save</code></p>
+<p>A file that the user chose. It is a <a href="/en/docs/types/#handle">handle</a>. The app makes a copy of the file and keeps it until the task has finished or is deleted. The plug-in must declare <code>file</code> in its <a href="/en/docs/manifest/#parameters"><code>parameters</code></a>.</p>
+<p>In JavaScript, it is the <a href="https://developer.mozilla.org/docs/Web/API/File"><code>File</code></a> object of browsers. <code>slice()</code>, <code>stream()</code> and <code>text()</code> are available, and it can be put into <code>FormData</code>. The content is only read when it is needed. For large files, use <code>slice()</code>, <code>stream()</code> or <a href="#fsmount">mounting</a>.</p>
+<dl><dt><code>kind</code>, <code>id</code> <span class="type"><code>string</code></span></dt><dd>The kind and the identifier. <code>kind</code> is <code>file</code></dd><dt><code>name</code> <span class="type"><code>string</code></span></dt><dd>The file name</dd><dt><code>size</code> <span class="type"><code>number</code></span></dt><dd>The size in bytes</dd><dt><code>type</code> <span class="type"><code>string | null</code></span></dt><dd>The MIME type</dd><dt><code>gone</code> <span class="type"><code>string | null</code></span></dt><dd>The reason why the file is not available, see <a href="/en/docs/types/#handle">handle</a></dd><dt><code>read(offset, length)</code> <span class="type"><code>(number, number) =&gt; Promise&lt;Uint8Array&gt;</code></span></dt><dd>Reads a part, up to 16 MB at a time. The result is shorter near the end and empty beyond it</dd><dt><code>save(path)</code> <span class="type"><code>(string) =&gt; Promise&lt;void&gt;</code></span></dt><dd>Copies the file into the task's folder. Not available in <a href="/en/docs/engine/#engineonadd"><code>onAdd</code></a></dd></dl>
+<pre><code class="language-js">indium.engine.onAdd(async ({ file }) =&gt; {
+  const text = await file.text();
+  return { name: file.name, files: text.split('\n').filter(Boolean) };
+});
+</code></pre>
+<h2 id="folder"><code>Folder</code></h2>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>folder.info</code>, <code>folder.list</code>, <code>folder.read</code>, <code>folder.write</code>, <code>folder.make</code>, <code>folder.move</code>, <code>folder.remove</code></p>
+<p>A folder that the user chose, returned by <a href="/en/docs/prompt/#promptfolder"><code>prompt.folder()</code></a>. It is the folder itself and not a copy, so changes directly affect the user's files. Paths begin at this folder.</p>
+<dl><dt><code>kind</code>, <code>id</code> <span class="type"><code>string</code></span></dt><dd>The kind and the identifier. <code>kind</code> is <code>folder</code></dd><dt><code>name</code> <span class="type"><code>string</code></span></dt><dd>A name to show, for example <code>T7 › Movies</code></dd><dt><code>writable</code> <span class="type"><code>boolean</code></span></dt><dd>Whether the folder can be written</dd></dl>
+<div class="table"><table><thead><tr><th>Function</th><th>Returns</th><th>Description</th></tr></thead><tbody><tr><td><code>info()</code></td><td><code>Promise&lt;object&gt;</code></td><td>Returns what the disk supports, as <a href="#fsinfo"><code>indium.fs.info()</code></a> does</td></tr><tr><td><code>list(path?)</code></td><td><code>Promise&lt;{ name, folder, size?, modified? }[]&gt;</code></td><td>Lists the content of one folder without that of its subfolders. <code>modified</code> is the time of the last change in seconds since 1970</td></tr><tr><td><code>read(path, offset, length)</code></td><td><code>Promise&lt;Uint8Array&gt;</code></td><td>Reads a part, up to 16 MB at a time. The result is shorter near the end and empty beyond it</td></tr><tr><td><code>write(path, data, { offset? }?)</code></td><td><code>Promise&lt;void&gt;</code></td><td>Writes content and creates the folders on the way to it. Without <code>offset</code>, the whole file is replaced</td></tr><tr><td><code>make(path)</code></td><td><code>Promise&lt;void&gt;</code></td><td>Creates a folder</td></tr><tr><td><code>move(from, to)</code></td><td><code>Promise&lt;void&gt;</code></td><td>Moves or renames. A target that is a file is replaced</td></tr><tr><td><code>remove(path)</code></td><td><code>Promise&lt;void&gt;</code></td><td>Deletes a file or an empty folder</td></tr></tbody></table></div>
+<p>These functions can throw the following errors:</p>
+<div class="table pairs"><table><thead><tr><th>Error</th><th>Reason</th></tr></thead><tbody><tr><td><code>NotFoundError</code></td><td>The file or folder does not exist</td></tr><tr><td><code>NotAllowedError</code></td><td>The folder is read-only</td></tr><tr><td><code>InvalidModificationError</code></td><td>The folder is not empty</td></tr><tr><td><code>TypeError</code></td><td>The path leads out of the folder, the target is a link, or the disk does not support the name</td></tr><tr><td><code>InvalidStateError</code></td><td>The drive is not connected, or the user has taken back access</td></tr></tbody></table></div>
+<h2 id="file-names"><span id="檔名"></span>File names</h2>
+<p>Each kind of disk supports different file names:</p>
+<div class="table"><table><thead><tr><th>Disk</th><th>Characters that cannot be used</th><th>Other limits</th></tr></thead><tbody><tr><td>Internal storage of iPhone and iPad</td><td><code>:</code></td><td>Upper and lower case do not differ</td></tr><tr><td>External drives with exFAT or FAT</td><td><code>"</code>, <code>*</code>, <code>:</code>, <code>&lt;</code>, <code>&gt;</code>, <code>?</code>, <code>|</code>, <code>\</code></td><td>Upper and lower case do not differ, and the limits of <code>reserved</code> apply. On FAT32, a file can be up to 4 GB</td></tr></tbody></table></div>
+<p>When a name comes from a web page or from the user, a program should first replace the characters that cannot be used according to <code>info()</code>, and then use the changed name for writing and for <a href="/en/docs/report/#files">reports</a>.</p><p class="next"><a href="/en/docs/network/">← Network</a><a href="/en/docs/media/">Acceleration →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#integration">Integration</a></li><li><a href="#indiumfs">indium.fs</a></li><li><a href="#fsreadtext">fs.readText()</a></li><li><a href="#fswritetext">fs.writeText()</a></li><li><a href="#fsappendtext">fs.appendText()</a></li><li><a href="#fsreadbase64">fs.readBase64()</a></li><li><a href="#fswritebase64">fs.writeBase64()</a></li><li><a href="#fsappendbase64">fs.appendBase64()</a></li><li><a href="#fssize">fs.size()</a></li><li><a href="#fsexists">fs.exists()</a></li><li><a href="#fslist">fs.list()</a></li><li><a href="#fsmove">fs.move()</a></li><li><a href="#fsremove">fs.remove()</a></li><li><a href="#fsmount">fs.mount()</a></li><li><a href="#fsunmount">fs.unmount()</a></li><li><a href="#fsinfo">fs.info()</a></li><li><a href="#pickedfile">PickedFile</a></li><li><a href="#folder">Folder</a></li><li><a href="#file-names">File names</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

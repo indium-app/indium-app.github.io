@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>plugin.json - Indium</title>
+<meta name="description" content="The declaration of a plug-in, at the top level of its folder.">
+<meta property="og:title" content="plugin.json - Indium">
+<meta property="og:description" content="The declaration of a plug-in, at the top level of its folder.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/manifest/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/manifest/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/manifest/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/manifest/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/manifest/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/manifest/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/" aria-current=page><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 1 Declaration</p><h1 id="pluginjson"><code>plugin.json</code></h1><p class="lead">The declaration of a plug-in, at the top level of its folder.</p>
+<p><code>plugin.json</code> is the declaration of a plug-in. From this file alone the app knows what the plug-in is called, when to call it, which pages to show and what it may do. The app does not have to run the plug-in's programs for that.</p>
+<p>The declaration covers these areas:</p>
+<ul><li><a href="#accepts">Links the plug-in handles</a> and <a href="#parameters">what a task accepts</a>: the app calls the plug-in when the user pastes a matching link.</li><li><a href="#operation">Pages and a browser</a>: the app shows them.</li><li><a href="/en/docs/settings/">Setting fields and websites that need a login</a>: the app creates the forms and the sign-in window.</li><li><a href="/en/docs/permissions/">Permissions</a>: they decide which functions the programs can use.</li><li><a href="#type">File names of the programs</a>: the app <a href="/en/docs/runtime/#start">starts</a> the programs accordingly.</li></ul>
+<pre><code class="language-json">{
+  "id": "photos",
+  "name": "Photo Albums",
+  "version": "1.0.0",
+  "apiVersion": "1.0.0",
+  "type": "task",
+  "operation": {
+    "entry": "ui.js",
+    "pages": [ { "id": "main", "title": "Albums", "entry": "ui/index.html" } ],
+    "permissions": { "tasks": true }
+  },
+  "engine": {
+    "entry": "engine.js",
+    "accepts": { "urls": ["*://photos.example/album/*"] },
+    "permissions": { "network": ["photos.example"] }
+  },
+  "settings": [ { "name": "quality", "title": "Quality", "type": "string" } ]
+}
+</code></pre>
+<p>Programs are declared in three sections: <code>operation</code> is the UI, <code>engine</code> is the task, and <code>runtime</code> is the daemon. A plug-in only contains the sections that it uses.</p>
+<p>The app ignores fields that it does not know. A plug-in cannot be installed if a field has the wrong type.</p>
+<h2 id="fields"><span id="欄位"></span>Fields</h2>
+<p>These are the fields at the top level.</p>
+<dl><dt><code>id</code> <span class="type"><code>string</code></span></dt><dd>Required. The identifier of the plug-in: 1–64 lowercase letters, digits, <code>.</code>, <code>_</code> or <code>-</code>, beginning with a letter or digit. It cannot change after the plug-in was published</dd><dt><code>name</code> <span class="type"><code>string</code></span></dt><dd>Required. The name of the plug-in</dd><dt><code>version</code> <span class="type"><code>string</code></span></dt><dd>Required. The version of the plug-in: numbers separated by dots, for example <code>1.2.0</code></dd><dt><code>apiVersion</code> <span class="type"><code>string</code>, <code>{ "min", "max" }</code></span></dt><dd>The <a href="/en/docs/runtime/#api-version">API versions</a> that the plug-in supports. The default is <code>"1.0.0"</code></dd><dt><code>type</code> <span class="type"><code>string</code></span></dt><dd>The <a href="#type">type</a> of the plug-in: <code>task</code> (default), <code>daemon</code> or <code>script</code></dd><dt><code>operation</code> <span class="type"><a href="#operation"><code>Operation</code></a></span></dt><dd>The declaration of the UI</dd><dt><code>engine</code> <span class="type"><a href="#engine"><code>Engine</code></a></span></dt><dd>The declaration of the task</dd><dt><code>runtime</code> <span class="type"><a href="#runtime"><code>Runtime</code></a></span></dt><dd>The declaration of the daemon</dd><dt><code>settings</code>, <code>taskOptions</code>, <code>taskInfo</code> <span class="type"><a href="/en/docs/settings/#field"><code>Field[]</code></a></span></dt><dd><a href="/en/docs/settings/">Fields of the settings and of tasks</a></dd><dt><code>accounts</code> <span class="type"><a href="/en/docs/settings/#accounts"><code>Account[]</code></a></span></dt><dd>Websites that need a login</dd><dt><code>author</code>, <code>summary</code>, <code>description</code> <span class="type"><code>string</code></span></dt><dd>The author, a summary of one line, and the detailed description in the plug-in directory</dd><dt><code>homepage</code> <span class="type"><code>string</code></span></dt><dd>The website of the plug-in, an https address</dd><dt><code>icon</code> <span class="type"><code>string</code></span></dt><dd>The icon of the plug-in, given as a file name in the folder. The picture should be square, in PNG, JPEG, GIF, WebP or ICO format. It is shown at 40×40 points, so it is only sharp with sides of 120 pixels or more. Icons over 256 KB do not appear in the plug-in directory</dd><dt><code>minAppVersion</code> <span class="type"><code>string</code></span></dt><dd>The lowest app version that the plug-in needs. The plug-in directory checks it</dd><dt><code>language</code>, <code>defaultLanguage</code> <span class="type"><code>string</code></span></dt><dd>The language of the declaration and the default language, see <a href="/en/docs/locales/">Translations</a></dd><dt><code>compat</code> <span class="type"><code>string</code></span></dt><dd>A <a href="/en/docs/compat/">compatible format</a>: <code>gopeed@2</code> or <code>userscript@1</code></dd></dl>
+<h2 id="type"><code>type</code></h2>
+<p>The type decides which sections a plug-in has and which runtimes it can use.</p>
+<div class="table"><table><thead><tr><th>Value</th><th>Sections</th><th>Available runtimes</th></tr></thead><tbody><tr><td><code>task</code></td><td><code>operation</code> and <code>engine</code>; one of them is enough</td><td><code>js</code> for the UI, <code>js</code> or <code>wasm</code> for the task</td></tr><tr><td><code>daemon</code></td><td><code>runtime</code></td><td><code>js</code>, <code>wasm</code> or <code>linux</code></td></tr><tr><td><code>script</code></td><td><code>operation.scripts</code>. Such a plug-in is <a href="/en/docs/scripts/#attached-scripts">attached to the browsers of other plug-ins</a></td><td>Runs in web pages</td></tr></tbody></table></div>
+<h2 id="accepts"><code>accepts</code></h2>
+<p><code>accepts</code> states which links the plug-in handles. It belongs to <a href="#engine"><code>engine</code></a> or <a href="#runtime"><code>runtime</code></a>. When the user pastes a matching link, the app calls the plug-in's <a href="/en/docs/engine/#engineonadd"><code>onAdd</code></a>.</p>
+<dl><dt><code>urls</code> <span class="type"><code>string[]</code></span></dt><dd><a href="#url-patterns">URL patterns</a></dd><dt><code>extensions</code> <span class="type"><code>string[]</code></span></dt><dd>File extensions in the path of the URL, for example <code>torrent</code></dd><dt><code>schemes</code> <span class="type"><code>string[]</code></span></dt><dd>Custom schemes, for example <code>ipfs</code></dd></dl>
+<p>If several plug-ins match a link, the app prefers those that match with <code>urls</code>, then <code>extensions</code>, then <code>schemes</code>. Among equal matches, built-in plug-ins come first. The others are ordered by the name of their source and the name of their folder.</p>
+<pre><code class="language-json">"engine": {
+  "accepts": {
+    "urls": ["*://photos.example/album/*"],
+    "extensions": ["torrent"],
+    "schemes": ["ipfs"]
+  }
+}
+</code></pre>
+<h3 id="url-patterns"><span id="網址的樣式"></span>URL patterns</h3>
+<p>The format of a URL pattern is <code>&lt;scheme&gt;://&lt;host&gt;&lt;path&gt;</code>.</p>
+<ul><li><code>*</code> as the scheme stands for http and https.</li><li><code>*.photos.example</code> as the host includes <code>photos.example</code> itself. <code>*</code> stands for all hosts.</li><li><code>*</code> in the path stands for any text. The app only compares the path and ignores everything after <code>?</code>.</li></ul>
+<h2 id="parameters"><code>parameters</code></h2>
+<p><code>parameters</code> states what a task accepts. It belongs to <a href="#engine"><code>engine</code></a> or <a href="#runtime"><code>runtime</code></a>.</p>
+<p>A task has exactly one kind of source: one or more URLs, one file, or one tab.</p>
+<div class="table pairs"><table><thead><tr><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>"url"</code></td><td>One URL</td></tr><tr><td><code>"url[]"</code></td><td>Several URLs are possible. When the user pastes several lines, they can be merged into one task</td></tr><tr><td><code>"method"</code>, <code>"headers"</code>, <code>"cookie"</code>, <code>"body"</code></td><td>The other parts of an HTTP request</td></tr><tr><td><code>"proxy"</code>, <code>"fingerprint"</code>, <code>"skipVerify"</code></td><td>Proxy, browser fingerprint and skipping the certificate check. If they are not listed, requests that use them are not passed to this plug-in</td></tr><tr><td><code>{ "file": string[] }</code></td><td><a href="/en/docs/files/#pickedfile">A file that the user chose</a>. The array contains file extensions without the dot</td></tr><tr><td><code>"webview"</code></td><td>A <a href="/en/docs/types/#tabs">tab transferred</a> from the browser</td></tr><tr><td><code>"firewall"</code></td><td>The <a href="/en/docs/daemon/#firewall-of-a-task">firewall rules of the task</a>. A daemon must list it</td></tr></tbody></table></div>
+<ul><li>The default is <code>["url", "method", "headers", "cookie", "body"]</code>.</li><li>What is not listed does not appear in the New Download window and is not passed to the program.</li><li>With only <code>file</code> or <code>webview</code>, the plug-in does not accept URLs.</li><li>A plug-in with any other name in this list cannot be installed.</li></ul>
+<pre><code class="language-json">"engine": {
+  "entry": "engine.js",
+  "parameters": ["url[]", "headers", "cookie", { "file": ["linklist"] }]
+}
+</code></pre>
+<h2 id="handles"><code>handles</code></h2>
+<p><code>handles</code> states what the user can still do with a task while it downloads. It belongs to <a href="#engine"><code>engine</code></a> or <a href="#runtime"><code>runtime</code></a>. The program receives these actions through <a href="/en/docs/engine/#engineonupdate"><code>onUpdate</code></a>.</p>
+<div class="table"><table><thead><tr><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>"leaveOut"</code></td><td>Leave out some of the files</td></tr><tr><td><code>"rename"</code></td><td>Rename files</td></tr><tr><td><code>"again"</code></td><td>Download some of the files again</td></tr><tr><td><code>"remove"</code></td><td>The program receives <a href="/en/docs/engine/#engineonstop"><code>onStop</code></a> even if the deleted task was not running</td></tr></tbody></table></div>
+<p>Finished files can be deleted and renamed without a declaration.</p>
+<h2 id="operation"><code>operation</code></h2>
+<p><code>operation</code> is the declaration of the <a href="/en/docs/ui/">UI</a>: the plug-in's pages, its browser and the program behind them.</p>
+<dl><dt><code>env</code> <span class="type"><code>'js' | 'web'</code></span></dt><dd>The runtime of the UI, <code>js</code> by default. <code>web</code> means that there are only pages and no program</dd><dt><code>entry</code> <span class="type"><code>string</code></span></dt><dd>The file name of the program</dd><dt><code>pages</code> <span class="type"><a href="#page"><code>Page[]</code></a></span></dt><dd>The pages of the plug-in. The first one is the main page</dd><dt><code>browser</code> <span class="type"><a href="#browser"><code>Browser</code></a></span></dt><dd>The browser of the plug-in</dd><dt><code>scripts</code> <span class="type"><a href="/en/docs/scripts/#pagescript"><code>PageScript[]</code></a></span></dt><dd>Scripts that run in web pages</dd><dt><code>permissions</code> <span class="type"><a href="/en/docs/permissions/"><code>Permissions</code></a></span></dt><dd>The permissions that the UI needs</dd></dl>
+<h3 id="page"><code>Page</code></h3>
+<p>A <code>Page</code> is one page of the plug-in. Its content is either HTML in the plug-in or a website.</p>
+<dl><dt><code>id</code>, <code>title</code> <span class="type"><code>string</code></span></dt><dd>The identifier and the title of the page</dd><dt><code>entry</code> <span class="type"><code>string</code></span></dt><dd>An HTML file in the plug-in. The page talks to the program with requests to <a href="/en/docs/ui/#operationonrequest"><code>/api/…</code></a></dd><dt><code>url</code> <span class="type"><code>string</code></span></dt><dd>A website, instead of <code>entry</code>. Such a page has no address bar and no tabs, and cannot be combined with <code>browser</code></dd></dl>
+<p>For downloads, scripts and <a href="/en/docs/browser/#events">events</a>, a page with <code>url</code> behaves like the browser. When it leads to a site that is not in <code>web.navigate</code>, the app asks the user whether to open it in the system's browser.</p>
+<pre><code class="language-json">"operation": {
+  "env": "web",
+  "pages": [ { "id": "main", "title": "Albums", "url": "https://photos.example/" } ],
+  "permissions": { "web": { "navigate": ["*.photos.example"] } }
+}
+</code></pre>
+<h3 id="browser"><code>Browser</code></h3>
+<p><code>Browser</code> is the plug-in's <a href="/en/docs/browser/">browser</a>. The app provides the address bar and the tabs. The plug-in declares the start page and the buttons of the toolbar.</p>
+<dl><dt><code>title</code> <span class="type"><code>string</code></span></dt><dd>The title of the browser</dd><dt><code>home</code> <span class="type"><code>string</code></span></dt><dd>The page that a new tab opens</dd><dt><code>toolbar</code> <span class="type"><code>object[]</code></span></dt><dd>The buttons of the toolbar. Each has an <code>id</code>, an <code>icon</code> (the name of an SF Symbol), a <code>title</code> and a <code>panel</code>. The <code>panel</code> is an HTML file in the plug-in that opens from below when the button is pressed. A button without a <code>panel</code> sends the event <a href="/en/docs/browser/#toolbar"><code>toolbar</code></a></dd><dt><code>attach</code> <span class="type"><code>object</code></span></dt><dd>Allows <a href="/en/docs/scripts/#attached-scripts">attached scripts</a> of other plug-ins to run in this browser</dd></dl>
+<h2 id="engine"><code>engine</code></h2>
+<p><code>engine</code> is the declaration of the <a href="/en/docs/engine/">task</a>.</p>
+<dl><dt><code>env</code> <span class="type"><code>'js' | 'wasm'</code></span></dt><dd>The runtime of the task, <code>js</code> by default</dd><dt><code>entry</code> <span class="type"><code>string</code></span></dt><dd>The file name of the program</dd><dt><code>accepts</code> <span class="type"><a href="#accepts"><code>Accepts</code></a></span></dt><dd>The links that the plug-in handles. Without it, the plug-in only accepts tasks from its own UI and tasks for which the user chose this plug-in in the New Download window</dd><dt><code>parameters</code> <span class="type"><a href="#parameters"><code>Parameter[]</code></a></span></dt><dd>What a task accepts</dd><dt><code>newTask</code> <span class="type"><a href="/en/docs/settings/#field"><code>Field[]</code></a></span></dt><dd>Fields in the New Download window</dd><dt><code>handles</code> <span class="type"><code>string[]</code></span></dt><dd><a href="#handles">Actions that are possible while a task downloads</a></dd><dt><code>permissions</code> <span class="type"><a href="/en/docs/permissions/"><code>Permissions</code></a></span></dt><dd>The permissions that the task needs</dd></dl>
+<h2 id="runtime"><code>runtime</code></h2>
+<p><code>runtime</code> is the declaration of the <a href="/en/docs/daemon/">daemon</a>.</p>
+<dl><dt><code>env</code> <span class="type"><code>'js' | 'wasm' | 'linux'</code></span></dt><dd>The runtime of the daemon, <code>js</code> by default</dd><dt><code>entry</code> <span class="type"><code>string</code></span></dt><dd>The file name of the program. <code>linux</code> does not use it</dd><dt><code>accepts</code>, <code>parameters</code>, <code>newTask</code>, <code>handles</code></dt><dd>The same as in <a href="#engine"><code>engine</code></a>. <code>parameters</code> must contain <code>firewall</code></dd><dt><code>pages</code>, <code>browser</code>, <code>scripts</code></dt><dd>The same as in <a href="#operation"><code>operation</code></a></dd><dt><code>permissions</code> <span class="type"><a href="/en/docs/permissions/"><code>Permissions</code></a></span></dt><dd>The permissions that the daemon needs</dd></dl>
+<p><a href="/en/docs/linux/"><code>linux</code></a> has these fields in addition:</p>
+<dl><dt><code>image</code> <span class="type"><code>string</code></span></dt><dd>The image of the container. Only <code>alpine:3.22.8</code> is supported at present. It is downloaded when it is first used</dd><dt><code>overlay</code> <span class="type"><code>string</code></span></dt><dd>A zip or tar file in the plug-in whose content is laid over the image. It contains the program, which must be executable. Its folders must not have the name of a link in the image</dd><dt><code>init</code>, <code>args</code> <span class="type"><code>string</code>, <code>string[]</code></span></dt><dd>The program to run and its arguments</dd><dt><code>port</code> <span class="type"><code>number</code></span></dt><dd>The <a href="/en/docs/linux/#connection">vsock port on which the program listens</a></dd><dt><code>volumes</code> <span class="type"><code>string[]</code></span></dt><dd>Folders that <a href="/en/docs/linux/#files">are kept after an update</a>, as full paths. <code>/</code> and folders below <code>/indium</code>, <code>/proc</code>, <code>/sys</code>, <code>/dev</code> and <code>/tmp</code> are not allowed</dd><dt><code>devices</code> <span class="type"><code>string[]</code></span></dt><dd>The devices that are needed. <code>video</code> is for <a href="/en/docs/linux/#video-encoding-and-decoding">video encoding and decoding</a></dd><dt><code>ui</code> <span class="type"><code>object</code></span></dt><dd>With <code>serve: "runtime"</code>, the program also provides the pages. <code>start</code> is the first page</dd></dl><p class="next"><a href="/en/docs/start/">← The first plug-in</a><a href="/en/docs/permissions/">Permissions and firewall →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#fields">Fields</a></li><li><a href="#type">type</a></li><li><a href="#accepts">accepts</a></li><li><a href="#parameters">parameters</a></li><li><a href="#handles">handles</a></li><li><a href="#operation">operation</a></li><li><a href="#engine">engine</a></li><li><a href="#runtime">runtime</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

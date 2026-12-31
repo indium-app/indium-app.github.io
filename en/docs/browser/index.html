@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Browser - Indium</title>
+<meta name="description" content="The plug-in&#x27;s own browser, with functions and events for tabs, the toolbar, downloads and media.">
+<meta property="og:title" content="Browser - Indium">
+<meta property="og:description" content="The plug-in&#x27;s own browser, with functions and events for tabs, the toolbar, downloads and media.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/browser/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/browser/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/browser/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/browser/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/browser/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/browser/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/" aria-current=page>Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 3 App</p><h1 id="browser"><span id="瀏覽器"></span>Browser</h1><p class="lead">The plug-in&#x27;s own browser, with functions and events for tabs, the toolbar, downloads and media.</p>
+<p>A plug-in can provide a browser of its own in which the user visits websites and downloads from web pages. The app provides the address bar, the tabs and the count of downloads. The plug-in declares the buttons of the toolbar and the websites that can be opened, and receives the events of the browser with <a href="/en/docs/ui/#on"><code>indium.on()</code></a>.</p>
+<div class="table"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody><tr><td>Available in</td><td>UI, daemon</td></tr><tr><td>Declaration</td><td><a href="/en/docs/manifest/#browser"><code>browser</code></a>, or a <a href="/en/docs/manifest/#page">page whose content is a URL</a></td></tr><tr><td>Permission</td><td><a href="/en/docs/permissions/#web"><code>web</code></a></td></tr></tbody></table></div>
+<div class="table summary"><table><tbody><tr><td><a href="#browsertabs"><code>browser.tabs()</code></a></td><td>Returns all tabs, including those that were transferred to a task</td></tr><tr><td><a href="#browseropen"><code>browser.open()</code></a></td><td>Opens a new tab</td></tr><tr><td><a href="#browserpresent"><code>browser.present()</code></a></td><td>Closes the panel and brings the browser to the front</td></tr><tr><td><a href="#browsersetbadge"><code>browser.setBadge()</code></a></td><td>Sets the badge on a button of the toolbar</td></tr><tr><td><a href="#browseropenpanel"><code>browser.openPanel()</code></a></td><td>Opens the panel of a button in the toolbar</td></tr><tr><td><a href="#browserclosepanel"><code>browser.closePanel()</code></a></td><td>Closes the open panel</td></tr><tr><td><a href="#browserdetect"><code>browser.detect()</code></a></td><td>Turns the detection of full screen on or off and returns its state</td></tr><tr><td><a href="#browserrecord"><code>browser.record()</code></a></td><td>Turns MSE recording on or off and returns its state</td></tr><tr><td><a href="#browserbackgroundroute"><code>browser.backgroundRoute()</code></a></td><td>Makes the app download the next navigation in the background</td></tr><tr><td><a href="#tab"><code>Tab</code></a></td><td>A tab of the browser</td></tr><tr><td><a href="#foundmedia"><code>FoundMedia</code></a></td><td>A video or audio that <code>web.sniff</code> found in a page</td></tr></tbody></table></div>
+<h2 id="browsertabs"><code>browser.tabs()</code></h2>
+<pre class="signature"><code class="language-ts">indium.browser.tabs(): Promise&lt;Tab[]&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>browser.tabs</code></p>
+<p>Returns all tabs, including those that were transferred to a task.</p>
+<h2 id="browseropen"><code>browser.open()</code></h2>
+<pre class="signature"><code class="language-ts">indium.browser.open(options?: { url?: string; active?: boolean }): Promise&lt;Tab&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>browser.open</code></p>
+<p>Opens a new tab.</p>
+<dl><dt><code>url</code> <span class="type"><code>string</code></span> <span class="other">default <code>browser.home</code></span></dt><dd>The URL to open, http or https</dd><dt><code>active</code> <span class="type"><code>boolean</code></span> <span class="other">default <code>true</code></span></dt><dd>Whether to switch to the new tab</dd></dl>
+<p>A plug-in whose page is a URL has no tabs. There, the call throws a <code>MessageError</code>.</p>
+<h2 id="browserpresent"><code>browser.present()</code></h2>
+<pre class="signature"><code class="language-ts">indium.browser.present(): Promise&lt;void&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>browser.present</code></p>
+<p>Closes the panel and brings the browser to the front. The plug-in's screen must be open.</p>
+<h2 id="browsersetbadge"><code>browser.setBadge()</code></h2>
+<pre class="signature"><code class="language-ts">indium.browser.setBadge(button: string, text?: string | number): Promise&lt;void&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>browser.setBadge</code></p>
+<p>Sets the badge on a button of the toolbar. A badge has up to 4 characters. Empty text removes it.</p>
+<h2 id="browseropenpanel"><code>browser.openPanel()</code></h2>
+<pre class="signature"><code class="language-ts">indium.browser.openPanel(button: string): Promise&lt;void&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>browser.openPanel</code></p>
+<p>Opens the panel of a button in the toolbar. The browser must be visible.</p>
+<h2 id="browserclosepanel"><code>browser.closePanel()</code></h2>
+<pre class="signature"><code class="language-ts">indium.browser.closePanel(): Promise&lt;void&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>browser.closePanel</code></p>
+<p>Closes the open panel.</p>
+<h2 id="browserdetect"><code>browser.detect()</code></h2>
+<pre class="signature"><code class="language-ts">indium.browser.detect(kind: 'fullscreen', on?: boolean): Promise&lt;boolean | null&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>browser.detect</code></p>
+<p>Turns the detection of full screen on or off and returns its state. Without <code>on</code>, it only returns the state. The app remembers this setting. The result is <code>null</code> if it was never set.</p>
+<p>While detection is on, the app sends the event <a href="#fullscreen"><code>fullscreen</code></a> when a video on a web page is about to enter full screen, whatever its format. A site that enlarges its player to the whole page does not count as full screen. The function needs <code>fullscreen</code> in <code>web.sniff</code>. The current page reloads when the state changes.</p>
+<h2 id="browserrecord"><code>browser.record()</code></h2>
+<pre class="signature"><code class="language-ts">indium.browser.record(kind: 'mse', on?: boolean): Promise&lt;boolean | null&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>browser.record</code></p>
+<p>Turns MSE recording on or off and returns its state. Without <code>on</code>, it only returns the state. The app remembers this setting. The result is <code>null</code> if it was never set.</p>
+<p>With MSE (Media Source Extensions), a program in the web page supplies the video piece by piece. Such videos have no URL that could be downloaded. While recording is on, the app sends the event <a href="#mediasource"><code>mediaSource</code></a> when a page wants to play with MSE, and the video does not play before the program has answered. The function needs <code>mse</code> in <code>web.sniff</code>. The current page reloads when the state changes. Recording only supports segmented MP4 and does not support DRM.</p>
+<h2 id="browserbackgroundroute"><code>browser.backgroundRoute()</code></h2>
+<pre class="signature"><code class="language-ts">indium.browser.backgroundRoute(options?: { timeout?: number } | false): Promise&lt;boolean&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>browser.backgroundRoute</code></p>
+<p>Makes the app download the next navigation in the background. This is meant for links that are certain to become downloads.</p>
+<p><code>timeout</code> is how long this applies, from 5 to 600 seconds, 60 by default. <code>false</code> cancels it. The function needs <code>web.downloads</code> or <code>web.sniff</code> and throws a <code>MessageError</code> without them.</p>
+<h2 id="tab"><code>Tab</code></h2>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>tab.navigate</code>, <code>tab.back</code>, <code>tab.forward</code>, <code>tab.reload</code>, <code>tab.stop</code>, <code>tab.activate</code>, <code>tab.close</code>, <code>tab.state</code>, <code>tab.requests</code>, <code>tab.evaluate</code></p>
+<p>A tab of the browser. The properties of the object show the state at the time it was returned and do not change later. <a href="#tab"><code>state()</code></a> returns the current state.</p>
+<dl><dt><code>kind</code>, <code>id</code>, <code>title</code> <span class="type"><code>string</code></span></dt><dd>The kind, the identifier and the title. <code>kind</code> is <code>tab</code>, see <a href="/en/docs/types/#handle">handle</a></dd><dt><code>url</code> <span class="type"><code>string | null</code></span></dt><dd>The current URL</dd><dt><code>loading</code>, <code>active</code> <span class="type"><code>boolean</code></span></dt><dd>Whether the tab is loading, and whether it is the one on screen</dd><dt><code>progress</code> <span class="type"><code>number</code></span></dt><dd>The progress of loading, from 0 to 1</dd><dt><code>discarded</code> <span class="type"><code>boolean</code></span></dt><dd>The page is not loaded, for example in a tab restored after the app was restarted. <code>activate()</code> or <code>navigate()</code> must be called before <code>evaluate</code> can be used</dd><dt><code>task</code> <span class="type"><code>boolean</code></span></dt><dd>Whether the tab was <a href="/en/docs/types/#tabs">transferred to a task</a></dd></dl>
+<div class="table"><table><thead><tr><th>Function</th><th>Returns</th><th>Description</th></tr></thead><tbody><tr><td><code>navigate(url: string)</code></td><td><code>Promise&lt;void&gt;</code></td><td>Opens a URL</td></tr><tr><td><code>back()</code>, <code>forward()</code>, <code>reload()</code>, <code>stop()</code></td><td><code>Promise&lt;void&gt;</code></td><td>Goes back, goes forward, reloads, stops loading</td></tr><tr><td><code>activate()</code>, <code>close()</code></td><td><code>Promise&lt;void&gt;</code></td><td>Switches to this tab, closes it. Not possible for tabs that were transferred to a task</td></tr><tr><td><code>state()</code></td><td><code>Promise&lt;Tab&gt;</code></td><td>Returns the current state</td></tr><tr><td><code>requests()</code></td><td><code>Promise&lt;FoundMedia[]&gt;</code></td><td>Returns the <a href="#foundmedia">media found</a> on the current page, the earlier ones first. The list starts anew after navigation</td></tr><tr><td><code>evaluate(script, arg?)</code></td><td><code>Promise&lt;any&gt;</code></td><td>Runs a program in the page and returns the result</td></tr></tbody></table></div>
+<p>After the tab was closed, these functions throw an <code>InvalidStateError</code>.</p>
+<p>The <code>script</code> of <strong><code>evaluate</code></strong> is a function, or the body of a function as text, which gets its parameter as <code>arg</code>. A function is converted to text and sent to the page, so it cannot use variables from outside. <code>arg</code> and the result must be convertible to JSON. The program can access the content of the page but cannot see the variables of the page's programs. To access them, declare <a href="/en/docs/permissions/#web"><code>web.script: "page"</code></a>.</p>
+<pre><code class="language-js">const title = await tab.evaluate(() =&gt; document.title);
+await tab.evaluate((selector) =&gt; document.querySelector(selector).click(), '#next');
+</code></pre>
+<h2 id="foundmedia"><code>FoundMedia</code></h2>
+<p>A video or audio that <code>web.sniff</code> found in a page.</p>
+<dl><dt><code>ref</code> <span class="type"><code>string</code></span></dt><dd>The <a href="/en/docs/types/#references">reference</a> with which a download is created. It is valid until the tab is closed</dd><dt><code>media</code> <span class="type"><code>'hls' | 'dash' | 'video' | 'audio'</code></span></dt><dd>The kind of media</dd><dt><code>url</code> <span class="type"><code>string</code></span></dt><dd>The URL of the media</dd><dt><code>response</code> <span class="type"><code>{ type?: string; size?: number }</code></span></dt><dd>The type and the size in the server's response</dd><dt><code>playing</code> <span class="type"><code>boolean</code></span></dt><dd>Whether the page is playing it. Only <code>requests()</code> provides this, and only with <code>fullscreen</code> in <code>web.sniff</code></dd></dl>
+<h2 id="events"><span id="事件"></span>Events</h2>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>daemon.browser</code></p>
+<p>Handlers for events of the browser are registered with <a href="/en/docs/ui/#on"><code>indium.on(name, handler)</code></a>. An event starts the program if it is not running.</p>
+<div class="table pairs"><table><thead><tr><th>Event</th><th>Sent when</th></tr></thead><tbody><tr><td><a href="#tabcreated"><code>tabCreated</code></a>, <a href="#tabactivated"><code>tabActivated</code></a>, <a href="#tabtransferred"><code>tabTransferred</code></a>, <a href="#tabclosed"><code>tabClosed</code></a></td><td>The state of a tab changes</td></tr><tr><td><a href="#navigation"><code>navigation</code></a></td><td>A tab navigates</td></tr><tr><td><a href="#toolbar"><code>toolbar</code></a>, <a href="#menu"><code>menu</code></a></td><td>The user presses a button of the toolbar or chooses an item of the long-press menu</td></tr><tr><td><a href="#message"><code>message</code></a></td><td>A page script sends data</td></tr><tr><td><a href="#download"><code>download</code></a></td><td>A page wants to download a file</td></tr><tr><td><a href="#sniff"><code>sniff</code></a>, <a href="#fullscreen"><code>fullscreen</code></a>, <a href="#mediasource"><code>mediaSource</code></a></td><td>Video or audio is found or played</td></tr><tr><td><a href="#openapp"><code>openApp</code></a></td><td>A page wants to open another app</td></tr></tbody></table></div>
+<h3 id="tabcreated"><code>tabCreated</code></h3>
+<p>Sent when a new tab opens.</p>
+<dl><dt><code>tab</code> <span class="type"><a href="/en/docs/browser/#tab"><code>Tab</code></a></span></dt><dd>The new tab</dd><dt><code>reason</code> <span class="type"><code>'user' | 'window' | 'link' | 'plugin'</code></span></dt><dd>Why it opened: the user, a window that a page opened, a link, or the plug-in</dd><dt><code>url</code> <span class="type"><code>string | null</code></span></dt><dd>The URL of the tab</dd><dt><code>opener</code> <span class="type"><code>Tab | null</code></span></dt><dd>The tab that opened it</dd></dl>
+<h3 id="tabactivated"><code>tabActivated</code></h3>
+<p>Sent when another tab becomes active. The property <code>tab</code> is that tab.</p>
+<h3 id="tabtransferred"><code>tabTransferred</code></h3>
+<p>Sent when a tab was <a href="/en/docs/types/#tabs">transferred to a task</a>. The property <code>tab</code> is that tab.</p>
+<h3 id="tabclosed"><code>tabClosed</code></h3>
+<p>Sent when a tab was closed.</p>
+<dl><dt><code>tab</code> <span class="type"><a href="/en/docs/browser/#tab"><code>Tab</code></a></span></dt><dd>The closed tab</dd><dt><code>by</code> <span class="type"><code>'user' | 'page' | 'plugin' | 'task'</code></span></dt><dd>Who closed it: the user, the page, the plug-in or the task</dd></dl>
+<h3 id="navigation"><code>navigation</code></h3>
+<p>Sent when a tab navigates, several times during one navigation.</p>
+<dl><dt><code>tab</code> <span class="type"><a href="/en/docs/browser/#tab"><code>Tab</code></a></span></dt><dd>The tab</dd><dt><code>state</code> <span class="type"><code>'committed' | 'finished' | 'failed'</code></span></dt><dd>The new page begins to show, has finished loading, or failed to load</dd><dt><code>error</code> <span class="type"><code>string</code></span></dt><dd>The reason of a failure. Only present for <code>failed</code></dd></dl>
+<h3 id="toolbar"><code>toolbar</code></h3>
+<p>Sent when the user presses a <a href="/en/docs/manifest/#browser">button of the toolbar</a> that has no panel.</p>
+<dl><dt><code>button</code> <span class="type"><code>string</code></span></dt><dd>The id of the button</dd><dt><code>tab</code> <span class="type"><code>Tab | null</code></span></dt><dd>The current tab</dd></dl>
+<h3 id="menu"><code>menu</code></h3>
+<p>Sent when the user chooses a <a href="/en/docs/permissions/#web">custom item</a> in the menu for a long press on a link.</p>
+<dl><dt><code>item</code> <span class="type"><code>string</code></span></dt><dd>The id of the item</dd><dt><code>url</code> <span class="type"><code>string</code></span></dt><dd>The URL of the link</dd><dt><code>tab</code> <span class="type"><a href="/en/docs/browser/#tab"><code>Tab</code></a></span></dt><dd>The tab with the link</dd></dl>
+<h3 id="message"><code>message</code></h3>
+<p>Sent when a <a href="/en/docs/scripts/">page script</a> calls <a href="/en/docs/scripts/#hostpost"><code>host.post()</code></a>.</p>
+<dl><dt><code>data</code> <span class="type"><code>any</code></span></dt><dd>The data that the script sent</dd><dt><code>url</code> <span class="type"><code>string | null</code></span></dt><dd>The URL of the page or iframe in which the script runs</dd><dt><code>mainFrame</code> <span class="type"><code>boolean</code></span></dt><dd>Whether the script runs in the main page and not in an iframe</dd><dt><code>tab</code> <span class="type"><a href="/en/docs/browser/#tab"><code>Tab</code></a></span></dt><dd>The tab with the page</dd></dl>
+<h3 id="download"><code>download</code></h3>
+<p>Sent when a page is about to open or download a response, but only if <a href="/en/docs/permissions/#web"><code>web.downloads</code></a> is <code>event</code>.</p>
+<dl><dt><code>ref</code> <span class="type"><code>string</code></span></dt><dd>The <a href="/en/docs/types/#references">reference</a> with which a download is created</dd><dt><code>asked</code> <span class="type"><code>boolean</code></span></dt><dd>Whether the user or the page explicitly asked for a download</dd><dt><code>by</code> <span class="type"><code>'page' | 'user'</code></span></dt><dd>Whether the page or the user started it</dd><dt><code>url</code>, <code>method</code> <span class="type"><code>string</code></span></dt><dd>The URL and the method of the request</dd><dt><code>content</code> <span class="type"><code>'http' | 'blob' | 'data' | 'other'</code></span></dt><dd>Where the content comes from</dd><dt><code>response</code> <span class="type"><code>object</code></span></dt><dd>Information about the response: <code>status</code>, <code>name</code>, <code>type</code>, <code>size</code>, <code>attachment</code> (whether the server marked it as an attachment) and <code>canShow</code> (whether the browser can show it)</dd><dt><code>can</code> <span class="type"><code>object</code></span></dt><dd>The possible ways to download: <code>reissue</code> (the request can be sent again without the page), <code>resume</code> (the download can be resumed) and <code>background</code> (it can run in the background)</dd><dt><code>tab</code> <span class="type"><a href="/en/docs/browser/#tab"><code>Tab</code></a></span></dt><dd>The tab with the page</dd></dl>
+<p>To download, call <a href="/en/docs/tasks/#taskscreate"><code>tasks.create</code></a> with <code>ref</code>. Without this call, the page opens the response as usual. The page waits for the decision of the program. After 5 seconds without an answer, the app follows the rules of <code>on</code>, and the reference expires.</p>
+<pre><code class="language-js">indium.on('download', async (e) =&gt; {
+  const { attachment, canShow, type } = e.response;
+  if (e.asked || attachment || !canShow || type === 'application/pdf') {
+    await indium.tasks.create({ files: [{ ref: e.ref }] });
+  }
+});
+</code></pre>
+<h3 id="openapp"><code>openApp</code></h3>
+<p>Sent when a page wants to go to another website or to a URL that belongs to another app, but only if <a href="/en/docs/permissions/#web"><code>web.openApps</code></a> is <code>event</code>.</p>
+<dl><dt><code>url</code> <span class="type"><code>string</code></span></dt><dd>The URL</dd><dt><code>tab</code> <span class="type"><a href="/en/docs/browser/#tab"><code>Tab</code></a></span></dt><dd>The tab with the page</dd></dl>
+<p>If the handler returns <code>true</code> and an app handles this URL, that app opens. In all other cases, the URL opens in the page. The page waits for the decision of the program. After 5 seconds without an answer, no other app is opened.</p>
+<pre><code class="language-js">indium.on('openApp', ({ url }) =&gt; url.startsWith('https://maps.apple.com/'));
+</code></pre>
+<h3 id="sniff"><code>sniff</code></h3>
+<p>Sent when video or audio is found in a page, but only for kinds declared in <a href="/en/docs/permissions/#web"><code>web.sniff</code></a>.</p>
+<p>The event has the properties of <a href="/en/docs/browser/#foundmedia"><code>FoundMedia</code></a> and <code>tab</code>.</p>
+<pre><code class="language-js">indium.on('sniff', async (e) =&gt; {
+  const found = await e.tab.requests();
+  await indium.browser.setBadge('media', found.length);
+});
+</code></pre>
+<h3 id="fullscreen"><code>fullscreen</code></h3>
+<p>Sent when a video is about to enter full screen, but only while <a href="#browserdetect">detection</a> is on. The video pauses and waits for the program.</p>
+<dl><dt><code>ref</code> <span class="type"><code>string</code></span></dt><dd>The <a href="/en/docs/types/#references">reference</a> with which a download is created</dd><dt><code>media</code> <span class="type"><code>'hls' | 'dash' | 'video' | 'audio' | 'mse'</code></span></dt><dd>The kind of video</dd><dt><code>url</code> <span class="type"><code>string | null</code></span></dt><dd>The URL of the video. It is <code>null</code> for MSE and for files that the page made itself (<code>blob:</code>)</dd><dt><code>title</code> <span class="type"><code>string</code></span></dt><dd>The title of the page</dd><dt><code>response</code> <span class="type"><code>{ type?: string; size?: number }</code></span></dt><dd>The type and the size in the server's response</dd><dt><code>duration</code> <span class="type"><code>number | null</code></span></dt><dd>The length of the video in seconds. It is not accurate for live streams</dd><dt><code>currentTime</code> <span class="type"><code>number | null</code></span></dt><dd>The position of playback in seconds</dd><dt><code>tab</code> <span class="type"><a href="/en/docs/browser/#tab"><code>Tab</code></a></span></dt><dd>The tab with the page</dd></dl>
+<p>If the program calls <code>tasks.create</code> with <code>ref</code> and the user agrees, the app downloads the video, and the video stays where it is. If the user cancels, or no task is created, the video enters full screen.</p>
+<p>For <code>mse</code>, recording begins at the current position, and the tab is <a href="/en/docs/types/#tabs">transferred to the task</a>. <code>options</code> can set a range and continuous recording, see the <a href="/en/docs/types/#options-of-the-built-in-engines">options of <code>builtin/webmse</code></a>.</p>
+<p>Cameras, video calls and videos with DRM do not send this event. They enter full screen directly.</p>
+<pre><code class="language-js">indium.on('fullscreen', async (e) =&gt; {
+  await indium.tasks.create({ files: [{ ref: e.ref, name: `${e.title}.mp4` }] });
+});
+</code></pre>
+<h3 id="mediasource"><code>mediaSource</code></h3>
+<p>Sent when a page wants to play a video with MSE, but only while <a href="#browserrecord">recording</a> is on.</p>
+<dl><dt><code>ref</code> <span class="type"><code>string</code></span></dt><dd>The <a href="/en/docs/types/#references">reference</a> with which recording starts</dd><dt><code>title</code> <span class="type"><code>string</code></span></dt><dd>The title of the page</dd><dt><code>url</code> <span class="type"><code>string | null</code></span></dt><dd>The URL of the page</dd><dt><code>tab</code> <span class="type"><a href="/en/docs/browser/#tab"><code>Tab</code></a></span></dt><dd>The tab with the page</dd></dl>
+<p>Recording starts when the program calls <code>tasks.create</code> with <code>ref</code>, and the tab is <a href="/en/docs/types/#tabs">transferred to the task</a>. The video waits for the user's answer. If the user cancels, it plays as usual. The page should not navigate while it is being recorded.</p>
+<p><code>options</code> can set a range and continuous recording, see the <a href="/en/docs/types/#options-of-the-built-in-engines">options of <code>builtin/webmse</code></a>.</p>
+<pre><code class="language-js">indium.on('mediaSource', async (e) =&gt; {
+  await indium.tasks.create({ name: e.title, files: [{ ref: e.ref }] });
+});
+</code></pre>
+<h2 id="example"><span id="範例"></span>Example</h2>
+<p>This plug-in shows the number of pictures in a page on a button of the toolbar. Pressing the button downloads all of them.</p>
+<figure><figcaption>pictures/plugin.json</figcaption><pre><code class="language-json">{
+  "id": "pictures",
+  "name": "Page Pictures",
+  "version": "1.0.0",
+  "apiVersion": "1.0.0",
+  "author": "Your name",
+  "summary": "Downloads all pictures of the page you are on at once.",
+  "type": "task",
+  "operation": {
+    "env": "js",
+    "entry": "operation.js",
+    "browser": {
+      "title": "Page Pictures",
+      "home": "https://photos.example/",
+      "toolbar": [ { "id": "grab", "icon": "photo.on.rectangle", "title": "Download This Page's Pictures" } ]
+    },
+    "scripts": [ { "matches": ["https://*.photos.example/*"], "file": "count.js", "runAt": "end" } ],
+    "permissions": {
+      "tasks": true,
+      "web": {
+        "navigate": ["*.photos.example"],
+        "downloads": { "page": "on", "user": "on" },
+        "linkMenu": ["download"]
+      }
+    }
+  }
+}
+</code></pre></figure>
+<figure><figcaption>pictures/count.js</figcaption><pre><code class="language-js">// This runs in the page: it can reach the page's content but not indium. host.post hands data to the operation logic.
+host.post({ pictures: document.images.length });
+</code></pre></figure>
+<figure><figcaption>pictures/operation.js</figcaption><pre><code class="language-js">indium.on('message', async (e) =&gt; {
+  if (e.tab.active) await indium.browser.setBadge('grab', String(e.data.pictures));
+});
+
+indium.on('toolbar', async (e) =&gt; {
+  // This function runs in the page: its result has to fit in JSON, and it can't see the variables out here.
+  const urls = await e.tab.evaluate(() =&gt;
+    [...new Set([...document.images].map((image) =&gt; image.currentSrc))].filter((url) =&gt; url.startsWith('http')));
+  if (!urls.length) return;
+  await indium.tasks.create({
+    name: e.tab.title || 'Pictures',
+    folder: true,
+    origin: e.tab.url,
+    files: urls.map((url) =&gt; ({ request: { url, headers: { Referer: e.tab.url } } })),
+  });
+});
+</code></pre></figure><p class="next"><a href="/en/docs/screen/">← Screen</a><a href="/en/docs/web/">Background pages →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#browsertabs">browser.tabs()</a></li><li><a href="#browseropen">browser.open()</a></li><li><a href="#browserpresent">browser.present()</a></li><li><a href="#browsersetbadge">browser.setBadge()</a></li><li><a href="#browseropenpanel">browser.openPanel()</a></li><li><a href="#browserclosepanel">browser.closePanel()</a></li><li><a href="#browserdetect">browser.detect()</a></li><li><a href="#browserrecord">browser.record()</a></li><li><a href="#browserbackgroundroute">browser.backgroundRoute()</a></li><li><a href="#tab">Tab</a></li><li><a href="#foundmedia">FoundMedia</a></li><li><a href="#events">Events</a></li><li><a href="#example">Example</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

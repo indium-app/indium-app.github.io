@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Acceleration - Indium</title>
+<meta name="description" content="Media processing and encryption that the app performs, with the hardware of the device where possible.">
+<meta property="og:title" content="Acceleration - Indium">
+<meta property="og:description" content="Media processing and encryption that the app performs, with the hardware of the device where possible.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/media/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/media/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/media/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/media/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/media/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/media/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/" aria-current=page>Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 3 App</p><h1 id="acceleration"><span id="加速"></span>Acceleration</h1><p class="lead">Media processing and encryption that the app performs, with the hardware of the device where possible.</p>
+<p>Converting media and encrypting need a lot of computation and would be slow in a plug-in's program. The app provides functions for this work and uses the hardware of the device where possible.</p>
+<ul><li><strong>Media</strong>: the program passes files in the task's folder and arguments for FFmpeg to the app. It receives the processed files, the progress and information about media.</li><li><strong>Encryption</strong>: the program passes content and a key to the app and receives the result.</li></ul>
+<h2 id="integration"><span id="怎麼接"></span><span id="串接方式"></span>Integration</h2>
+<div class="table"><table><thead><tr><th>Runtime</th><th>Media</th><th>Encryption</th></tr></thead><tbody><tr><td><a href="/en/docs/js/">JS</a></td><td><a href="#ffmpeg"><code>indium.ffmpeg()</code></a>, <a href="#ffprobe"><code>ffprobe()</code></a></td><td><a href="#cryptosubtle"><code>crypto.subtle</code></a></td></tr><tr><td><a href="/en/docs/wasm/">WASM</a></td><td><a href="/en/docs/runtime/#functions-the-program-calls"><code>media.*</code></a></td><td><a href="/en/docs/wasm/#encryption"><code>crypto.*</code></a></td></tr><tr><td><a href="/en/docs/linux/">Linux</a></td><td><a href="/en/docs/linux/#video-encoding-and-decoding">V4L2 devices</a>, or <code>media.*</code></td><td><a href="/en/docs/linux/#encryption">Instructions of the CPU</a></td></tr></tbody></table></div>
+<p>FFmpeg is only available in a task and in <a href="/en/docs/daemon/#task"><code>indium.task(id)</code></a> of a daemon.</p>
+<h2 id="functions"><span id="函式"></span>Functions</h2>
+<div class="table summary"><table><tbody><tr><td><a href="#ffmpeg"><code>ffmpeg()</code></a></td><td>Runs FFmpeg 9.1</td></tr><tr><td><a href="#ffprobe"><code>ffprobe()</code></a></td><td>Reads information about a media file, such as its length, resolution and codecs</td></tr><tr><td><a href="#cryptosubtle"><code>crypto.subtle</code></a></td><td>Computes hashes and signatures, encrypts and decrypts</td></tr></tbody></table></div>
+<h2 id="ffmpeg"><code>ffmpeg()</code></h2>
+<pre class="signature"><code class="language-ts">indium.ffmpeg(args: string[], options?: MediaOptions): Promise&lt;void&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>media.ffmpeg</code>, <code>media.start</code>, <code>media.next</code>, <code>media.stop</code></p>
+<p>Runs FFmpeg 9.1. <code>args</code> are the arguments that follow <code>ffmpeg</code> on a command line. FFmpeg can only open files in the task's folder and URLs that the <a href="/en/docs/permissions/">permissions</a> allow.</p>
+<p><strong>Parameter</strong> <code>MediaOptions</code></p>
+<dl><dt><code>onProgress</code> <span class="type"><code>(progress) =&gt; void</code></span></dt><dd>A function that receives the progress: <code>seconds</code> (the length of the output so far), <code>bytes</code>, <code>speed</code> (as a multiple of the playback speed) and <code>frame</code></dd><dt><code>signal</code> <span class="type"><code>AbortSignal</code></span></dt><dd>Stops the work before it is done</dd><dt><code>credentials</code> <span class="type"><code>'jar'</code></span></dt><dd>Uses the plug-in's <a href="/en/docs/storage/#login">login</a> when reading URLs</dd></dl>
+<p><strong>Errors</strong> A failure throws an <code>Error</code> whose message is the reason that FFmpeg gave.</p>
+<p><strong>Available encoders</strong> <code>h264_videotoolbox</code>, <code>hevc_videotoolbox</code> (<code>-b:v</code> is required), <code>libvpx</code>, <code>libvpx-vp9</code>, <code>libopus</code>, <code>libmp3lame</code> and <code>aac</code>. x264 and x265 are not included.</p>
+<p>FFmpeg stops when the app goes to the background and starts from the beginning when the app returns. The time it takes does not count toward the time limit of a handler.</p>
+<p>This example joins separate video and audio into one file:</p>
+<pre><code class="language-js">await indium.ffmpeg(['-i', 'video.m4s', '-i', 'audio.m4s', '-c', 'copy', 'out.mp4'], {
+  onProgress: ({ bytes }) =&gt; indium.progress({ received: bytes, phase: 'Joining' }),
+});
+</code></pre>
+<h2 id="ffprobe"><code>ffprobe()</code></h2>
+<pre class="signature"><code class="language-ts">indium.ffprobe(file: string | string[], options?: MediaOptions): Promise&lt;object&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>media.ffprobe</code></p>
+<p>Reads information about a media file, such as its length, resolution and codecs.</p>
+<p>With a file name, the result is <code>{ streams, format, chapters }</code>. With an array of arguments, ffprobe runs with these arguments, and the result is the JSON that it prints.</p>
+<pre><code class="language-js">const { streams, format } = await indium.ffprobe('out.mp4');
+</code></pre>
+<h2 id="cryptosubtle"><code>crypto.subtle</code></h2>
+<pre class="signature"><code class="language-ts">crypto.subtle: SubtleCrypto
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>crypto.digest</code>, <code>crypto.hmac</code>, <code>crypto.encrypt</code>, <code>crypto.decrypt</code></p>
+<p>Computes hashes and signatures, encrypts and decrypts. It works like <a href="https://developer.mozilla.org/docs/Web/API/SubtleCrypto"><code>SubtleCrypto</code></a> in browsers. The app computes the results with special instructions of the CPU. These algorithms are supported:</p>
+<div class="table pairs"><table><thead><tr><th>Function</th><th>Algorithms</th></tr></thead><tbody><tr><td><code>digest</code></td><td><code>SHA-1</code>, <code>SHA-256</code>, <code>SHA-384</code>, <code>SHA-512</code></td></tr><tr><td><code>encrypt</code>, <code>decrypt</code></td><td><code>AES-CBC</code>, <code>AES-CTR</code>, <code>AES-GCM</code></td></tr><tr><td><code>sign</code>, <code>verify</code></td><td><code>HMAC</code></td></tr><tr><td><code>generateKey</code>, <code>importKey</code>, <code>exportKey</code></td><td>Keys of the algorithms above in the formats <code>raw</code> and <code>jwk</code></td></tr></tbody></table></div>
+<ul><li>For <code>AES-GCM</code>, <code>iv</code> needs at least 12 bytes, and <code>tagLength</code> can only be 128.</li><li>Other algorithms and parameters throw a <code>NotSupportedError</code>.</li></ul>
+<pre><code class="language-js">const key = await crypto.subtle.importKey('raw', keyBytes, 'AES-CBC', false, ['decrypt']);
+const plain = await crypto.subtle.decrypt({ name: 'AES-CBC', iv }, key, data);
+</code></pre><p class="next"><a href="/en/docs/files/">← Files</a><a href="/en/docs/types/">Shared types →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#integration">Integration</a></li><li><a href="#functions">Functions</a></li><li><a href="#ffmpeg">ffmpeg()</a></li><li><a href="#ffprobe">ffprobe()</a></li><li><a href="#cryptosubtle">crypto.subtle</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

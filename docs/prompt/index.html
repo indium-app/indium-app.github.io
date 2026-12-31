@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
 <title>提問・Indium</title>
-<meta name="description" content="indium.prompt：問使用者。表單、選檔案、選資料夾、網站、自己的畫面。">
+<meta name="description" content="由 App 詢問使用者，包括表單、選擇檔案或資料夾、操作網站，以及插件自己的頁面。">
 <meta property="og:title" content="提問・Indium">
-<meta property="og:description" content="indium.prompt：問使用者。表單、選檔案、選資料夾、網站、自己的畫面。">
+<meta property="og:description" content="由 App 詢問使用者，包括表單、選擇檔案或資料夾、操作網站，以及插件自己的頁面。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/prompt/">
 <link rel="canonical" href="https://indium-app.github.io/docs/prompt/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/prompt/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/prompt/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/prompt/">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -26,22 +30,25 @@
     <a href="/docs/" aria-current="page">文件</a>
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
+  <a class="language" href="/en/docs/prompt/" lang="en" hreflang="en" data-language="en">English</a>
 </header>
-<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/" aria-current=page>提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架說明</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 3 App</p><h1 id="提問">提問</h1><p class="lead">indium.prompt：問使用者。表單、選檔案、選資料夾、網站、自己的畫面。</p>
-<div class="table"><table><thead><tr><th>你拿到</th><th>你給</th></tr></thead><tbody><tr><td>填好的值</td><td>表單的欄位</td></tr><tr><td>勾選的檔案</td><td>檔案的清單</td></tr><tr><td>資料夾</td><td>要讀還是要寫</td></tr><tr><td>使用者操作完的結果</td><td>一個網站，或自己的 HTML</td></tr></tbody></table></div>
-<div class="table"><table><tbody><tr><td>可用</td><td>Task、UI、守護進程（任務的用 <a href="/docs/daemon/#task"><code>indium.task(id).prompt</code></a>）</td></tr><tr><td>權限</td><td><code>web()</code> 要 <a href="/docs/permissions/#web"><code>web.navigate</code></a></td></tr></tbody></table></div>
-<h2 id="怎麼接">怎麼接</h2>
-<div class="table"><table><tbody><tr><td><a href="/docs/js/">JS</a></td><td><code>await indium.prompt.form({ … })</code></td></tr><tr><td><a href="/docs/wasm/">WASM</a></td><td><code>prompt::form(Some(task), …).await</code></td></tr><tr><td><a href="/docs/linux/#格式">Linux</a></td><td>送 <code>prompt.form</code>，答案在 <code>reply</code></td></tr></tbody></table></div>
-<h2 id="函式">函式</h2>
-<div class="table summary"><table><tbody><tr><td><a href="#promptform"><code>prompt.form()</code></a></td><td>顯示表單，回傳每個欄位的值</td></tr><tr><td><a href="#promptfiles"><code>prompt.files()</code></a></td><td>讓使用者勾選要下載的檔案，回傳勾選的那些，就是傳進去的物件</td></tr><tr><td><a href="#promptfolder"><code>prompt.folder()</code></a></td><td>讓使用者選一個資料夾，可以在外接硬碟上</td></tr><tr><td><a href="#promptweb"><code>prompt.web()</code></a></td><td>顯示一個網站給使用者操作，回傳 <code>fn</code> 的結果</td></tr><tr><td><a href="#promptpage"><code>prompt.page()</code></a></td><td>顯示插件自己的 HTML，回傳它給的值</td></tr></tbody></table></div>
-<p><code>form()</code>、<code>folder()</code>、<code>web()</code>、<code>page()</code> 共用的屬性：</p>
-<dl><dt><code>title</code> <span class="type"><code>string</code></span> <span class="other">預設 插件的名稱</span></dt><dd></dd><dt><code>message</code> <span class="type"><code>string</code></span></dt><dd></dd><dt><code>id</code> <span class="type"><code>string</code></span> <span class="other">預設 種類加標題</span></dt><dd>同一個問題的名稱</dd></dl>
-<ul><li>使用者取消時回傳 <code>null</code>。</li><li>使用者正在看這個任務時直接顯示，其他時候任務標成「需要處理」。</li><li>等待不算進時間限制。</li><li><strong>等待時程式可能被結束。</strong> 下次啟動再問同一個 <code>id</code>：答過的馬上拿到答案，還開著的接回同一個。標題會變時請自己給 <code>id</code>。</li><li>不要用它問網站的密碼，那要用<a href="/docs/settings/#accounts">登入</a>。</li></ul>
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/" aria-current=page>提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架說明</a></li><li><a href="/docs/directory/">架設插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 3 App</p><h1 id="prompts"><span id="提問"></span>提問</h1><p class="lead">由 App 詢問使用者，包括表單、選擇檔案或資料夾、操作網站，以及插件自己的頁面。</p>
+<p>程式需要使用者提供資訊或做決定時，用 <code>indium.prompt</code> 提問。App 負責顯示問題，並把答案交給程式。可以提問的內容有五種：填寫表單、勾選要下載的檔案、選擇一個資料夾、在網站上操作，以及插件自己製作的頁面。</p>
+<div class="table"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>可用的程式</td><td>Task、UI、守護進程（替任務提問時使用 <a href="/docs/daemon/#task"><code>indium.task(id).prompt</code></a>）</td></tr><tr><td>權限</td><td>只有 <code>web()</code> 需要 <a href="/docs/permissions/#web"><code>web.navigate</code></a></td></tr></tbody></table></div>
+<h2 id="integration"><span id="怎麼接"></span><span id="串接方式"></span>串接方式</h2>
+<p>三種 runtime 都是呼叫函式之後等待答案。</p>
+<div class="table"><table><thead><tr><th>runtime</th><th>寫法</th></tr></thead><tbody><tr><td><a href="/docs/js/">JS</a></td><td><code>await indium.prompt.form({ … })</code></td></tr><tr><td><a href="/docs/wasm/">WASM</a></td><td><code>prompt::form(Some(task), …).await</code></td></tr><tr><td><a href="/docs/linux/#format">Linux</a></td><td>送出 <code>prompt.form</code>，答案在 <code>reply</code> 裡</td></tr></tbody></table></div>
+<h2 id="functions"><span id="函式"></span>函式</h2>
+<div class="table summary"><table><tbody><tr><td><a href="#promptform"><code>prompt.form()</code></a></td><td>顯示一個表單，並回傳每個欄位的值</td></tr><tr><td><a href="#promptfiles"><code>prompt.files()</code></a></td><td>讓使用者勾選要下載的檔案，並回傳勾選的項目</td></tr><tr><td><a href="#promptfolder"><code>prompt.folder()</code></a></td><td>讓使用者選擇一個資料夾，並回傳 <a href="/docs/files/#folder"><code>Folder</code></a></td></tr><tr><td><a href="#promptweb"><code>prompt.web()</code></a></td><td>顯示一個網站讓使用者操作，例如完成人機驗證</td></tr><tr><td><a href="#promptpage"><code>prompt.page()</code></a></td><td>顯示插件自己的 HTML，並回傳該頁面提供的值</td></tr></tbody></table></div>
+<p><code>form()</code>、<code>folder()</code>、<code>web()</code> 和 <code>page()</code> 都可以使用以下的屬性：</p>
+<dl><dt><code>title</code> <span class="type"><code>string</code></span> <span class="other">預設 插件的名稱</span></dt><dd>問題的標題</dd><dt><code>message</code> <span class="type"><code>string</code></span></dt><dd>問題的說明</dd><dt><code>id</code> <span class="type"><code>string</code></span> <span class="other">預設 種類加上標題</span></dt><dd>問題的識別名稱，用來辨認同一個問題</dd></dl>
+<p>所有的提問都適用以下的規則：</p>
+<ul><li>使用者取消時，回傳 <code>null</code>。</li><li>使用者正在查看這個任務時，問題會直接顯示。其他時候，任務會標示為「需要處理」。</li><li>等待回答的時間不計入處理函式的時間限制。</li><li><strong>等待期間，程式可能會結束。</strong> 程式再次啟動後，以同一個 <code>id</code> 提問時，已經回答過的問題會立即得到答案，仍然開著的問題會接回原本的那一個。標題會改變的問題應該自行指定 <code>id</code>。</li><li>不要用提問要求使用者輸入網站的密碼，這種情況應該使用<a href="/docs/settings/#accounts">登入</a>。</li></ul>
 <h2 id="promptform"><code>prompt.form()</code></h2>
 <pre class="signature"><code class="language-ts">indium.prompt.form(options: { title?, message?, id?, fields: Field[] }): Promise&lt;object | null&gt;
 </code></pre>
-<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>prompt.form</code></p>
-<p>顯示表單，回傳每個欄位的值。<code>fields</code> 是<a href="/docs/settings/#field">欄位</a>的清單。</p>
+<p class="call"><a href="/docs/runtime/#functions-the-program-calls">介面</a> <code>prompt.form</code></p>
+<p>顯示一個表單，並回傳每個欄位的值。<code>fields</code> 是<a href="/docs/settings/#field">欄位</a>的清單，格式和設定相同。</p>
 <pre><code class="language-js">const answer = await indium.prompt.form({
   title: '驗證碼',
   fields: [{ name: 'code', title: '驗證碼', type: 'string', required: true }],
@@ -50,27 +57,27 @@
 <h2 id="promptfiles"><code>prompt.files()</code></h2>
 <pre class="signature"><code class="language-ts">indium.prompt.files(files: { name: string; path?: string; size?: number }[]): Promise&lt;object[] | null&gt;
 </code></pre>
-<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>prompt.files</code></p>
-<p>讓使用者勾選要下載的檔案，回傳勾選的那些，就是傳進去的物件。<a href="/docs/engine/#engineonstart"><code>start.choose</code></a> 是 <code>true</code> 時用。</p>
-<ul><li>只有一個檔案時不問，直接回傳。</li><li>選過的跟著任務存檔，同一份清單再問一次會馬上拿到答案。</li></ul>
+<p class="call"><a href="/docs/runtime/#functions-the-program-calls">介面</a> <code>prompt.files</code></p>
+<p>讓使用者勾選要下載的檔案，並回傳勾選的項目。回傳的是傳入的原物件。<a href="/docs/engine/#engineonstart"><code>start.choose</code></a> 是 <code>true</code> 時應該呼叫這個函式。</p>
+<ul><li>只有一個檔案時不會詢問，直接回傳該檔案。</li><li>選擇的結果會和任務一起保存。以相同的清單再次詢問時，會立即得到答案。</li></ul>
 <pre><code class="language-js">const chosen = start.choose ? await indium.prompt.files(files) : files;
 </code></pre>
 <h2 id="promptfolder"><code>prompt.folder()</code></h2>
 <pre class="signature"><code class="language-ts">indium.prompt.folder(options: { title?, message?, id?, write?: boolean, again?: boolean }): Promise&lt;Folder | null&gt;
 </code></pre>
-<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>prompt.folder</code></p>
-<p>讓使用者選一個資料夾，可以在外接硬碟上。回傳 <a href="/docs/files/#folder"><code>Folder</code></a>。</p>
-<dl><dt><code>write</code> <span class="type"><code>boolean</code></span> <span class="other">預設 <code>false</code></span></dt><dd>要寫入。使用者看得到要的是讀取還是寫入</dd><dt><code>again</code> <span class="type"><code>boolean</code></span> <span class="other">預設 <code>false</code></span></dt><dd>就算選過也重新問</dd></dl>
-<ul><li>選過的會記得：同一個任務（UI 和守護進程自己的是同一個插件）再問同一個 <code>id</code>，直接得到上次的資料夾，App 重開後也是。</li><li>使用者在插件的設定頁看得到給了哪些資料夾，可以收回。</li><li>不能選 iCloud 雲碟的資料夾。</li></ul>
+<p class="call"><a href="/docs/runtime/#functions-the-program-calls">介面</a> <code>prompt.folder</code></p>
+<p>讓使用者選擇一個資料夾，並回傳 <a href="/docs/files/#folder"><code>Folder</code></a>。資料夾可以位於外接硬碟。</p>
+<dl><dt><code>write</code> <span class="type"><code>boolean</code></span> <span class="other">預設 <code>false</code></span></dt><dd>是否需要寫入。App 會向使用者說明插件要求的是讀取還是寫入</dd><dt><code>again</code> <span class="type"><code>boolean</code></span> <span class="other">預設 <code>false</code></span></dt><dd>即使已經選擇過，也重新詢問</dd></dl>
+<ul><li>App 會記住選擇的結果。同一個任務以同一個 <code>id</code> 再次詢問時，會直接得到上次的資料夾，App 重新啟動之後也一樣。由 UI 和守護進程本身提出的問題，以插件為單位記住。</li><li>使用者可以在插件的設定頁查看已經提供的資料夾，並收回權限。</li><li>不能選擇 iCloud 雲碟的資料夾。</li></ul>
 <pre><code class="language-js">const folder = await indium.prompt.folder({ title: '備份到', write: true });
 await folder.write('log.txt', '完成');
 </code></pre>
 <h2 id="promptweb"><code>prompt.web()</code></h2>
 <pre class="signature"><code class="language-ts">indium.prompt.web(options: { url: string; title?, message?, id? }, fn: (page: Page) =&gt; Promise&lt;any&gt;): Promise&lt;any&gt;
 </code></pre>
-<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>prompt.web</code>、<code>prompt.closed</code>、<code>prompt.end</code></p>
-<p>顯示一個網站給使用者操作，回傳 <code>fn</code> 的結果。<code>fn</code> 結束時網站就關掉。</p>
-<p><strong>錯誤</strong> <code>NotAllowedError</code>：網站不在 <code>web.navigate</code> 裡。</p>
+<p class="call"><a href="/docs/runtime/#functions-the-program-calls">介面</a> <code>prompt.web</code>、<code>prompt.closed</code>、<code>prompt.end</code></p>
+<p>顯示一個網站讓使用者操作，例如完成人機驗證。<code>fn</code> 會收到這個網頁，並決定什麼時候結束。<code>fn</code> 結束時網站關閉，<code>fn</code> 的結果就是這個函式的回傳值。</p>
+<p><strong>錯誤</strong> 網站沒有列在 <code>web.navigate</code> 時，丟出 <code>NotAllowedError</code>。</p>
 <pre><code class="language-js">const passed = await indium.prompt.web({ url: 'https://locker.example/check', title: '人機驗證' }, async (page) =&gt; {
   while (!(await page.evaluate(() =&gt; document.body.dataset.passed))) await new Promise((next) =&gt; setTimeout(next, 500));
   return true;
@@ -79,10 +86,10 @@ await folder.write('log.txt', '完成');
 <h2 id="promptpage"><code>prompt.page()</code></h2>
 <pre class="signature"><code class="language-ts">indium.prompt.page(options: { entry: string; params?: any; title?, message?, id? }): Promise&lt;any&gt;
 </code></pre>
-<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>prompt.page</code></p>
-<p>顯示插件自己的 HTML，回傳它給的值。</p>
-<p>那一頁裡有 <code>indiumPrompt</code>：</p>
-<div class="table pairs"><table><tbody><tr><td><code>indiumPrompt.params</code></td><td><code>params</code> 的內容</td></tr><tr><td><code>indiumPrompt.done(value)</code></td><td>回答</td></tr><tr><td><code>indiumPrompt.cancel()</code></td><td>取消</td></tr></tbody></table></div><p class="next"><a href="/docs/subtasks/">← 子任務</a><a href="/docs/storage/">資料 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#怎麼接">怎麼接</a></li><li><a href="#函式">函式</a></li><li><a href="#promptform">prompt.form()</a></li><li><a href="#promptfiles">prompt.files()</a></li><li><a href="#promptfolder">prompt.folder()</a></li><li><a href="#promptweb">prompt.web()</a></li><li><a href="#promptpage">prompt.page()</a></li></ul></aside></div>
+<p class="call"><a href="/docs/runtime/#functions-the-program-calls">介面</a> <code>prompt.page</code></p>
+<p>顯示插件自己的 HTML，並回傳該頁面提供的值。<code>entry</code> 是插件裡的檔名，<code>params</code> 是傳給頁面的資料。</p>
+<p>頁面可以使用 <code>indiumPrompt</code> 物件：</p>
+<div class="table pairs"><table><thead><tr><th>屬性或函式</th><th>說明</th></tr></thead><tbody><tr><td><code>indiumPrompt.params</code></td><td>傳入的 <code>params</code></td></tr><tr><td><code>indiumPrompt.done(value)</code></td><td>回答問題，<code>value</code> 是答案</td></tr><tr><td><code>indiumPrompt.cancel()</code></td><td>取消</td></tr></tbody></table></div><p class="next"><a href="/docs/subtasks/">← 子任務</a><a href="/docs/storage/">資料 →</a></p></main><aside class="toc"><h2>本頁內容</h2><ul><li><a href="#integration">串接方式</a></li><li><a href="#functions">函式</a></li><li><a href="#promptform">prompt.form()</a></li><li><a href="#promptfiles">prompt.files()</a></li><li><a href="#promptfolder">prompt.folder()</a></li><li><a href="#promptweb">prompt.web()</a></li><li><a href="#promptpage">prompt.page()</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

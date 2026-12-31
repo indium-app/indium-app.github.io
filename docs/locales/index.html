@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
 <title>多語言・Indium</title>
-<meta name="description" content="一種語言一個檔案：locales/&lt;語言&gt;.json。">
+<meta name="description" content="插件的翻譯。每種語言一個檔案，放在 locales 資料夾。">
 <meta property="og:title" content="多語言・Indium">
-<meta property="og:description" content="一種語言一個檔案：locales/&lt;語言&gt;.json。">
+<meta property="og:description" content="插件的翻譯。每種語言一個檔案，放在 locales 資料夾。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/locales/">
 <link rel="canonical" href="https://indium-app.github.io/docs/locales/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/locales/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/locales/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/locales/">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -26,13 +30,15 @@
     <a href="/docs/" aria-current="page">文件</a>
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
+  <a class="language" href="/en/docs/locales/" lang="en" hreflang="en" data-language="en">English</a>
 </header>
-<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/" aria-current=page>多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架說明</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 1 宣告</p><h1 id="多語言">多語言</h1><p class="lead">一種語言一個檔案：locales/&lt;語言&gt;.json。</p>
-<div class="table"><table><tbody><tr><td>可用</td><td>全部</td></tr><tr><td>宣告</td><td><code>language</code>、<code>defaultLanguage</code>，和 <code>locales/&lt;語言&gt;.json</code></td></tr></tbody></table></div>
-<p><code>plugin.json</code> 用一種語言寫，其他的各放一個檔案。語言用 BCP 47 的寫法，不限種類。</p>
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/" aria-current=page>多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架說明</a></li><li><a href="/docs/directory/">架設插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 1 宣告</p><h1 id="translations"><span id="多語言"></span>多語言</h1><p class="lead">插件的翻譯。每種語言一個檔案，放在 locales 資料夾。</p>
+<p>插件的名稱、說明、欄位和程式裡的文字都可以翻譯。<code>plugin.json</code> 本身使用一種語言，其他語言各自放在一個檔案裡，路徑是 <code>locales/&lt;語言&gt;.json</code>。App 依照使用者的語言選擇要顯示的版本。</p>
+<div class="table"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>可用的程式</td><td>所有程式</td></tr><tr><td>宣告</td><td><code>language</code>、<code>defaultLanguage</code>，以及 <code>locales/&lt;語言&gt;.json</code></td></tr></tbody></table></div>
+<p>語言使用 BCP 47 的標記，種類沒有限制。<code>language</code> 是 <code>plugin.json</code> 使用的語言，<code>defaultLanguage</code> 是找不到使用者語言時的選擇。</p>
 <pre><code class="language-json">{ "name": "範例", "language": "zh-Hant", "defaultLanguage": "en" }
 </code></pre>
-<p><code>locales/en.json</code>：</p>
+<p>對應的 <code>locales/en.json</code>：</p>
 <pre><code class="language-json">{
   "name": "Example",
   "summary": "Downloads albums from photos.example.",
@@ -42,29 +48,30 @@
   "texts": { "找不到這本相簿。": "This album wasn't found." }
 }
 </code></pre>
-<h2 id="語言檔">語言檔</h2>
-<div class="table pairs"><table><thead><tr><th>屬性</th><th></th></tr></thead><tbody><tr><td><code>name</code>、<code>summary</code>、<code>description</code></td><td></td></tr><tr><td><code>settings</code>、<code>newTask</code>、<code>taskOptions</code>、<code>taskInfo</code></td><td>欄位的 <code>name</code> 對 <code>title</code>、<code>description</code>、<code>options</code>（選項的 <code>value</code> 對文字）</td></tr><tr><td><code>accounts</code>、<code>pages</code>、<code>linkMenu</code></td><td>id 對文字</td></tr><tr><td><code>browser</code></td><td><code>title</code>，和 <code>toolbar</code>（按鈕的 id 對文字）</td></tr><tr><td><code>texts</code></td><td>程式裡的句子</td></tr></tbody></table></div>
-<p>沒翻的顯示原文。<code>defaultLanguage</code> 一定要有那個語言的檔案，不然不能安裝。</p>
-<h2 id="選擇順序">選擇順序</h2>
-<ol><li>使用者的語言，照順序。<code>zh-TW</code> 找得到 <code>zh-Hant</code>，<code>pt-PT</code> 找得到 <code>pt</code>。</li><li><code>defaultLanguage</code>。</li><li>英文。</li><li>原文。沒寫 <code>language</code> 的直接到這裡。</li></ol>
+<h2 id="language-files"><span id="語言檔"></span>語言檔</h2>
+<div class="table pairs"><table><thead><tr><th>屬性</th><th>說明</th></tr></thead><tbody><tr><td><code>name</code>、<code>summary</code>、<code>description</code></td><td>插件的名稱、簡介和詳細說明</td></tr><tr><td><code>settings</code>、<code>newTask</code>、<code>taskOptions</code>、<code>taskInfo</code></td><td>欄位的翻譯。以欄位的 <code>name</code> 對應到 <code>title</code>、<code>description</code> 和 <code>options</code>，<code>options</code> 再以選項的 <code>value</code> 對應到文字</td></tr><tr><td><code>accounts</code>、<code>pages</code>、<code>linkMenu</code></td><td>以 id 對應到文字</td></tr><tr><td><code>browser</code></td><td>瀏覽器的 <code>title</code> 和 <code>toolbar</code>，<code>toolbar</code> 以按鈕的 id 對應到文字</td></tr><tr><td><code>texts</code></td><td>程式裡使用的句子</td></tr></tbody></table></div>
+<p>沒有翻譯的項目會顯示原文。<code>defaultLanguage</code> 指定的語言必須有對應的檔案，否則插件不能安裝。</p>
+<h2 id="order-of-selection"><span id="選擇順序"></span>選擇順序</h2>
+<p>App 依照以下的順序選擇語言，採用第一個找到的版本：</p>
+<ol><li>使用者的語言，依照偏好的順序。<code>zh-TW</code> 可以對應到 <code>zh-Hant</code>，<code>pt-PT</code> 可以對應到 <code>pt</code>。</li><li><code>defaultLanguage</code>。</li><li>英文。只有宣告了 <code>language</code>、但沒有宣告 <code>defaultLanguage</code> 的插件適用這一步。</li><li><code>plugin.json</code> 的原文。</li></ol>
 <h2 id="texts"><code>texts</code></h2>
 <pre class="signature"><code class="language-ts">indium.texts: { [text: string]: string }
 </code></pre>
-<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>context.texts</code></p>
-<p>目前語言的句子，原文對譯文。原文的語言是空的。</p>
+<p class="call"><a href="/docs/runtime/#functions-the-program-calls">介面</a> <code>context.texts</code></p>
+<p>目前語言的句子，以原文對應到譯文。目前語言就是原文時，內容是空的。</p>
 <pre><code class="language-js">const t = (text) =&gt; indium.texts[text] ?? text;
 throw new MessageError(t('找不到這本相簿。'));
 </code></pre>
 <h2 id="language"><code>language</code></h2>
 <pre class="signature"><code class="language-ts">indium.language: string | null
 </code></pre>
-<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>context.language</code></p>
-<p>選到的語言。是原文，又沒有寫 <code>language</code> 時是 <code>null</code>。</p>
+<p class="call"><a href="/docs/runtime/#functions-the-program-calls">介面</a> <code>context.language</code></p>
+<p>App 選擇的語言。採用原文而且插件沒有宣告 <code>language</code> 時，值是 <code>null</code>。</p>
 <h2 id="languages"><code>languages</code></h2>
 <pre class="signature"><code class="language-ts">indium.languages: string[]
 </code></pre>
-<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>context.languages</code></p>
-<p>使用者的語言，喜歡的在前。插件自己的畫面用 <code>navigator.language</code>。</p><p class="next"><a href="/docs/settings/">← 設定和登入</a><a href="/docs/ui/">UI →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#語言檔">語言檔</a></li><li><a href="#選擇順序">選擇順序</a></li><li><a href="#texts">texts</a></li><li><a href="#language">language</a></li><li><a href="#languages">languages</a></li></ul></aside></div>
+<p class="call"><a href="/docs/runtime/#functions-the-program-calls">介面</a> <code>context.languages</code></p>
+<p>使用者的語言，依照偏好的順序排列。插件的頁面使用 <code>navigator.language</code> 取得語言。</p><p class="next"><a href="/docs/settings/">← 設定和登入</a><a href="/docs/ui/">UI →</a></p></main><aside class="toc"><h2>本頁內容</h2><ul><li><a href="#language-files">語言檔</a></li><li><a href="#order-of-selection">選擇順序</a></li><li><a href="#texts">texts</a></li><li><a href="#language">language</a></li><li><a href="#languages">languages</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

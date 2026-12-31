@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Data - Indium</title>
+<meta name="description" content="The user&#x27;s settings, data that the plug-in stores, and logins on websites. All programs of a plug-in share the same data.">
+<meta property="og:title" content="Data - Indium">
+<meta property="og:description" content="The user&#x27;s settings, data that the plug-in stores, and logins on websites. All programs of a plug-in share the same data.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/storage/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/storage/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/storage/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/storage/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/storage/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/storage/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/" aria-current=page>Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 3 App</p><h1 id="data"><span id="資料"></span>Data</h1><p class="lead">The user&#x27;s settings, data that the plug-in stores, and logins on websites. All programs of a plug-in share the same data.</p>
+<p>The app keeps three kinds of data for each plug-in. The UI, every task and the daemon of a plug-in see the same data, so it is also the way in which programs share content.</p>
+<ul><li><strong>Settings</strong> are the values that the user filled in on the <a href="/en/docs/settings/">settings page of the plug-in</a>. Programs can read them but not change them.</li><li><strong>Storage</strong> is text that the programs store themselves. It is kept when the plug-in is updated.</li><li><strong>Logins</strong> are the cookies that result from signing in to a website in the <a href="/en/docs/settings/#accounts">sign-in window</a>. Programs can use them for connections but cannot always see their content.</li></ul>
+<p>Progress that only concerns one task does not belong here. Use <a href="/en/docs/report/#save"><code>indium.save()</code></a> for it.</p>
+<h2 id="integration"><span id="怎麼接"></span><span id="串接方式"></span>Integration</h2>
+<div class="table"><table><thead><tr><th>Runtime</th><th>Settings</th><th>Storage</th><th>Login</th></tr></thead><tbody><tr><td><a href="/en/docs/js/">JS</a></td><td><a href="#settings"><code>indium.settings</code></a></td><td><a href="#storageget"><code>indium.storage</code></a></td><td><a href="#login"><code>credentials: 'jar'</code></a> of <code>fetch</code>, and <a href="#jarhas"><code>indium.jar</code></a></td></tr><tr><td><a href="/en/docs/wasm/">WASM</a></td><td><code>context.settings</code></td><td><code>storage.*</code></td><td><code>credentials</code> of <code>http.fetch</code>, and <code>jar.*</code></td></tr><tr><td><a href="/en/docs/linux/">Linux</a></td><td><a href="/en/docs/linux/#settings"><code>/indium/settings/&lt;name&gt;</code></a> or <code>context.settings</code></td><td><code>storage.*</code>, or files in <a href="/en/docs/linux/#files"><code>/indium/data</code></a></td><td>The same as WASM</td></tr></tbody></table></div>
+<h2 id="functions"><span id="函式"></span>Functions</h2>
+<div class="table summary"><table><tbody><tr><td><a href="#settings"><code>settings</code></a></td><td>The settings that the user filled in, by the <code>name</code> of the field</td></tr><tr><td><a href="#storageget"><code>storage.get()</code></a></td><td>Reads a value</td></tr><tr><td><a href="#storageset"><code>storage.set()</code></a></td><td>Stores a value and replaces an older value of the same name</td></tr><tr><td><a href="#storageremove"><code>storage.remove()</code></a></td><td>Deletes a value</td></tr><tr><td><a href="#storagekeys"><code>storage.keys()</code></a></td><td>Returns all names that are stored</td></tr><tr><td><a href="#needslogin"><code>needsLogin()</code></a></td><td>States that a login is needed to resolve a link</td></tr><tr><td><a href="#needssettings"><code>needsSettings()</code></a></td><td>States that settings must be filled in first</td></tr><tr><td><a href="#jarhas"><code>jar.has()</code></a></td><td>Checks whether a cookie of a host exists</td></tr><tr><td><a href="#jarread"><code>jar.read()</code></a></td><td>Reads the cookies that are sent with a connection to a URL</td></tr><tr><td><a href="#jarclear"><code>jar.clear()</code></a></td><td>Deletes all cookies of the plug-in, which signs the user out</td></tr><tr><td><a href="#jarsave"><code>jar.save()</code></a></td><td>Saves the current login under a name, so that the plug-in can switch between several accounts</td></tr><tr><td><a href="#jarload"><code>jar.load()</code></a></td><td>Switches to a login that was saved before</td></tr><tr><td><a href="#jarremove"><code>jar.remove()</code></a></td><td>Deletes a login that was saved before</td></tr><tr><td><a href="#jarlist"><code>jar.list()</code></a></td><td>Returns the names of all saved logins</td></tr></tbody></table></div>
+<h2 id="settings"><code>settings</code></h2>
+<pre class="signature"><code class="language-ts">indium.settings: { [name: string]: any }
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>context.settings</code></p>
+<p>The settings that the user filled in, by the <code>name</code> of the field.</p>
+<pre><code class="language-js">const quality = indium.settings.quality;
+</code></pre>
+<p>When the user saves new settings, running programs receive the event <a href="/en/docs/ui/#settings"><code>settings</code></a>. In Linux, settings are also available as <a href="/en/docs/linux/#settings">files</a>.</p>
+<h2 id="storage"><span id="儲存"></span>Storage</h2>
+<p><code>indium.storage</code> stores text under names. It needs the permission <a href="/en/docs/permissions/"><code>storage</code></a>. All functions are synchronous. Data of other types must be converted to text first, for example to JSON. The content is kept when the plug-in is updated.</p>
+<h2 id="storageget"><code>storage.get()</code></h2>
+<pre class="signature"><code class="language-ts">indium.storage.get(key: string): string | null
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>storage.get</code></p>
+<p>Reads a value. The result is <code>null</code> if the name does not exist.</p>
+<h2 id="storageset"><code>storage.set()</code></h2>
+<pre class="signature"><code class="language-ts">indium.storage.set(key: string, value: string): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>storage.set</code></p>
+<p>Stores a value and replaces an older value of the same name.</p>
+<p><strong>Errors</strong> After one of these errors, the new value was not stored, and the old one still exists:</p>
+<div class="table pairs"><table><thead><tr><th>Error</th><th>Reason</th></tr></thead><tbody><tr><td><code>QuotaExceededError</code></td><td>There is not enough space</td></tr><tr><td><code>InvalidStateError</code></td><td>Writing is not possible at the moment, for example because the device was not unlocked after a restart</td></tr></tbody></table></div>
+<h2 id="storageremove"><code>storage.remove()</code></h2>
+<pre class="signature"><code class="language-ts">indium.storage.remove(key: string): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>storage.remove</code></p>
+<p>Deletes a value. The possible errors are those of <code>set()</code>.</p>
+<h2 id="storagekeys"><code>storage.keys()</code></h2>
+<pre class="signature"><code class="language-ts">indium.storage.keys(): string[]
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>storage.keys</code></p>
+<p>Returns all names that are stored.</p>
+<p>This example stores a list as JSON:</p>
+<pre><code class="language-js">const links = JSON.parse(indium.storage.get('links') ?? '[]');
+indium.storage.set('links', JSON.stringify([...links, url]));
+</code></pre>
+<h2 id="login"><span id="登入"></span>Login</h2>
+<p>After the user has signed in to a website in the app's sign-in window, programs can use this login for their connections. This needs the permission <a href="/en/docs/permissions/"><code>cookies</code></a>. Programs do not see the user's password. Whether they can see the content of the cookies depends on the <a href="#jarread">declared permissions</a>.</p>
+<p>A login can be used in these places:</p>
+<div class="table"><table><thead><tr><th>Place</th><th>Form</th></tr></thead><tbody><tr><td><a href="/en/docs/network/"><code>fetch</code></a></td><td><code>credentials: 'jar'</code></td></tr><tr><td><a href="/en/docs/types/#requestspec"><code>RequestSpec</code></a></td><td><code>cookies: 'jar'</code></td></tr><tr><td><a href="/en/docs/media/"><code>indium.ffmpeg</code></a></td><td><code>credentials: 'jar'</code></td></tr></tbody></table></div>
+<h2 id="needslogin"><code>needsLogin()</code></h2>
+<pre class="signature"><code class="language-ts">indium.needsLogin(account?: string, message?: string): Needs
+</code></pre>
+<p>States that a login is needed to resolve a link. It is returned or thrown by <a href="/en/docs/engine/#engineonadd"><code>onAdd</code></a>. The app opens the sign-in window and calls <code>onAdd</code> again after the user has signed in. Without <code>account</code>, the first account is used.</p>
+<p>If a login expires while a task runs, the task program uses <a href="/en/docs/report/#state"><code>indium.state({ needsLogin: true })</code></a>. For files that built-in engines download with <code>cookies: 'jar'</code>, status 401 and 403 are handled automatically. The same applies to <a href="/en/docs/subtasks/#expired-login">subtasks</a>.</p>
+<h2 id="needssettings"><code>needsSettings()</code></h2>
+<pre class="signature"><code class="language-ts">indium.needsSettings(message?: string): Needs
+</code></pre>
+<p>States that settings must be filled in first. It is returned or thrown by <a href="/en/docs/engine/#engineonadd"><code>onAdd</code></a>. The app opens the settings page of the plug-in.</p>
+<h2 id="jarhas"><code>jar.has()</code></h2>
+<pre class="signature"><code class="language-ts">indium.jar.has(host: string, name: string): Promise&lt;boolean&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>jar.has</code></p>
+<p>Checks whether a cookie of a host exists. This usually serves to find out whether the user has signed in.</p>
+<pre><code class="language-js">if (!(await indium.jar.has('photos.example', 'session'))) return indium.needsLogin('site', 'Only members can see this album');
+</code></pre>
+<h2 id="jarread"><code>jar.read()</code></h2>
+<pre class="signature"><code class="language-ts">indium.jar.read(url: string): Promise&lt;{ name, value, domain, path, secure, httpOnly, expires }[]&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>jar.read</code></p>
+<p>Reads the cookies that are sent with a connection to a URL. <code>expires</code> is the time of expiry in seconds. It is <code>null</code> for cookies that end when the browser is closed.</p>
+<p>The declared permissions decide whether reading is possible:</p>
+<div class="table pairs"><table><thead><tr><th>Declared permissions</th><th>Result</th></tr></thead><tbody><tr><td>Only <code>cookies: "managed"</code></td><td>The login can be used, but the cookies cannot be seen</td></tr><tr><td>Only <code>sockets</code></td><td>There is no login to use</td></tr><tr><td><code>cookies: "managed"</code> and <code>sockets</code></td><td>The cookies can be read. The app cannot control what a program with its own connections sends, so the installation tells the user that the plug-in can "Read logins"</td></tr><tr><td><code>cookies: "read"</code></td><td>The cookies can be read</td></tr></tbody></table></div>
+<p>It does not matter in which section <code>sockets</code> is declared. A program can only read cookies of <a href="/en/docs/permissions/">websites that its section declares</a>. Reading those of other websites throws a <code>NotAllowedError</code>.</p>
+<h2 id="jarclear"><code>jar.clear()</code></h2>
+<pre class="signature"><code class="language-ts">indium.jar.clear(): Promise&lt;void&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>jar.clear</code></p>
+<p>Deletes all cookies of the plug-in, which signs the user out.</p>
+<h2 id="jarsave"><code>jar.save()</code></h2>
+<pre class="signature"><code class="language-ts">indium.jar.save(name: string): Promise&lt;void&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>jar.save</code></p>
+<p>Saves the current login under a name, so that the plug-in can switch between several accounts.</p>
+<h2 id="jarload"><code>jar.load()</code></h2>
+<pre class="signature"><code class="language-ts">indium.jar.load(name: string): Promise&lt;void&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>jar.load</code></p>
+<p>Switches to a login that was saved before.</p>
+<h2 id="jarremove"><code>jar.remove()</code></h2>
+<pre class="signature"><code class="language-ts">indium.jar.remove(name: string): Promise&lt;void&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>jar.remove</code></p>
+<p>Deletes a login that was saved before.</p>
+<h2 id="jarlist"><code>jar.list()</code></h2>
+<pre class="signature"><code class="language-ts">indium.jar.list(): Promise&lt;string[]&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>jar.list</code></p>
+<p>Returns the names of all saved logins.</p><p class="next"><a href="/en/docs/prompt/">← Prompts</a><a href="/en/docs/network/">Network →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#integration">Integration</a></li><li><a href="#functions">Functions</a></li><li><a href="#settings">settings</a></li><li><a href="#storage">Storage</a></li><li><a href="#storageget">storage.get()</a></li><li><a href="#storageset">storage.set()</a></li><li><a href="#storageremove">storage.remove()</a></li><li><a href="#storagekeys">storage.keys()</a></li><li><a href="#login">Login</a></li><li><a href="#needslogin">needsLogin()</a></li><li><a href="#needssettings">needsSettings()</a></li><li><a href="#jarhas">jar.has()</a></li><li><a href="#jarread">jar.read()</a></li><li><a href="#jarclear">jar.clear()</a></li><li><a href="#jarsave">jar.save()</a></li><li><a href="#jarload">jar.load()</a></li><li><a href="#jarremove">jar.remove()</a></li><li><a href="#jarlist">jar.list()</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

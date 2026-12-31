@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Subtasks - Indium</title>
+<meta name="description" content="The engines built into the app download files into the task&#x27;s folder. The user is not asked, and nothing is added to the download list.">
+<meta property="og:title" content="Subtasks - Indium">
+<meta property="og:description" content="The engines built into the app download files into the task&#x27;s folder. The user is not asked, and nothing is added to the download list.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/subtasks/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/subtasks/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/subtasks/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/subtasks/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/subtasks/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/subtasks/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/" aria-current=page>Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 3 App</p><h1 id="subtasks"><span id="子任務"></span>Subtasks</h1><p class="lead">The engines built into the app download files into the task&#x27;s folder. The user is not asked, and nothing is added to the download list.</p>
+<p>A subtask is a download that a plug-in's task passes to an engine built into the app. The file is downloaded into the folder of the task. The user is not asked, and the download list does not show another task for it.</p>
+<p>Large files should be downloaded with subtasks and not with <code>fetch</code>. Subtasks can be resumed, and they continue while the app is in the background.</p>
+<div class="table"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody><tr><td>Available in</td><td>Task. A daemon uses <code>create</code> of <a href="/en/docs/daemon/#task"><code>indium.task(id)</code></a></td></tr><tr><td>Permission</td><td><a href="/en/docs/permissions/"><code>network</code></a></td></tr></tbody></table></div>
+<div class="table summary"><table><tbody><tr><td><a href="#create"><code>create()</code></a></td><td>Creates a subtask</td></tr><tr><td><a href="#subtask"><code>Subtask</code></a></td><td>A subtask</td></tr></tbody></table></div>
+<h2 id="create"><code>create()</code></h2>
+<pre class="signature"><code class="language-ts">indium.create(options: SubtaskOptions): Promise&lt;Subtask&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>subtasks.create</code></p>
+<p>Creates a subtask. News about it is sent to <a href="/en/docs/engine/#engineonchild"><code>onChild</code></a>.</p>
+<p><strong>Parameter</strong> <code>SubtaskOptions</code></p>
+<dl><dt><code>files</code> <span class="type"><a href="/en/docs/types/#filespec"><code>FileSpec[]</code></a></span></dt><dd>The files to download. Without <code>name</code>, the file name comes from the server. URLs must be complete</dd><dt><code>engine</code> <span class="type"><code>string</code></span> <span class="other">default <code>builtin/http</code>; with <code>proxy</code>, <code>fingerprint</code> or <code>skipVerify</code>, <code>builtin/libcurl</code></span></dt><dd>The engine: <code>builtin/*</code>, or <code>auto</code> to let the app choose</dd><dt><code>options</code> <span class="type"><code>object</code></span></dt><dd><a href="/en/docs/types/#options-of-the-built-in-engines">Options for the engine</a></dd><dt><code>firewall</code> <span class="type"><a href="/en/docs/permissions/#firewall"><code>FirewallRules</code></a></span></dt><dd>Additional firewall rules. They can only be stricter than those of the plug-in</dd></dl>
+<p><strong>Errors</strong> A <code>TypeError</code> is thrown in these cases: the engine is not a built-in one; there are no files; a reference was used before; a file made by a web page is combined with other files; a subtask is created inside a subtask.</p>
+<p><strong>Notes</strong></p>
+<ul><li>Subtasks are paused and deleted together with their task.</li><li>A file only appears in the task's folder after it has finished downloading. It replaces a file of the same name.</li><li>The number of files that a task downloads at the same time is limited. The user can change the limit in the settings; the default is 16. Files above the limit wait in a queue with the <code>state</code> <code>queued</code>. Files that the user is playing come first.</li></ul>
+<pre><code class="language-js">await indium.create({
+  files: [{ name: 'video.mp4', request: { url: descriptor.requests[0].url } }],
+  engine: 'builtin/hls',
+});
+</code></pre>
+<h2 id="expired-login"><span id="登入過期"></span>Expired login</h2>
+<p>When a subtask whose request uses <code>cookies: 'jar'</code> receives status 401 or 403, the app treats this as an expired login and not as a failure. It proceeds in this order:</p>
+<ol><li><code>needsLogin</code> of the subtask becomes <code>true</code>. Subtasks that are downloading continue, and those that have not started wait.</li><li>The task shows "Sign-in Needed".</li><li>After the user has signed in, the subtasks that stopped are downloaded again with the new login. A subtask only becomes <code>failed</code> if it receives 401 or 403 again after the login.</li></ol>
+<p>The app handles all of this, and the program does not have to do anything. A subtask without <code>cookies: 'jar'</code> becomes <code>failed</code> when it receives 401 or 403.</p>
+<h2 id="subtask"><code>Subtask</code></h2>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>subtask.pause</code>, <code>subtask.resume</code>, <code>subtask.remove</code></p>
+<p>A subtask. The properties of the object show the state at the time it was returned.</p>
+<dl><dt><code>kind</code>, <code>id</code>, <code>engine</code> <span class="type"><code>string</code></span></dt><dd>The kind, the identifier and the engine. <code>kind</code> is <code>subtask</code>, see <a href="/en/docs/types/#handle">handle</a></dd><dt><code>state</code> <span class="type"><a href="/en/docs/tasks/#taskstate"><code>TaskState</code></a></span></dt><dd>The state of the subtask</dd><dt><code>received</code> <span class="type"><code>number</code></span></dt><dd>The number of bytes downloaded</dd><dt><code>expected</code> <span class="type"><code>number</code></span></dt><dd>The total number of bytes, only if known</dd><dt><code>files</code> <span class="type"><code>{ path, size, received }[]</code></span></dt><dd>The locations, sizes and progress of the files in the task's folder</dd><dt><code>error</code> <span class="type"><code>string</code></span></dt><dd>The reason of a failure, only after a failure</dd><dt><code>needsLogin</code> <span class="type"><code>boolean</code></span></dt><dd>Whether it is <a href="#expired-login">waiting for the user to sign in</a></dd><dt><code>pause()</code>, <code>resume()</code>, <code>remove()</code> <span class="type"><code>() =&gt; Promise&lt;void&gt;</code></span></dt><dd>Pauses, resumes or deletes the subtask</dd></dl>
+<p>The object that <code>create()</code> returns only has <code>kind</code>, <code>id</code>, <code>engine</code> and the functions. The other properties are in the objects from <a href="/en/docs/engine/#engineonchild"><code>onChild</code></a> and <a href="/en/docs/engine/#engineonstart"><code>start.children</code></a>.</p><p class="next"><a href="/en/docs/report/">← Reports</a><a href="/en/docs/prompt/">Prompts →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#create">create()</a></li><li><a href="#expired-login">Expired login</a></li><li><a href="#subtask">Subtask</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

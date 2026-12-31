@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Background pages - Indium</title>
+<meta name="description" content="Opening web pages that the user does not see, operating them, and receiving the files they provide.">
+<meta property="og:title" content="Background pages - Indium">
+<meta property="og:description" content="Opening web pages that the user does not see, operating them, and receiving the files they provide.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/web/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/web/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/web/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/web/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/web/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/web/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/" aria-current=page>Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 3 App</p><h1 id="background-pages"><span id="背景網頁"></span>Background pages</h1><p class="lead">Opening web pages that the user does not see, operating them, and receiving the files they provide.</p>
+<p>On some websites, the download link is created by a program in the page or only appears after a button is pressed. With background pages, a plug-in's program can load such pages, read their content, press their buttons and receive the files they provide. The user does not see any of it.</p>
+<div class="table"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody><tr><td>Available in</td><td>Task, UI, daemon (with <a href="/en/docs/daemon/#task"><code>indium.task(id).web</code></a> for the pages of a task)</td></tr><tr><td>Permission</td><td><a href="/en/docs/permissions/#web"><code>web.navigate</code></a></td></tr></tbody></table></div>
+<p>Background pages share their logins with the plug-in's browser. They close when the program ends. If the user has to operate a page, use <a href="/en/docs/prompt/#promptweb"><code>prompt.web()</code></a>.</p>
+<div class="table summary"><table><tbody><tr><td><a href="#webopen"><code>web.open()</code></a></td><td>Opens a page and returns after it has loaded</td></tr><tr><td><a href="#webpages"><code>web.pages()</code></a></td><td>Returns all background pages that are open</td></tr><tr><td><a href="#page"><code>Page</code></a></td><td>A background page</td></tr><tr><td><a href="#pageevent"><code>PageEvent</code></a></td><td>News from a background page</td></tr></tbody></table></div>
+<h2 id="webopen"><code>web.open()</code></h2>
+<pre class="signature"><code class="language-ts">indium.web.open(options?: string | OpenOptions): Promise&lt;Page&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>web.open</code></p>
+<p>Opens a page and returns after it has loaded. The parameter is a URL or an <code>OpenOptions</code> object.</p>
+<p><strong>Parameter</strong> <code>OpenOptions</code></p>
+<dl><dt><code>url</code> <span class="type"><code>string</code></span> <span class="other">default a blank page</span></dt><dd>The URL to open</dd><dt><code>until</code> <span class="type"><code>'load' | 'domcontentloaded'</code></span> <span class="other">default <code>'load'</code></span></dt><dd>The stage of loading to wait for</dd><dt><code>timeout</code> <span class="type"><code>number</code></span> <span class="other">default <code>30</code></span></dt><dd>The longest time to wait, from 1 to 300 seconds. It counts toward the 60 seconds of a handler</dd><dt><code>userAgent</code> <span class="type"><code>string</code></span></dt><dd>The user agent of the page</dd><dt><code>record</code> <span class="type"><code>'mse'</code></span></dt><dd>Turns MSE recording on, see <a href="#page"><code>Page.record</code></a></dd></dl>
+<p><strong>Errors</strong></p>
+<div class="table"><table><thead><tr><th>Error</th><th>Reason</th></tr></thead><tbody><tr><td><code>TypeError</code></td><td>The URL is neither http nor https</td></tr><tr><td><code>NetworkError</code></td><td>The page failed to load</td></tr><tr><td><code>AbortError</code></td><td>The navigation was blocked or became a download, or the page was closed</td></tr></tbody></table></div>
+<h2 id="webpages"><code>web.pages()</code></h2>
+<pre class="signature"><code class="language-ts">indium.web.pages(): Promise&lt;Page[]&gt;
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>web.pages</code></p>
+<p>Returns all background pages that are open.</p>
+<h2 id="page"><code>Page</code></h2>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>page.navigate</code>, <code>page.back</code>, <code>page.forward</code>, <code>page.reload</code>, <code>page.stop</code>, <code>page.state</code>, <code>page.evaluate</code>, <code>page.addScript</code>, <code>page.record</code>, <code>page.close</code></p>
+<p>A background page. The properties of the object show the state at the time it was returned.</p>
+<dl><dt><code>kind</code>, <code>id</code>, <code>title</code> <span class="type"><code>string</code></span></dt><dd>The kind, the identifier and the title. <code>kind</code> is <code>page</code>, see <a href="/en/docs/types/#handle">handle</a></dd><dt><code>url</code> <span class="type"><code>string | null</code></span></dt><dd>The current URL</dd><dt><code>loading</code> <span class="type"><code>boolean</code></span></dt><dd>Whether the page is loading</dd><dt><code>given</code> <span class="type"><code>boolean</code></span></dt><dd>Whether it is a <a href="/en/docs/types/#tabs">tab transferred</a> from the browser</dd><dt><code>moved</code> <span class="type"><code>boolean</code></span></dt><dd>Whether the page was passed to a subtask. It cannot be closed then</dd><dt><code>gone</code> <span class="type"><code>string | null</code></span></dt><dd>The reason why a transferred tab is not available, see <a href="/en/docs/types/#handle">handle</a></dd></dl>
+<div class="table"><table><thead><tr><th>Function</th><th>Returns</th><th>Description</th></tr></thead><tbody><tr><td><code>navigate(url, { until?, timeout? }?)</code></td><td><code>Promise&lt;Page&gt;</code></td><td>Opens a URL. The errors are those of <code>open()</code></td></tr><tr><td><code>back()</code>, <code>forward()</code>, <code>reload()</code>, <code>stop()</code></td><td><code>Promise&lt;void&gt;</code></td><td>Goes back, goes forward, reloads, stops loading</td></tr><tr><td><code>state()</code></td><td><code>Promise&lt;Page&gt;</code></td><td>Returns the current state</td></tr><tr><td><code>evaluate(script, arg?)</code></td><td><code>Promise&lt;any&gt;</code></td><td>Runs a program in the page and returns the result, like <code>evaluate</code> of a <a href="/en/docs/browser/#tab"><code>Tab</code></a></td></tr><tr><td><code>addScript(script, { runAt? }?)</code></td><td><code>Promise&lt;void&gt;</code></td><td>Adds a program that runs after every navigation. <code>runAt</code> is <code>'start'</code> (default, before the programs of the page) or <code>'end'</code>. The program can use <code>host.post(data)</code></td></tr><tr><td><code>record('mse', on?)</code></td><td><code>Promise&lt;void&gt;</code></td><td>Turns MSE recording on (default) or off, beginning with the next load. While it is on, <code>mediaSource</code> is sent when the page wants to play with MSE. It needs <code>mse</code> in <code>web.sniff</code></td></tr><tr><td><code>close()</code></td><td><code>Promise&lt;void&gt;</code></td><td>Closes the page</td></tr></tbody></table></div>
+<p>After the page was closed, these functions throw an <code>InvalidStateError</code>.</p>
+<h2 id="pageevent"><code>PageEvent</code></h2>
+<p>News from a background page. A task or daemon receives it through <a href="/en/docs/engine/#engineonpage"><code>indium.engine.onPage</code></a>, the UI through the event <a href="/en/docs/ui/#page"><code>page</code></a>. Every event has <code>type</code> and <code>page</code>.</p>
+<div class="table"><table><thead><tr><th><code>type</code></th><th>Other properties</th><th>Sent when</th></tr></thead><tbody><tr><td><code>navigation</code></td><td><code>state</code>: <code>committed</code>, <code>finished</code>, <code>failed</code>; <code>error</code></td><td>The page navigates</td></tr><tr><td><code>message</code></td><td><code>data</code>, <code>url</code>, <code>mainFrame</code></td><td>A script calls <code>host.post()</code></td></tr><tr><td><code>download</code></td><td><code>ref</code>, <code>url</code>, <code>method</code>, <code>name</code>, <code>size</code>, <code>mime</code>, <code>content</code>: <code>http</code>, <code>blob</code>, <code>data</code>, <code>other</code></td><td>The page wants to download a file</td></tr><tr><td><code>mediaSource</code></td><td><code>ref</code>, <code>title</code>, <code>url</code></td><td>The page wants to play a video while recording is on</td></tr><tr><td><code>closed</code></td><td><code>by</code>: <code>program</code>, <code>page</code>, <code>user</code>, <code>task</code></td><td>The page was closed</td></tr></tbody></table></div>
+<p>The <a href="/en/docs/types/#references">reference</a> <code>ref</code> of an event must be passed to <a href="/en/docs/subtasks/#create"><code>indium.create</code></a> before the handler ends. Otherwise the download is cancelled, and a video plays as usual.</p>
+<pre><code class="language-js">indium.engine.onPage(async (event) =&gt; {
+  if (event.type === 'download') await indium.create({ files: [{ ref: event.ref }] });
+});
+</code></pre>
+<h2 id="example"><span id="範例"></span>Example</h2>
+<p>This plug-in downloads files from pages that ask for a password. It opens the page in the background, asks the user for the password, fills it in and presses the download button of the page.</p>
+<figure><figcaption>locker/plugin.json</figcaption><pre><code class="language-json">{
+  "id": "locker",
+  "name": "Locked Files",
+  "version": "1.0.0",
+  "apiVersion": "1.0.0",
+  "author": "Your name",
+  "summary": "Downloads files from locker.example that ask for a password in the page.",
+  "type": "task",
+  "engine": {
+    "env": "js",
+    "entry": "engine.js",
+    "accepts": { "urls": ["*://locker.example/f/*"] },
+    "permissions": {
+      "network": ["locker.example", "*.locker.example"],
+      "web": { "navigate": ["locker.example"] }
+    }
+  }
+}
+</code></pre></figure>
+<figure><figcaption>locker/engine.js</figcaption><pre><code class="language-js">indium.engine.onStart(async (start) =&gt; {
+  const [child] = start.children;
+  if (child) return follow(child); // started again: a subtask has it already
+  const page = await indium.web.open({ url: start.descriptor.requests[0].url });
+  const locked = await page.evaluate(() =&gt; document.querySelector('#password') !== null);
+  let password = '';
+  if (locked) {
+    const answer = await indium.prompt.form({
+      title: 'This file has a password',
+      fields: [{ name: 'password', title: 'Password', type: 'secret', required: true }],
+    });
+    if (!answer) return indium.state({ failed: 'No password was entered.' });
+    password = answer.password;
+  }
+  await page.evaluate((password) =&gt; {
+    if (password) document.querySelector('#password').value = password;
+    document.querySelector('#download').click();
+  }, password);
+});
+
+// The file the page sends after the click arrives here.
+indium.engine.onPage(async (event) =&gt; {
+  if (event.type !== 'download') return;
+  try {
+    await indium.create({ files: [{ ref: event.ref, name: event.name }] });
+  } catch (error) {
+    indium.state({ failed: error.message });
+  }
+});
+
+indium.engine.onChild(({ child }) =&gt; follow(child));
+
+function follow(child) {
+  if (child.state === 'failed') return indium.state({ failed: child.error });
+  if (child.state !== 'completed') return indium.progress({ received: child.received, expected: child.expected });
+  indium.files(child.files);
+  indium.state('completed');
+}
+</code></pre></figure><p class="next"><a href="/en/docs/browser/">← Browser</a><a href="/en/docs/task/">Tasks →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#webopen">web.open()</a></li><li><a href="#webpages">web.pages()</a></li><li><a href="#page">Page</a></li><li><a href="#pageevent">PageEvent</a></li><li><a href="#example">Example</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

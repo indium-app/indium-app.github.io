@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
 <title>更新紀錄・Indium</title>
 <meta name="description" content="Indium 每一版改了什麼。">
 <meta property="og:title" content="更新紀錄・Indium">
@@ -11,6 +12,9 @@
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/changelog/">
 <link rel="canonical" href="https://indium-app.github.io/changelog/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/changelog/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/changelog/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/changelog/">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -26,8 +30,9 @@
     <a href="/docs/" data-section="docs">文件</a>
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
+  <a class="language" href="/en/changelog/" lang="en" hreflang="en" data-language="en">English</a>
 </header>
-<main class="text"><h1 id="更新紀錄">更新紀錄</h1>
+<main class="text"><h1 id="changelog"><span id="更新紀錄"></span>更新紀錄</h1>
 <h2 id="042">0.4.2</h2>
 <p>2027-01-01・<a href="https://github.com/HuJK/indium-download-manager/releases/tag/v0.4.2-alpha">GitHub</a></p>
 <ul><li>移除插件後，除了下載好的檔案，什麼都不會留下。在 0.4.0 和 0.4.1，它的紀錄、儲存的資料和登入有時會被寫回來，重裝之後又接著用。用這兩版移除過插件、想確定清乾淨的話，用 0.4.2 裝回來，再移除一次。</li><li>移除插件時，它的視窗和設定頁會一起關掉。</li><li>Android：打開 App 之後還沒用過的插件，移除時也會刪掉它的網站資料。</li></ul>

@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
 <title>第一個插件・Indium</title>
-<meta name="description" content="兩個檔案，收 hello:// 開頭的連結，做出一個文字檔。">
+<meta name="description" content="用兩個檔案做出一個可以執行的插件，處理 hello:// 開頭的連結，並產生一個文字檔。">
 <meta property="og:title" content="第一個插件・Indium">
-<meta property="og:description" content="兩個檔案，收 hello:// 開頭的連結，做出一個文字檔。">
+<meta property="og:description" content="用兩個檔案做出一個可以執行的插件，處理 hello:// 開頭的連結，並產生一個文字檔。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/start/">
 <link rel="canonical" href="https://indium-app.github.io/docs/start/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/start/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/start/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/start/">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -26,9 +30,11 @@
     <a href="/docs/" aria-current="page">文件</a>
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
+  <a class="language" href="/en/docs/start/" lang="en" hreflang="en" data-language="en">English</a>
 </header>
-<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/" aria-current=page>第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架說明</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a></p><h1 id="第一個插件">第一個插件</h1><p class="lead">兩個檔案，收 hello:// 開頭的連結，做出一個文字檔。</p>
-<p>建立資料夾 <code>hello</code>，放兩個檔案。</p>
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/" aria-current=page>第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架說明</a></li><li><a href="/docs/directory/">架設插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a></p><h1 id="the-first-plug-in"><span id="第一個插件"></span>第一個插件</h1><p class="lead">用兩個檔案做出一個可以執行的插件，處理 hello:// 開頭的連結，並產生一個文字檔。</p>
+<p>這一章用兩個檔案做出一個可以執行的插件。它處理 <code>hello://</code> 開頭的連結，並在下載資料夾裡產生一個文字檔。過程包含撰寫、安裝和執行，不需要任何開發工具。</p>
+<p>首先建立一個名為 <code>hello</code> 的資料夾，並放入以下兩個檔案。<code>plugin.json</code> 是宣告，說明插件的名稱、程式的檔名和處理的連結：</p>
 <figure><figcaption>hello/plugin.json</figcaption><pre><code class="language-json">{
   "id": "hello",
   "name": "Hello",
@@ -42,6 +48,7 @@
   }
 }
 </code></pre></figure>
+<p><code>engine.js</code> 是程式。它註冊兩個函式：<code>onAdd</code> 在使用者貼上連結時執行，回傳連結裡的檔案；<code>onStart</code> 在任務開始時執行，負責產生檔案：</p>
 <figure><figcaption>hello/engine.js</figcaption><pre><code class="language-js">// hello://world was pasted: say which files are in it.
 indium.engine.onAdd((request) =&gt; {
   const name = new URL(request.url).hostname;
@@ -56,15 +63,15 @@ indium.engine.onStart((start) =&gt; {
   indium.state('completed');
 });
 </code></pre></figure>
-<h2 id="安裝">安裝</h2>
-<p>要用完整版，目前從<a href="https://github.com/HuJK/indium-download-manager">原始碼</a>編譯，模擬器就能跑。</p>
-<ol><li>「設定 → 更新源」，打開「未簽名插件」。</li><li>把資料夾放進「檔案」App。</li><li>「插件 → 管理」，按右上角的資料夾按鈕，選那個資料夾。</li></ol>
-<h2 id="執行">執行</h2>
-<ol><li>新增下載，貼上 <code>hello://world</code>。檔名變成 <code>world.txt</code>，是 <code>onAdd</code> 回答的。</li><li>按「下載」。App 呼叫 <code>onStart</code>，檔案出現在下載的資料夾。</li></ol>
-<p>改了程式，把 <code>version</code> 加大再安裝一次。設定和資料會留著。沒有加大的話，正在跑的程式和 <code>engine</code> 的宣告還是舊的。</p>
-<p><code>indium.log()</code> 和沒接住的錯誤在插件設定頁最下面的<a href="/docs/runtime/#紀錄">紀錄</a>裡。</p>
-<h2 id="下載真的檔案">下載真的檔案</h2>
-<p>只要回答檔案在哪裡。沒有寫 <code>onStart</code>，就由 App 下載：續傳、背景、進度都不用管。</p>
+<h2 id="install"><span id="安裝"></span>安裝</h2>
+<p>從資料夾安裝插件需要完整版。完整版可以從<a href="/">首頁</a>下載，也可以從<a href="https://github.com/HuJK/indium-download-manager">原始碼</a>編譯，並在模擬器裡執行。</p>
+<ol><li>在「設定 → 更新源」打開「未簽名插件」。</li><li>把 <code>hello</code> 資料夾放到裝置上。在 iPhone 和 iPad 上放進「檔案」App。</li><li>在「插件 → 管理」按右上角的資料夾按鈕，選擇這個資料夾。</li></ol>
+<h2 id="run"><span id="執行"></span>執行</h2>
+<ol><li>新增一個下載，並貼上 <code>hello://world</code>。檔名會顯示為 <code>world.txt</code>，這是 <code>onAdd</code> 回傳的結果。</li><li>按下「下載」。App 呼叫 <code>onStart</code>，檔案隨後出現在下載資料夾裡。</li></ol>
+<p>修改程式之後，要把 <code>version</code> 加大並重新安裝。更新時會保留設定和資料。如果版本沒有加大，正在執行的程式和 <code>engine</code> 的宣告仍然是舊的。</p>
+<p><code>indium.log()</code> 的輸出和程式沒有處理的錯誤，會記錄在插件設定頁最下方的<a href="/docs/runtime/#log">紀錄</a>裡。</p>
+<h2 id="downloading-actual-files"><span id="下載真的檔案"></span><span id="下載實際的檔案"></span>下載實際的檔案</h2>
+<p>大部分的插件只需要告訴 App 檔案在哪裡。插件沒有提供 <code>onStart</code> 時，由 App 負責下載，包括續傳、背景下載和進度。以下的插件把一個相簿連結解析成多張相片：</p>
 <figure><figcaption>album/plugin.json</figcaption><pre><code class="language-json">{
   "id": "album",
   "name": "Sample Album",
@@ -102,11 +109,11 @@ indium.engine.onStart((start) =&gt; {
   };
 });
 </code></pre></figure>
-<p><code>network</code> 要列出每一台會連的主機，見<a href="/docs/permissions/">權限</a>。</p>
-<h2 id="接下來">接下來</h2>
-<ul><li><a href="/docs/#要寫哪些">要寫哪些</a>：依想做的事選。</li><li><a href="/docs/manifest/"><code>plugin.json</code></a>：全部的欄位。</li><li><a href="/docs/package/">打包</a>：做給別人用。</li></ul>
-<p>完整的插件，在 App 的原始碼裡：</p>
-<div class="table pairs"><table><tbody><tr><td><code>App/PreinstalledPlugins/web-media</code></td><td>瀏覽器：找影片、判斷下載、錄製</td></tr><tr><td><code>Samples/indium-plugin-hello</code></td><td>畫面、翻譯、選資料夾</td></tr><tr><td><code>Samples/indium-plugin-ipfs</code></td><td>JS 守護進程</td></tr><tr><td><code>Samples/indium-plugin-unpack</code></td><td>Rust 寫的 WASM Task</td></tr><tr><td><code>Samples/indium-plugin-linux-fetch</code></td><td>Go 寫的 Linux 守護進程</td></tr></tbody></table></div><p class="next"><a href="/docs/">← 架構</a><a href="/docs/manifest/"><code>plugin.json</code> →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#安裝">安裝</a></li><li><a href="#執行">執行</a></li><li><a href="#下載真的檔案">下載真的檔案</a></li><li><a href="#接下來">接下來</a></li></ul></aside></div>
+<p><code>network</code> 必須列出插件會連線的每一台主機，寫法見<a href="/docs/permissions/">權限</a>。</p>
+<h2 id="further-reading"><span id="接下來"></span><span id="後續閱讀"></span>後續閱讀</h2>
+<ul><li><a href="/docs/#what-to-write">需要撰寫的部分</a>：依照需求選擇插件的組成。</li><li><a href="/docs/manifest/"><code>plugin.json</code></a>：宣告檔的所有欄位。</li><li><a href="/docs/package/">打包和安裝</a>：把插件提供給其他使用者。</li></ul>
+<p>App 的原始碼裡還有幾個完整的插件可以參考：</p>
+<div class="table pairs"><table><thead><tr><th>位置</th><th>內容</th></tr></thead><tbody><tr><td><code>App/PreinstalledPlugins/web-media</code></td><td>使用瀏覽器尋找影片、判斷下載和錄製</td></tr><tr><td><code>Samples/indium-plugin-hello</code></td><td>畫面、翻譯和選擇資料夾</td></tr><tr><td><code>Samples/indium-plugin-ipfs</code></td><td>用 JavaScript 撰寫的守護進程</td></tr><tr><td><code>Samples/indium-plugin-unpack</code></td><td>用 Rust 撰寫的 WASM Task</td></tr><tr><td><code>Samples/indium-plugin-linux-fetch</code></td><td>用 Go 撰寫的 Linux 守護進程</td></tr></tbody></table></div><p class="next"><a href="/docs/">← 架構</a><a href="/docs/manifest/"><code>plugin.json</code> →</a></p></main><aside class="toc"><h2>本頁內容</h2><ul><li><a href="#install">安裝</a></li><li><a href="#run">執行</a></li><li><a href="#downloading-actual-files">下載實際的檔案</a></li><li><a href="#further-reading">後續閱讀</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Linux - Indium</title>
+<meta name="description" content="The plug-in&#x27;s programs, or existing Linux programs, run in an arm64 Linux container.">
+<meta property="og:title" content="Linux - Indium">
+<meta property="og:description" content="The plug-in&#x27;s programs, or existing Linux programs, run in an arm64 Linux container.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/linux/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/linux/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/linux/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/linux/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/linux/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/linux/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/" aria-current=page>Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 4 Runtime</p><h1 id="linux">Linux</h1><p class="lead">The plug-in&#x27;s programs, or existing Linux programs, run in an arm64 Linux container.</p>
+<p>With the Linux runtime, a plug-in runs ordinary Linux programs in a container. It suits plug-ins that wrap existing command-line tools or services. The app emulates an arm64 CPU and a Linux system, and each plug-in has its own container. Because the CPU is emulated, programs run more slowly than JavaScript and WASM.</p>
+<div class="table pairs"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody><tr><td>Programs that can be written</td><td><a href="/en/docs/daemon/">Daemon</a></td></tr><tr><td>Declaration</td><td><code>image</code>, <code>overlay</code>, <code>init</code> and <code>port</code> in <a href="/en/docs/manifest/#runtime"><code>runtime</code></a></td></tr><tr><td>Format of programs</td><td><code>linux/arm64</code></td></tr><tr><td>Log</td><td>stdout, stderr and <code>log.write</code></td></tr><tr><td>Running in the background</td><td>Not supported. The app must stay open</td></tr></tbody></table></div>
+<h2 id="communicating-with-the-app"><span id="接上-app"></span><span id="和-app-溝通"></span>Communicating with the app</h2>
+<ol><li>The plug-in puts its program into the <code>overlay</code>, a zip or tar file whose content is laid over the <code>image</code>.</li><li>The app starts the container and runs <code>init</code>.</li><li>The program <a href="#connection">listens on <code>$INDIUM_PORT</code></a> with <code>AF_VSOCK</code>, and the app connects to this port.</li><li>From then on, both sides <a href="#format">send one JSON object per line</a> on this connection. The app calls <a href="/en/docs/runtime/#functions-the-app-calls"><code>engine.*</code> and <code>daemon.*</code></a> of the program, and the program calls the <a href="/en/docs/runtime/#functions-the-program-calls">functions</a> of the app.</li></ol>
+<p>To wrap an existing program, one usually writes a small program for steps 3 and 4 that then starts the existing one.</p>
+<h2 id="example"><span id="範例"></span>Example</h2>
+<p>This plug-in does the same as <a href="/en/docs/start/">the first plug-in</a> and is written in Go:</p>
+<figure><figcaption>hello-linux/plugin.json</figcaption><pre><code class="language-json">{
+  "id": "hello-linux",
+  "name": "Hello (Linux)",
+  "version": "1.0.0",
+  "apiVersion": "1.0.0",
+  "type": "daemon",
+  "runtime": {
+    "env": "linux",
+    "image": "alpine:3.22.8",
+    "overlay": "overlay.zip",
+    "init": "/opt/hello",
+    "port": 7311,
+    "accepts": { "schemes": ["hello"] },
+    "parameters": ["url", "firewall"]
+  }
+}
+</code></pre></figure>
+<figure><figcaption>hello-linux/go.mod</figcaption><pre><code class="language-mod">module hello
+
+go 1.25
+
+require golang.org/x/sys v0.50.0
+</code></pre></figure>
+<figure><figcaption>hello-linux/main.go</figcaption><pre><code class="language-go">package main
+
+import (
+	"bufio"
+	"encoding/json"
+	"log"
+	"net/url"
+	"os"
+	"path/filepath"
+	"strconv"
+
+	"golang.org/x/sys/unix"
+)
+
+type object map[string]any
+
+// One line of JSON, in either direction.
+type message struct {
+	Type   string `json:"type"`
+	ID     int    `json:"id,omitempty"`
+	Method string `json:"method,omitempty"`
+	Params any    `json:"params,omitempty"`
+	Result any    `json:"result,omitempty"`
+}
+
+type params struct {
+	Offer struct{ URL string }
+	Begin struct {
+		Task, Folder string
+		Files        []struct{ Name string }
+	}
+}
+
+func main() {
+	app := connect()
+	lines, out := bufio.NewScanner(app), json.NewEncoder(app)
+	lines.Buffer(nil, 32&lt;&lt;20)
+	for lines.Scan() {
+		var p params
+		m := message{Params: &amp;p}
+		if err := json.Unmarshal(lines.Bytes(), &amp;m); err != nil {
+			log.Fatal(err) // what it prints is in the plug-in's log
+		}
+		if m.Type != "call" {
+			continue
+		}
+		switch m.Method {
+		case "engine.add": // hello://world was pasted: say which files are in it
+			link, _ := url.Parse(p.Offer.URL)
+			files := []object{{"name": link.Host + ".txt"}}
+			out.Encode(message{Type: "reply", ID: m.ID, Result: object{"files": object{"files": files}}})
+		case "engine.start": // the user agreed: make the files in the task's folder
+			name := p.Begin.Files[0].Name
+			if err := os.WriteFile(filepath.Join(p.Begin.Folder, name), []byte("Hello"), 0o644); err != nil {
+				log.Fatal(err)
+			}
+			call := func(method string, params object) { out.Encode(message{Type: "call", Method: method, Params: params}) }
+			call("report.files", object{"task": p.Begin.Task, "files": []object{{"path": name, "size": 5}}})
+			call("report.state", object{"task": p.Begin.Task, "state": "completed"})
+		}
+	}
+}
+
+// connect waits on the port of plugin.json until the app connects.
+func connect() *os.File {
+	port, _ := strconv.Atoi(os.Getenv("INDIUM_PORT"))
+	fd, err := unix.Socket(unix.AF_VSOCK, unix.SOCK_STREAM, 0)
+	if err == nil {
+		err = unix.Bind(fd, &amp;unix.SockaddrVM{CID: unix.VMADDR_CID_ANY, Port: uint32(port)})
+	}
+	if err == nil {
+		err = unix.Listen(fd, 1)
+	}
+	if err != nil {
+		log.Fatal(err)
+	}
+	conn, _, err := unix.Accept(fd)
+	if err != nil {
+		log.Fatal(err)
+	}
+	return os.NewFile(uintptr(conn), "app")
+}
+</code></pre></figure>
+<p>These commands compile and pack it:</p>
+<pre><code class="language-sh">go mod tidy
+CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -o opt/hello .
+zip -r overlay.zip opt
+</code></pre>
+<p><code>Samples/indium-plugin-linux-fetch</code> in the app's source code is a more complete example.</p>
+<h2 id="connection"><span id="連線"></span>Connection</h2>
+<p>The program must listen on <code>$INDIUM_PORT</code> with <code>AF_VSOCK</code> and accept the connection within 60 seconds after it was started.</p>
+<pre><code class="language-c">struct sockaddr_vm at = { .svm_family = AF_VSOCK, .svm_cid = VMADDR_CID_ANY, .svm_port = atoi(getenv("INDIUM_PORT")) };
+int fd = socket(AF_VSOCK, SOCK_STREAM, 0);
+bind(fd, (struct sockaddr *)&amp;at, sizeof at);
+listen(fd, 1);
+</code></pre>
+<ul><li>Only the app and the container itself can connect to this port. Every plug-in has its own ports, so they do not conflict.</li><li>The program cannot connect to the app. <code>connect</code> results in <code>ECONNRESET</code>.</li><li>To end the program, the app closes the connection and sends <code>SIGTERM</code>. It terminates the program 5 seconds later. When the app goes to the background, it closes the connection 2 seconds after <code>stop</code>.</li></ul>
+<h2 id="format"><span id="格式"></span>Format</h2>
+<p>Every line on the connection is a JSON object of up to 32 MB.</p>
+<div class="table"><table><thead><tr><th><code>type</code></th><th>Other properties</th><th>Description</th></tr></thead><tbody><tr><td><code>hello</code></td><td><code>version</code></td><td>The first line, sent by the app</td></tr><tr><td><code>call</code></td><td><code>id</code>, <code>method</code>, <code>params</code></td><td>Calls a <a href="/en/docs/runtime/#interface">function</a> of the other side. Both sides use the same format</td></tr><tr><td><code>reply</code></td><td><code>id</code>, and <code>result</code> or <code>error</code></td><td>Answers a <code>call</code></td></tr></tbody></table></div>
+<ul><li>Calls of <code>engine.add</code> and <code>daemon.request</code> by the app must be answered. Other calls only need an answer if they fail. If <code>engine.start</code> fails, the task fails.</li><li>The program can leave out <code>id</code> when it calls the app. The app then does not answer. This suits <code>report.*</code>.</li><li>The program should ignore functions that it does not know.</li></ul>
+<pre><code class="language-json">{ "type": "call", "id": 1, "method": "engine.start", "params": { "begin": { "task": "…", "folder": "/indium/tasks/…", "mark": 7, "descriptor": { } } } }
+{ "type": "call", "method": "report.progress", "params": { "task": "…", "progress": { "received": 10, "expected": 100 } } }
+{ "type": "call", "method": "report.state", "params": { "task": "…", "state": "completed" } }
+{ "type": "call", "id": 7, "method": "subtasks.create", "params": { "task": "…", "order": { "files": [ { "name": "a.iso", "request": { "url": "https://…" } } ] } } }
+{ "type": "reply", "id": 1, "result": { "files": { "files": [ { "name": "a.iso", "size": 100 } ] } } }
+{ "type": "reply", "id": 2, "error": { "name": "MessageError", "message": "The file was not found" } }
+</code></pre>
+<h2 id="environment-variables"><span id="環境變數"></span>Environment variables</h2>
+<p>The app sets these environment variables when it starts the program:</p>
+<div class="table"><table><thead><tr><th>Name</th><th>Content</th></tr></thead><tbody><tr><td><code>INDIUM_PORT</code></td><td>The vsock port to listen on, which is <code>runtime.port</code></td></tr><tr><td><code>INDIUM_DATA</code></td><td><code>/indium/data</code>, the plug-in's own folder</td></tr><tr><td><code>INDIUM_TASKS</code></td><td><code>/indium/tasks</code>, with a folder for each running task, named after the id of the task</td></tr><tr><td><code>INDIUM_SETTINGS</code></td><td><code>/indium/settings</code>, the <a href="#settings">settings</a> of the plug-in, one file for each</td></tr></tbody></table></div>
+<h2 id="files"><span id="檔案"></span>Files</h2>
+<p>How long files are kept and which names are supported depends on their location in the container:</p>
+<div class="table"><table><thead><tr><th>Location</th><th>After an update of the plug-in or image</th><th>Supported names</th></tr></thead><tbody><tr><td><code>/indium/data</code></td><td>Kept</td><td><a href="/en/docs/files/#file-names">Names that the disk supports</a></td></tr><tr><td><code>/indium/tasks/&lt;task id&gt;</code></td><td>Belongs to the task</td><td><a href="/en/docs/files/#file-names">Names that the disk supports</a></td></tr><tr><td>Folders in <a href="/en/docs/manifest/#runtime"><code>runtime.volumes</code></a></td><td>Kept</td><td>All names that Linux supports</td></tr><tr><td>Everything else</td><td>Cleared, back to the content of the image and the <code>overlay</code></td><td>All names that Linux supports</td></tr></tbody></table></div>
+<p>If the program is only closed and started again, everything that was written is kept.</p>
+<p>When a folder in <code>runtime.volumes</code> is used for the first time, the app copies the files that the image and the <code>overlay</code> have there. After that, its content is independent of the image. Folders that are no longer listed after a change of the declaration are cleared.</p>
+<pre><code class="language-json">"runtime": { "volumes": ["/root/.config/rclone", "/var/lib/my-tool"] }
+</code></pre>
+<p>Files below <code>/indium</code> have exactly the same names in the container and on the disk, so the limits of the disk apply:</p>
+<div class="table pairs"><table><thead><tr><th>Situation</th><th>Error</th></tr></thead><tbody><tr><td>The name contains a character that the disk does not support</td><td><code>EINVAL</code></td></tr><tr><td>The name is not UTF-8</td><td><code>EILSEQ</code></td></tr><tr><td>The name is too long</td><td><code>ENAMETOOLONG</code></td></tr><tr><td>The file exceeds the size limit of the disk</td><td><code>EFBIG</code></td></tr><tr><td>Creating a link, a named pipe or a device</td><td><code>EPERM</code></td></tr></tbody></table></div>
+<p>What the disk supports can be looked up with <code>files.info</code>, or read directly from the files in <code>/sys/fs/indium/&lt;major&gt;:&lt;minor&gt;/</code>. The numbers are <code>st_dev</code> of <code>stat</code>.</p>
+<div class="table pairs"><table><thead><tr><th>File</th><th>Content</th></tr></thead><tbody><tr><td><code>mode</code></td><td><code>direct</code>: names are the same in the container and on the disk, and names that the disk does not support are refused. <code>escape</code>: all names of Linux are supported</td></tr><tr><td><code>type</code>, <code>forbidden</code>, <code>max_name</code></td><td>The same as in <a href="/en/docs/files/#fsinfo"><code>indium.fs.info()</code></a></td></tr><tr><td><code>case_sensitive</code>, <code>normalized</code>, <code>reserved</code>, <code>sparse</code>, <code>permissions</code></td><td>The same as in <a href="/en/docs/files/#fsinfo"><code>indium.fs.info()</code></a>, as <code>1</code> or <code>0</code></td></tr><tr><td><code>names</code></td><td><code>utf8</code> or <code>bytes</code></td></tr><tr><td><code>max_file</code></td><td>The same as in <a href="/en/docs/files/#fsinfo"><code>indium.fs.info()</code></a>. <code>0</code> means no limit</td></tr></tbody></table></div>
+<h2 id="settings"><span id="設定"></span>Settings</h2>
+<p>The <a href="/en/docs/settings/">settings</a> of the plug-in are available as read-only files at <code>/indium/settings/&lt;name&gt;</code>. Programs that do not know <code>indium.wit</code> can read settings in this way, too:</p>
+<pre><code class="language-sh">exec my-tool --quality "$(cat "$INDIUM_SETTINGS/quality")"
+</code></pre>
+<ul><li>The content of a file is the value of the setting, without a line break at the end. Numbers and switches are text such as <code>1080</code> and <code>true</code>, and lists are JSON.</li><li>When the user changes settings, the app first updates the files and then sends <code>engine.settings</code>. A program that is reading a file at that moment reads the complete old content.</li><li>A setting without a value has no file.</li><li>Settings of the kind <code>secret</code> are not written to files. They are available through <code>context.settings</code>.</li><li>Settings whose name contains <code>/</code> have no file.</li></ul>
+<h2 id="mounting"><span id="掛載"></span>Mounting</h2>
+<p>Files and folders that the user chose are <a href="/en/docs/types/#handle">handles</a>. After mounting them by the <code>id</code> of the handle, programs can access them as ordinary files:</p>
+<pre><code class="language-sh">mount -t indium d_1a2b3c4d /mnt/movies
+mount -t indium -o ro f_5e6f7a8b /mnt/picked
+umount /mnt/movies
+</code></pre>
+<p>A program can also call <code>mount</code> directly:</p>
+<pre><code class="language-c">mount("d_1a2b3c4d", "/mnt/movies", "indium", 0, NULL);
+</code></pre>
+<ul><li>A mounted file appears as a folder that only contains this file.</li><li>The mount point must be an existing folder.</li><li>The supported names are those of <code>/indium</code>.</li><li>When the user takes back access or the task ends, everything is unmounted automatically. Files that are already open can be used until they are closed.</li></ul>
+<div class="table pairs"><table><thead><tr><th>Situation</th><th>Error</th></tr></thead><tbody><tr><td>The handle does not exist, or the user has taken back access</td><td><code>ENOENT</code></td></tr><tr><td>The drive is not connected</td><td><code>ENXIO</code></td></tr><tr><td>The handle is read-only but <code>ro</code> was not given. The <code>mount</code> command adds <code>ro</code> and tries again</td><td><code>EROFS</code></td></tr><tr><td>Something else is mounted at the mount point</td><td><code>EBUSY</code></td></tr><tr><td>The type is <code>real</code>, <code>erofs</code> or <code>dbfs</code>, or the user is not root</td><td><code>EPERM</code></td></tr><tr><td>Files are still open while unmounting</td><td><code>EBUSY</code></td></tr><tr><td>The mount to be unmounted was made by the app</td><td><code>EINVAL</code></td></tr></tbody></table></div>
+<h2 id="video-encoding-and-decoding"><span id="影片編解碼"></span>Video encoding and decoding</h2>
+<p>With the declaration <code>"devices": ["video"]</code>, the container has two V4L2 devices. They are available on all platforms.</p>
+<div class="table"><table><thead><tr><th>Device</th><th>Input formats</th><th>Output formats</th></tr></thead><tbody><tr><td><code>/dev/video0</code> (decoder)</td><td><code>H264</code>, <code>HEVC</code>, <code>VP90</code>, <code>VP80</code>, <code>MPG2</code>, <code>MPG4</code>, and <code>AV01</code> if the chip supports it</td><td><code>NV12</code>, <code>YU12</code>, and <code>P010</code> for 10-bit video</td></tr><tr><td><code>/dev/video1</code> (encoder)</td><td><code>NV12</code>, <code>YU12</code></td><td><code>H264</code>, <code>HEVC</code>, <code>VP80</code>, <code>VP90</code></td></tr></tbody></table></div>
+<p>Programs that support V4L2 can use them directly, for example FFmpeg:</p>
+<pre><code class="language-sh">ffmpeg -c:v h264_v4l2m2m -i in.mp4 -c:v hevc_v4l2m2m -b:v 4M out.mp4
+</code></pre>
+<ul><li>The devices follow the Linux interfaces of <a href="https://docs.kernel.org/userspace-api/media/v4l/dev-decoder.html">stateful decoders</a> and <a href="https://docs.kernel.org/userspace-api/media/v4l/dev-encoder.html">encoders</a>, with multi-planar formats and <code>V4L2_MEMORY_MMAP</code>.</li><li>Each buffer holds the compressed data of one frame.</li><li>The hardware is used where possible. Software is used automatically if the hardware does not support a format, if the hardware is not available while the app is in the background, or if the platform has no hardware for it.</li><li>Up to 8 can be open at the same time. Beyond that, <code>open</code> results in <code>EBUSY</code>.</li></ul>
+<h2 id="encryption"><span id="加密"></span>Encryption</h2>
+<p>Programs can use the AES, PMULL, SHA-1, SHA-2, SHA-512 and CRC32 instructions of the CPU. <code>AT_HWCAP</code> and <code>/proc/cpuinfo</code> list them. OpenSSL and the libraries of Go and Rust use them automatically.</p>
+<h2 id="firewall"><span id="防火牆"></span>Firewall</h2>
+<ul><li>Connections inside the container are not restricted. Other connections need <code>tcp</code> or <code>udp</code> in <code>sockets</code>. To let other devices connect to the container, <code>listen</code> is needed as well.</li><li>Blocked domains cannot be looked up, and connecting to a blocked address results in <code>EPERM</code>.</li><li>The program itself must follow the <a href="/en/docs/daemon/#firewall-of-a-task">firewall of a task</a>. If it marks each socket for a task with <code>begin.mark</code> before connecting, the app applies the rules of that task. For connections that cannot be marked, the program must check <code>descriptor.firewall</code> itself.</li></ul>
+<pre><code class="language-c">setsockopt(fd, SOL_SOCKET, SO_MARK, &amp;mark, sizeof mark);
+</code></pre>
+<h2 id="licence"><span id="授權"></span>Licence</h2>
+<p>Programs in the container are independent of the app and can have any licence. A plug-in that contains GPL programs of others must provide their source code as that licence requires.</p><p class="next"><a href="/en/docs/wasm/">← WASM</a><a href="/en/docs/compat/">Compatible formats →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#communicating-with-the-app">Communicating with the app</a></li><li><a href="#example">Example</a></li><li><a href="#connection">Connection</a></li><li><a href="#format">Format</a></li><li><a href="#environment-variables">Environment variables</a></li><li><a href="#files">Files</a></li><li><a href="#settings">Settings</a></li><li><a href="#mounting">Mounting</a></li><li><a href="#video-encoding-and-decoding">Video encoding and decoding</a></li><li><a href="#encryption">Encryption</a></li><li><a href="#firewall">Firewall</a></li><li><a href="#licence">Licence</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

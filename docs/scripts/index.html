@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
 <title>網頁腳本・Indium</title>
-<meta name="description" content="放進網頁裡跑的 JavaScript。">
+<meta name="description" content="放進網頁裡執行的 JavaScript，可以讀取和修改網頁的內容。">
 <meta property="og:title" content="網頁腳本・Indium">
-<meta property="og:description" content="放進網頁裡跑的 JavaScript。">
+<meta property="og:description" content="放進網頁裡執行的 JavaScript，可以讀取和修改網頁的內容。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/scripts/">
 <link rel="canonical" href="https://indium-app.github.io/docs/scripts/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/scripts/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/scripts/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/scripts/">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -26,25 +30,26 @@
     <a href="/docs/" aria-current="page">文件</a>
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
+  <a class="language" href="/en/docs/scripts/" lang="en" hreflang="en" data-language="en">English</a>
 </header>
-<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/" aria-current=page>網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架說明</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 2 程式</p><h1 id="網頁腳本">網頁腳本</h1><p class="lead">放進網頁裡跑的 JavaScript。</p>
-<div class="table"><table><thead><tr><th>你拿到</th><th>你給</th></tr></thead><tbody><tr><td>網頁的內容</td><td>對網頁的修改，和送給 UI 的資料</td></tr></tbody></table></div>
-<div class="table"><table><tbody><tr><td>宣告</td><td><a href="/docs/manifest/#operation"><code>operation.scripts</code></a></td></tr><tr><td>權限</td><td><a href="/docs/permissions/#web"><code>web</code></a></td></tr></tbody></table></div>
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/" aria-current=page>網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/">加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架說明</a></li><li><a href="/docs/directory/">架設插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 2 程式</p><h1 id="page-scripts"><span id="網頁腳本"></span>網頁腳本</h1><p class="lead">放進網頁裡執行的 JavaScript，可以讀取和修改網頁的內容。</p>
+<p>網頁腳本是插件放進網頁裡執行的 JavaScript。它可以讀取和修改網頁的內容，並把資料送給 UI。常見的用途是在網頁上尋找可以下載的內容，或調整網頁的顯示方式。</p>
+<div class="table"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>宣告</td><td><a href="/docs/manifest/#operation"><code>operation.scripts</code></a></td></tr><tr><td>權限</td><td><a href="/docs/permissions/#web"><code>web</code></a></td></tr></tbody></table></div>
 <pre><code class="language-json">"operation": {
   "scripts": [ { "matches": ["https://*.photos.example/*"], "file": "count.js", "runAt": "end" } ]
 }
 </code></pre>
-<ul><li>跑在插件自己的<a href="/docs/browser/">瀏覽器</a>和<a href="/docs/manifest/#page">網址的畫面</a>裡。別人的瀏覽器用<a href="#附加腳本">附加腳本</a>。</li><li>看得到網頁的內容，看不到網頁自己的變數。要在同一個環境跑，宣告 <code>web.script: "page"</code>。</li><li>沒有 <code>indium</code>。要交資料給 UI，用 <code>host.post()</code>。</li><li>已經有 <code>.user.js</code>，見<a href="/docs/compat/#userjs">相容格式</a>。</li></ul>
+<ul><li>腳本在插件自己的<a href="/docs/browser/">瀏覽器</a>和<a href="/docs/manifest/#page">網址頁面</a>裡執行。要在其他插件的瀏覽器裡執行，需要使用<a href="#attached-scripts">附加腳本</a>。</li><li>腳本可以存取網頁的內容，但看不到網頁程式的變數。需要在同一個環境執行時，宣告 <code>web.script: "page"</code>。</li><li>腳本裡沒有 <code>indium</code>。要把資料送給 UI 時，使用 <code>host.post()</code>。</li><li>已經有 <code>.user.js</code> 腳本時，可以直接安裝，見<a href="/docs/compat/#userjs">相容格式</a>。</li></ul>
 <h2 id="pagescript"><code>PageScript</code></h2>
-<p><code>operation.scripts</code> 的一項。</p>
-<dl><dt><code>matches</code> <span class="type"><code>string[]</code></span></dt><dd>哪些網頁，<a href="/docs/manifest/#網址的樣式">網址的樣式</a>。路徑裡有 <code>?</code> 時連後面一起比</dd><dt><code>file</code> <span class="type"><code>string</code></span></dt><dd>插件裡的 JS 檔</dd><dt><code>runAt</code> <span class="type"><code>'start' | 'end' | 'menu'</code></span> <span class="other">預設 <code>'start'</code></span></dt><dd>網頁的程式之前、內容載入後、使用者從選單按（只有附加腳本）</dd><dt><code>frames</code> <span class="type"><code>'main' | 'all'</code></span> <span class="other">預設 <code>'main'</code></span></dt><dd><code>all</code> 包括 iframe</dd><dt><code>includes</code> <span class="type"><code>string[]?</code></span></dt><dd>另外也要跑的網頁。萬用字元，或 <code>/正規表示式/</code>，比整個網址</dd><dt><code>excludes</code> <span class="type"><code>string[]?</code></span></dt><dd>不跑的網頁，寫法和 <code>includes</code> 一樣</dd><dt><code>excludeMatches</code> <span class="type"><code>string[]?</code></span></dt><dd>不跑的網頁，寫法和 <code>matches</code> 一樣</dd><dt><code>requires</code> <span class="type"><code>string[]?</code></span></dt><dd>先跑的檔案</dd></dl>
+<p><code>PageScript</code> 是 <code>operation.scripts</code> 的一個項目，說明一個腳本在哪些網頁、什麼時候執行。</p>
+<dl><dt><code>matches</code> <span class="type"><code>string[]</code></span></dt><dd>執行腳本的網頁，格式是<a href="/docs/manifest/#url-patterns">網址的樣式</a>。路徑包含 <code>?</code> 時，會連同 <code>?</code> 之後的部分一起比對</dd><dt><code>file</code> <span class="type"><code>string</code></span></dt><dd>插件裡的 JavaScript 檔</dd><dt><code>runAt</code> <span class="type"><code>'start' | 'end' | 'menu'</code></span> <span class="other">預設 <code>'start'</code></span></dt><dd>執行的時間。<code>start</code> 在網頁的程式之前，<code>end</code> 在內容載入之後，<code>menu</code> 在使用者從選單選擇時（只適用於附加腳本）</dd><dt><code>frames</code> <span class="type"><code>'main' | 'all'</code></span> <span class="other">預設 <code>'main'</code></span></dt><dd>執行的範圍，<code>all</code> 包括 iframe</dd><dt><code>includes</code> <span class="type"><code>string[]?</code></span></dt><dd>另外要執行腳本的網頁。可以使用萬用字元或 <code>/正規表示式/</code>，比對整個網址</dd><dt><code>excludes</code> <span class="type"><code>string[]?</code></span></dt><dd>不執行腳本的網頁，格式和 <code>includes</code> 相同</dd><dt><code>excludeMatches</code> <span class="type"><code>string[]?</code></span></dt><dd>不執行腳本的網頁，格式和 <code>matches</code> 相同</dd><dt><code>requires</code> <span class="type"><code>string[]?</code></span></dt><dd>在腳本之前執行的檔案</dd></dl>
 <h2 id="hostpost"><code>host.post()</code></h2>
 <pre class="signature"><code class="language-ts">host.post(data: any): void
 </code></pre>
-<p>把資料送到 <a href="/docs/browser/#message"><code>message</code></a> 事件。要能轉成 JSON，最多 1 MB。</p>
-<p>有 <code>operation.entry</code> 的插件自己的腳本才有，附加腳本沒有。</p>
-<h2 id="附加腳本">附加腳本</h2>
-<p><code>type: "script"</code> 的插件沒有自己的畫面，跑在開放它的瀏覽器裡：</p>
+<p>把資料送給 UI。UI 會收到 <a href="/docs/browser/#message"><code>message</code></a> 事件。資料必須能轉換成 JSON，大小上限是 1 MB。</p>
+<p>只有宣告了 <code>operation.entry</code> 的插件，它自己的腳本才能使用這個函式。附加腳本不能使用。</p>
+<h2 id="attached-scripts"><span id="附加腳本"></span>附加腳本</h2>
+<p>附加腳本是 <code>type</code> 為 <code>script</code> 的插件。它沒有自己的畫面，而是在允許它的瀏覽器裡執行：</p>
 <pre><code class="language-json">{
   "id": "wide-video",
   "name": "寬螢幕影片",
@@ -56,11 +61,11 @@
   }
 }
 </code></pre>
-<p>瀏覽器用 <a href="/docs/manifest/#browser"><code>browser.attach</code></a> 開放。值是 <code>"*"</code>，或清單：<code>來源/id</code> 是一個插件，<code>來源/*</code> 是那個來源的全部。</p>
-<div class="table"><table><thead><tr><th>屬性</th><th></th></tr></thead><tbody><tr><td><code>auto</code></td><td>直接跑</td></tr><tr><td><code>manual</code></td><td>使用者在「使用者腳本」選單勾選</td></tr></tbody></table></div>
+<p>提供瀏覽器的插件用 <a href="/docs/manifest/#browser"><code>browser.attach</code></a> 決定允許哪些附加腳本。值可以是 <code>"*"</code>，或一份清單。清單裡的 <code>來源/id</code> 代表一個插件，<code>來源/*</code> 代表該更新源的所有插件。</p>
+<div class="table"><table><thead><tr><th>屬性</th><th>說明</th></tr></thead><tbody><tr><td><code>auto</code></td><td>自動執行</td></tr><tr><td><code>manual</code></td><td>使用者在「使用者腳本」選單裡勾選後才執行</td></tr></tbody></table></div>
 <pre><code class="language-json">"attach": { "auto": ["official/wide-video"], "manual": "*" }
 </code></pre>
-<p>預裝的「網頁下載」是 <code>"manual": "*"</code>。</p><p class="next"><a href="/docs/daemon/">← 守護進程</a><a href="/docs/screen/">畫面 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#pagescript">PageScript</a></li><li><a href="#hostpost">host.post()</a></li><li><a href="#附加腳本">附加腳本</a></li></ul></aside></div>
+<p>預裝的「網頁下載」插件使用 <code>"manual": "*"</code>，因此使用者可以在它的瀏覽器裡使用任何附加腳本。</p><p class="next"><a href="/docs/daemon/">← 守護進程</a><a href="/docs/screen/">畫面 →</a></p></main><aside class="toc"><h2>本頁內容</h2><ul><li><a href="#pagescript">PageScript</a></li><li><a href="#hostpost">host.post()</a></li><li><a href="#attached-scripts">附加腳本</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

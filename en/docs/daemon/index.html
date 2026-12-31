@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Daemon - Indium</title>
+<meta name="description" content="An alternative to UI and task programs: one program for the whole plug-in.">
+<meta property="og:title" content="Daemon - Indium">
+<meta property="og:description" content="An alternative to UI and task programs: one program for the whole plug-in.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/daemon/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/daemon/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/daemon/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/daemon/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/daemon/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/daemon/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/" aria-current=page>Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 2 Program</p><h1 id="daemon"><span id="守護進程"></span>Daemon</h1><p class="lead">An alternative to UI and task programs: one program for the whole plug-in.</p>
+<p>A daemon is an alternative to <a href="/en/docs/ui/">UI</a> and <a href="/en/docs/engine/">Task</a>. In most plug-ins, the UI and every task run programs of their own. In a daemon, one program handles the pages, the browser and all tasks.</p>
+<p>This suits plug-ins whose tasks share something, such as a connection or a list of peers, and programs that are services by nature. In other cases, a task program is recommended: every task runs on its own, which is simpler to write.</p>
+<div class="table pairs"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody><tr><td>Declaration</td><td><code>type: "daemon"</code> and <a href="/en/docs/manifest/#runtime"><code>runtime</code></a></td></tr><tr><td>Runtime</td><td><a href="/en/docs/js/"><code>js</code></a>, <a href="/en/docs/wasm/"><code>wasm</code></a>, <a href="/en/docs/linux/"><code>linux</code></a></td></tr><tr><td>Available functions</td><td>All</td></tr></tbody></table></div>
+<p>A daemon receives all calls that the UI and the task program receive. In addition, it receives the list of tasks that the app has recorded when it starts:</p>
+<div class="table pairs"><table><thead><tr><th>Function that the app calls</th><th>Described in</th></tr></thead><tbody><tr><td><code>onAdd</code>, <code>onStart</code> and so on</td><td><a href="/en/docs/engine/">Task</a>. Each event has the additional property <code>task</code></td></tr><tr><td><code>onRequest</code>, <code>indium.on</code></td><td><a href="/en/docs/ui/">UI</a>, <a href="/en/docs/browser/">Browser</a></td></tr><tr><td><code>onTasks</code></td><td><a href="#daemonontasks">This page</a></td></tr></tbody></table></div>
+<div class="table summary"><table><tbody><tr><td><a href="#daemonontasks"><code>daemon.onTasks()</code></a></td><td>Registers the function that receives the list of tasks</td></tr><tr><td><a href="#task"><code>task()</code></a></td><td>Returns the functions of one task</td></tr></tbody></table></div>
+<h2 id="life-cycle"><span id="生命週期"></span>Life cycle</h2>
+<p>A daemon only runs when it is needed. It ends after 30 seconds in which none of these conditions apply:</p>
+<ul><li>a task is running;</li><li>a page of the plug-in or a tab of the browser is open;</li><li>a request is being handled, or the program is waiting for the user's answer.</li></ul>
+<p>A daemon also ends when the app goes to the background, with 2 seconds to finish its work. Subtasks continue to download, and the daemon starts again when the app returns to the foreground.</p>
+<p>After the program has started, the app calls these functions in order:</p>
+<ol><li><a href="#daemonontasks"><code>onTasks</code></a>.</li><li><a href="/en/docs/engine/#engineonstart"><code>onStart</code></a>, once for every task that continues.</li></ol>
+<p><a href="/en/docs/engine/#engineonadd"><code>onAdd</code></a> is handled by the same program, so data found while resolving a link can be kept for <code>onStart</code>.</p>
+<p>Handlers should end quickly. Work that takes longer should continue in the background after the handler has ended.</p>
+<h2 id="daemonontasks"><code>daemon.onTasks()</code></h2>
+<pre class="signature"><code class="language-ts">indium.daemon.onTasks(fn: (tasks: { task, title, state, descriptor, saved }[]) =&gt; void): void
+</code></pre>
+<p class="call"><a href="/en/docs/runtime/#functions-the-program-calls">Interface</a> <code>daemon.tasks</code></p>
+<p>Registers the function that receives the list of tasks. It is the first function called after the start, with all tasks that the app has recorded. <code>task</code> is the id of the task.</p>
+<h2 id="task"><code>task()</code></h2>
+<pre class="signature"><code class="language-ts">indium.task(id: string): TaskScope
+</code></pre>
+<p>Returns the functions of one task. Functions that a task program calls directly are called through this object in a daemon, so that the app knows which task is meant. WASM and Linux do not have this function. There, <code>task</code> is passed as a parameter.</p>
+<div class="table pairs"><table><thead><tr><th>Property</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>The id of the task</td></tr><tr><td><code>stages()</code>, <code>progress()</code>, <code>fields()</code>, <code>files()</code>, <code>state()</code>, <code>save()</code>, <code>setFileName()</code></td><td><a href="/en/docs/report/">Reports</a></td></tr><tr><td><code>create()</code></td><td>Creates <a href="/en/docs/subtasks/">subtasks</a></td></tr><tr><td><code>ffmpeg()</code>, <code>ffprobe()</code></td><td><a href="/en/docs/media/">FFmpeg</a></td></tr><tr><td><code>web</code>, <code>prompt</code></td><td><a href="/en/docs/web/">Background pages</a> and <a href="/en/docs/prompt/">prompts</a></td></tr><tr><td><code>fs</code></td><td>The <a href="/en/docs/files/">folder</a> of the task</td></tr><tr><td><code>fetch()</code>, <code>net</code></td><td><a href="/en/docs/network/">Connections</a> under the firewall rules of the task</td></tr></tbody></table></div>
+<h2 id="firewall-of-a-task"><span id="任務的防火牆"></span>Firewall of a task</h2>
+<p>The user can set firewall rules for each task. A daemon serves all tasks with one program, and the app cannot tell to which task a connection belongs. The program must therefore follow the rules of the tasks itself:</p>
+<ul><li><code>runtime.parameters</code> must contain <code>firewall</code>. Otherwise the plug-in cannot be installed.</li><li><code>fetch</code>, <code>net</code>, <code>create</code> and <code>ffmpeg</code> of <code>indium.task(id)</code> apply the rules of that task automatically.</li><li><code>fetch</code> and <code>indium.net</code> used directly only apply the rules of the plug-in. They should only be used for connections that do not belong to a task.</li></ul>
+<p>The rules of a task are in <a href="/en/docs/types/#taskdescriptor"><code>start.descriptor.firewall</code></a>. The review before publishing checks whether a plug-in follows them.</p>
+<h2 id="example"><span id="範例"></span>Example</h2>
+<p>This plug-in puts every link that the user adds into one folder task. The user only has to confirm once.</p>
+<figure><figcaption>inbox/plugin.json</figcaption><pre><code class="language-json">{
+  "id": "inbox",
+  "name": "Inbox",
+  "version": "1.0.0",
+  "apiVersion": "1.0.0",
+  "author": "Your name",
+  "summary": "Puts every link you drop in into one folder task; you agree only once.",
+  "type": "daemon",
+  "runtime": {
+    "env": "js",
+    "entry": "daemon.js",
+    "accepts": { "schemes": ["inbox"] },
+    "pages": [ { "id": "main", "title": "Inbox", "entry": "ui/index.html" } ],
+    "parameters": ["firewall"],
+    "permissions": { "network": ["*"], "tasks": true, "storage": true }
+  }
+}
+</code></pre></figure>
+<figure><figcaption>inbox/daemon.js</figcaption><pre><code class="language-js">const jobs = new Map(); // the tasks that run: id -&gt; { files, requests, done }
+
+// inbox://host/path in the new-task window downloads https://host/path.
+const realURL = (input) =&gt; input.replace(/^inbox:/, 'https:');
+const nameOf = (url) =&gt; decodeURIComponent(new URL(url).pathname.split('/').pop()) || 'download';
+
+indium.engine.onAdd((request) =&gt; {
+  const url = realURL(request.url);
+  return { files: [{ name: nameOf(url), request: url }] };
+});
+
+// ---- The engine: every message says which task it is about ----
+
+indium.engine.onStart(async (start) =&gt; {
+  const finished = start.children.filter((child) =&gt; child.state === 'completed').map((child) =&gt; child.files[0].path);
+  jobs.set(start.task, { files: start.files, requests: start.descriptor.requests, done: new Set(finished) });
+  if (start.children.some((child) =&gt; !['completed', 'failed'].includes(child.state))) return; // still fetching: wait for onChild
+  await next(start.task);
+});
+
+// handle.add added files: the list is longer, go on.
+indium.engine.onUpdate(async (update) =&gt; {
+  const job = jobs.get(update.task);
+  if (job &amp;&amp; update.descriptor) Object.assign(job, { files: update.files, requests: update.descriptor.requests });
+});
+
+indium.engine.onChild(async ({ type, task, child }) =&gt; {
+  const job = jobs.get(task);
+  if (!job) return;
+  if (type === 'progress') indium.task(task).progress({ received: child.received, expected: child.expected });
+  if (type === 'failed') { jobs.delete(task); indium.task(task).state({ failed: child.error }); }
+  if (type === 'finished') { job.done.add(child.files[0].path); await next(task); }
+});
+
+indium.engine.onStop((stop) =&gt; { jobs.delete(stop.task); });
+
+const pathOf = (file) =&gt; (file.path ? `${file.path}/${file.name}` : file.name);
+
+async function next(id) {
+  const job = jobs.get(id), task = indium.task(id);
+  const index = job.files.findIndex((file) =&gt; !job.done.has(pathOf(file)));
+  if (index &gt;= 0) return task.create({ files: [{ ...job.files[index], request: job.requests[index] }] });
+  task.files(job.files.map((file) =&gt; ({ path: pathOf(file), size: task.fs.size(pathOf(file)), received: task.fs.size(pathOf(file)) })));
+  task.state('completed');
+  jobs.delete(id);
+}
+
+// ---- The interface ----
+
+indium.operation.onRequest(async (req) =&gt; {
+  if (req.path !== '/api/add') return { status: 404, body: { error: 'no such path' } };
+  const url = new URL(req.json().url).href;
+  const files = [{ name: nameOf(url), request: url }];
+  const saved = indium.storage.get('folder');
+  const folder = saved &amp;&amp; await indium.tasks.handle(saved); // null: the user deleted the task or took it back
+  if (folder) {
+    await folder.add(files); // agreed before, so nobody is asked
+    return { added: true };
+  }
+  const created = await indium.tasks.create({ name: 'Inbox', folder: true, engine: 'self', files });
+  if (created &amp;&amp; created.managed) indium.storage.set('folder', created.id);
+  return { added: created !== null };
+});
+</code></pre></figure>
+<figure><figcaption>inbox/ui/index.html</figcaption><pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Inbox&lt;/title&gt;
+&lt;form&gt;&lt;input name="url" type="url" placeholder="https://..." required&gt; &lt;button&gt;Put in Inbox&lt;/button&gt;&lt;/form&gt;
+&lt;p&gt;&lt;/p&gt;
+&lt;script&gt;
+  document.querySelector('form').onsubmit = async (event) =&gt; {
+    event.preventDefault();
+    const url = new FormData(event.target).get('url');
+    const response = await fetch('/api/add', { method: 'POST', body: JSON.stringify({ url }) });
+    const answer = await response.json();
+    document.querySelector('p').textContent = answer.added ? 'Added' : answer.error || 'Cancelled';
+  };
+&lt;/script&gt;
+&lt;/html&gt;
+</code></pre></figure><p class="next"><a href="/en/docs/engine/">← Task</a><a href="/en/docs/scripts/">Page scripts →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#life-cycle">Life cycle</a></li><li><a href="#daemonontasks">daemon.onTasks()</a></li><li><a href="#task">task()</a></li><li><a href="#firewall-of-a-task">Firewall of a task</a></li><li><a href="#example">Example</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

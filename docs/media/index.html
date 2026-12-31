@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
 <title>加速・Indium</title>
-<meta name="description" content="影音和加密。交給 App 做，用得到手機的硬體。">
+<meta name="description" content="由 App 執行的影音處理和加密，可以使用裝置的硬體。">
 <meta property="og:title" content="加速・Indium">
-<meta property="og:description" content="影音和加密。交給 App 做，用得到手機的硬體。">
+<meta property="og:description" content="由 App 執行的影音處理和加密，可以使用裝置的硬體。">
 <meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
 <meta property="og:url" content="https://indium-app.github.io/docs/media/">
 <link rel="canonical" href="https://indium-app.github.io/docs/media/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/media/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/media/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/media/">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -26,24 +30,27 @@
     <a href="/docs/" aria-current="page">文件</a>
     <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
   </nav>
+  <a class="language" href="/en/docs/media/" lang="en" hreflang="en" data-language="en">English</a>
 </header>
-<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/" aria-current=page>加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架說明</a></li><li><a href="/docs/directory/">架自己的插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 3 App</p><h1 id="加速">加速</h1><p class="lead">影音和加密。交給 App 做，用得到手機的硬體。</p>
-<div class="table"><table><thead><tr><th></th><th>你拿到</th><th>你給</th></tr></thead><tbody><tr><td>影音</td><td>轉好的檔案、進度、媒體的資訊</td><td>任務資料夾裡的檔案，和 FFmpeg 的參數</td></tr><tr><td>加密</td><td>結果</td><td>內容、金鑰</td></tr></tbody></table></div>
-<h2 id="怎麼接">怎麼接</h2>
-<div class="table"><table><thead><tr><th></th><th>影音</th><th>加密</th></tr></thead><tbody><tr><td><a href="/docs/js/">JS</a></td><td><a href="#ffmpeg"><code>indium.ffmpeg()</code></a>、<a href="#ffprobe"><code>ffprobe()</code></a></td><td><a href="#cryptosubtle"><code>crypto.subtle</code></a></td></tr><tr><td><a href="/docs/wasm/">WASM</a></td><td><a href="/docs/runtime/#你的程式呼叫的"><code>media.*</code></a></td><td><a href="/docs/wasm/#加密"><code>crypto.*</code></a></td></tr><tr><td><a href="/docs/linux/">Linux</a></td><td><a href="/docs/linux/#影片編解碼">V4L2 裝置</a>，或 <code>media.*</code></td><td><a href="/docs/linux/#加密">CPU 的指令</a></td></tr></tbody></table></div>
-<p>FFmpeg 只有 Task 和守護進程的 <a href="/docs/daemon/#task"><code>indium.task(id)</code></a> 有。</p>
-<h2 id="函式">函式</h2>
-<div class="table summary"><table><tbody><tr><td><a href="#ffmpeg"><code>ffmpeg()</code></a></td><td>執行 FFmpeg 9.1</td></tr><tr><td><a href="#ffprobe"><code>ffprobe()</code></a></td><td>讀媒體的資訊</td></tr><tr><td><a href="#cryptosubtle"><code>crypto.subtle</code></a></td><td>和瀏覽器的 <a href="https://developer.mozilla.org/docs/Web/API/SubtleCrypto"><code>SubtleCrypto</code></a> 一樣，由 App 用 CPU 的指令算</td></tr></tbody></table></div>
+<div class="docs"><nav class="side" aria-label="手冊"><details open><summary>手冊目錄</summary><ul><li><a href="/docs/">架構</a></li><li><a href="/docs/start/">第一個插件</a></li></ul><h2>1 宣告</h2><ul><li><a href="/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/docs/permissions/">權限和防火牆</a></li><li><a href="/docs/settings/">設定和登入</a></li><li><a href="/docs/locales/">多語言</a></li></ul><h2>2 程式</h2><ul><li><a href="/docs/ui/">UI</a></li><li><a href="/docs/engine/">Task</a></li><li><a href="/docs/daemon/">守護進程</a></li><li><a href="/docs/scripts/">網頁腳本</a></li></ul><h2>3 App</h2><ul><li><a href="/docs/screen/">畫面</a></li><li class=under><a href="/docs/browser/">瀏覽器</a></li><li class=under><a href="/docs/web/">背景網頁</a></li><li><a href="/docs/task/">任務</a></li><li class=under><a href="/docs/tasks/">建立任務</a></li><li class=under><a href="/docs/report/">回報</a></li><li class=under><a href="/docs/subtasks/">子任務</a></li><li><a href="/docs/prompt/">提問</a></li><li><a href="/docs/storage/">資料</a></li><li><a href="/docs/network/">網路</a></li><li><a href="/docs/files/">檔案</a></li><li><a href="/docs/media/" aria-current=page>加速</a></li><li><a href="/docs/types/">共用的型別</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/docs/runtime/">Runtime</a></li><li class=under><a href="/docs/js/">JavaScript</a></li><li class=under><a href="/docs/wasm/">WASM</a></li><li class=under><a href="/docs/linux/">Linux</a></li><li><a href="/docs/compat/">相容格式</a></li></ul><h2>5 打包</h2><ul><li><a href="/docs/package/">打包和安裝</a></li><li><a href="/docs/publish/">上架說明</a></li><li><a href="/docs/directory/">架設插件目錄</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/docs/">架構</a> / 3 App</p><h1 id="acceleration"><span id="加速"></span>加速</h1><p class="lead">由 App 執行的影音處理和加密，可以使用裝置的硬體。</p>
+<p>轉檔和加密需要大量計算，在插件的程式裡執行會很慢。App 提供現成的函式執行這些工作，並在可能的情況下使用裝置的硬體。</p>
+<ul><li><strong>影音</strong>：程式把任務資料夾裡的檔案和 FFmpeg 的參數交給 App，並得到處理後的檔案、進度和媒體的資訊。</li><li><strong>加密</strong>：程式把內容和金鑰交給 App，並得到結果。</li></ul>
+<h2 id="integration"><span id="怎麼接"></span><span id="串接方式"></span>串接方式</h2>
+<div class="table"><table><thead><tr><th>runtime</th><th>影音</th><th>加密</th></tr></thead><tbody><tr><td><a href="/docs/js/">JS</a></td><td><a href="#ffmpeg"><code>indium.ffmpeg()</code></a>、<a href="#ffprobe"><code>ffprobe()</code></a></td><td><a href="#cryptosubtle"><code>crypto.subtle</code></a></td></tr><tr><td><a href="/docs/wasm/">WASM</a></td><td><a href="/docs/runtime/#functions-the-program-calls"><code>media.*</code></a></td><td><a href="/docs/wasm/#encryption"><code>crypto.*</code></a></td></tr><tr><td><a href="/docs/linux/">Linux</a></td><td><a href="/docs/linux/#video-encoding-and-decoding">V4L2 裝置</a>，或 <code>media.*</code></td><td><a href="/docs/linux/#encryption">CPU 的指令</a></td></tr></tbody></table></div>
+<p>FFmpeg 只有 Task 和守護進程的 <a href="/docs/daemon/#task"><code>indium.task(id)</code></a> 可以使用。</p>
+<h2 id="functions"><span id="函式"></span>函式</h2>
+<div class="table summary"><table><tbody><tr><td><a href="#ffmpeg"><code>ffmpeg()</code></a></td><td>執行 FFmpeg 9.1</td></tr><tr><td><a href="#ffprobe"><code>ffprobe()</code></a></td><td>讀取媒體檔案的資訊，例如長度、解析度和編碼</td></tr><tr><td><a href="#cryptosubtle"><code>crypto.subtle</code></a></td><td>計算雜湊、簽章和加解密</td></tr></tbody></table></div>
 <h2 id="ffmpeg"><code>ffmpeg()</code></h2>
 <pre class="signature"><code class="language-ts">indium.ffmpeg(args: string[], options?: MediaOptions): Promise&lt;void&gt;
 </code></pre>
-<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>media.ffmpeg</code>、<code>media.start</code>、<code>media.next</code>、<code>media.stop</code></p>
-<p>執行 FFmpeg 9.1。<code>args</code> 是命令列上 <code>ffmpeg</code> 後面的參數。只開得到任務資料夾裡的檔案，和<a href="/docs/permissions/">權限</a>允許的網址。</p>
+<p class="call"><a href="/docs/runtime/#functions-the-program-calls">介面</a> <code>media.ffmpeg</code>、<code>media.start</code>、<code>media.next</code>、<code>media.stop</code></p>
+<p>執行 FFmpeg 9.1。<code>args</code> 是在命令列上寫在 <code>ffmpeg</code> 之後的參數。FFmpeg 只能打開任務資料夾裡的檔案，以及<a href="/docs/permissions/">權限</a>允許的網址。</p>
 <p><strong>參數</strong> <code>MediaOptions</code></p>
-<dl><dt><code>onProgress</code> <span class="type"><code>(progress) =&gt; void</code></span></dt><dd><code>seconds</code>（輸出的長度）、<code>bytes</code>、<code>speed</code>（播放速度的倍數）、<code>frame</code></dd><dt><code>signal</code> <span class="type"><code>AbortSignal</code></span></dt><dd>中途停止</dd><dt><code>credentials</code> <span class="type"><code>'jar'</code></span></dt><dd>讀網址時帶上<a href="/docs/storage/#登入">登入</a></dd></dl>
-<p><strong>錯誤</strong> <code>Error</code>，訊息是 FFmpeg 說的原因。</p>
-<p><strong>編碼</strong> <code>h264_videotoolbox</code>、<code>hevc_videotoolbox</code>（要給 <code>-b:v</code>）、<code>libvpx</code>、<code>libvpx-vp9</code>、<code>libopus</code>、<code>libmp3lame</code>、<code>aac</code>。沒有 x264、x265。</p>
-<p>App 進背景時會停，回來後從頭再做。不算進處理函式的時間限制。</p>
+<dl><dt><code>onProgress</code> <span class="type"><code>(progress) =&gt; void</code></span></dt><dd>接收進度的函式。進度包含 <code>seconds</code>（已經輸出的長度）、<code>bytes</code>、<code>speed</code>（相對於播放速度的倍數）和 <code>frame</code></dd><dt><code>signal</code> <span class="type"><code>AbortSignal</code></span></dt><dd>用來中途停止</dd><dt><code>credentials</code> <span class="type"><code>'jar'</code></span></dt><dd>讀取網址時使用插件的<a href="/docs/storage/#login">登入</a></dd></dl>
+<p><strong>錯誤</strong> 失敗時丟出 <code>Error</code>，訊息是 FFmpeg 回報的原因。</p>
+<p><strong>可用的編碼器</strong> <code>h264_videotoolbox</code>、<code>hevc_videotoolbox</code>（必須指定 <code>-b:v</code>）、<code>libvpx</code>、<code>libvpx-vp9</code>、<code>libopus</code>、<code>libmp3lame</code> 和 <code>aac</code>。不包含 x264 和 x265。</p>
+<p>App 進入背景時，FFmpeg 會停止，回到前景後從頭執行。執行的時間不計入處理函式的時間限制。</p>
+<p>以下的例子把分開的影像和聲音合併成一個檔案：</p>
 <pre><code class="language-js">await indium.ffmpeg(['-i', 'video.m4s', '-i', 'audio.m4s', '-c', 'copy', 'out.mp4'], {
   onProgress: ({ bytes }) =&gt; indium.progress({ received: bytes, phase: '合併' }),
 });
@@ -51,21 +58,21 @@
 <h2 id="ffprobe"><code>ffprobe()</code></h2>
 <pre class="signature"><code class="language-ts">indium.ffprobe(file: string | string[], options?: MediaOptions): Promise&lt;object&gt;
 </code></pre>
-<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>media.ffprobe</code></p>
-<p>讀媒體的資訊。</p>
-<p>給檔名回傳 <code>{ streams, format, chapters }</code>；給參數回傳那些參數的 JSON。</p>
+<p class="call"><a href="/docs/runtime/#functions-the-program-calls">介面</a> <code>media.ffprobe</code></p>
+<p>讀取媒體檔案的資訊，例如長度、解析度和編碼。</p>
+<p>傳入檔名時，回傳 <code>{ streams, format, chapters }</code>。傳入參數的陣列時，以這些參數執行 ffprobe，並回傳輸出的 JSON。</p>
 <pre><code class="language-js">const { streams, format } = await indium.ffprobe('out.mp4');
 </code></pre>
 <h2 id="cryptosubtle"><code>crypto.subtle</code></h2>
 <pre class="signature"><code class="language-ts">crypto.subtle: SubtleCrypto
 </code></pre>
-<p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>crypto.digest</code>、<code>crypto.hmac</code>、<code>crypto.encrypt</code>、<code>crypto.decrypt</code></p>
-<p>和瀏覽器的 <a href="https://developer.mozilla.org/docs/Web/API/SubtleCrypto"><code>SubtleCrypto</code></a> 一樣，由 App 用 CPU 的指令算。</p>
-<div class="table pairs"><table><thead><tr><th>函式</th><th>演算法</th></tr></thead><tbody><tr><td><code>digest</code></td><td><code>SHA-1</code>、<code>SHA-256</code>、<code>SHA-384</code>、<code>SHA-512</code></td></tr><tr><td><code>encrypt</code>、<code>decrypt</code></td><td><code>AES-CBC</code>、<code>AES-CTR</code>、<code>AES-GCM</code></td></tr><tr><td><code>sign</code>、<code>verify</code></td><td><code>HMAC</code></td></tr><tr><td><code>generateKey</code>、<code>importKey</code>、<code>exportKey</code></td><td>上面的金鑰，格式是 <code>raw</code> 或 <code>jwk</code></td></tr></tbody></table></div>
-<ul><li><code>AES-GCM</code> 的 <code>iv</code> 至少 12 bytes，<code>tagLength</code> 只有 128。</li><li>其他的得到 <code>NotSupportedError</code>。</li></ul>
+<p class="call"><a href="/docs/runtime/#functions-the-program-calls">介面</a> <code>crypto.digest</code>、<code>crypto.hmac</code>、<code>crypto.encrypt</code>、<code>crypto.decrypt</code></p>
+<p>計算雜湊、簽章和加解密。用法和瀏覽器的 <a href="https://developer.mozilla.org/docs/Web/API/SubtleCrypto"><code>SubtleCrypto</code></a> 相同，由 App 使用 CPU 的專用指令計算。支援以下的演算法：</p>
+<div class="table pairs"><table><thead><tr><th>函式</th><th>演算法</th></tr></thead><tbody><tr><td><code>digest</code></td><td><code>SHA-1</code>、<code>SHA-256</code>、<code>SHA-384</code>、<code>SHA-512</code></td></tr><tr><td><code>encrypt</code>、<code>decrypt</code></td><td><code>AES-CBC</code>、<code>AES-CTR</code>、<code>AES-GCM</code></td></tr><tr><td><code>sign</code>、<code>verify</code></td><td><code>HMAC</code></td></tr><tr><td><code>generateKey</code>、<code>importKey</code>、<code>exportKey</code></td><td>以上演算法的金鑰，格式是 <code>raw</code> 或 <code>jwk</code></td></tr></tbody></table></div>
+<ul><li><code>AES-GCM</code> 的 <code>iv</code> 至少需要 12 個位元組，<code>tagLength</code> 只支援 128。</li><li>使用其他的演算法或參數時，會丟出 <code>NotSupportedError</code>。</li></ul>
 <pre><code class="language-js">const key = await crypto.subtle.importKey('raw', keyBytes, 'AES-CBC', false, ['decrypt']);
 const plain = await crypto.subtle.decrypt({ name: 'AES-CBC', iv }, key, data);
-</code></pre><p class="next"><a href="/docs/files/">← 檔案</a><a href="/docs/types/">共用的型別 →</a></p></main><aside class="toc"><h2>這一頁</h2><ul><li><a href="#怎麼接">怎麼接</a></li><li><a href="#函式">函式</a></li><li><a href="#ffmpeg">ffmpeg()</a></li><li><a href="#ffprobe">ffprobe()</a></li><li><a href="#cryptosubtle">crypto.subtle</a></li></ul></aside></div>
+</code></pre><p class="next"><a href="/docs/files/">← 檔案</a><a href="/docs/types/">共用的型別 →</a></p></main><aside class="toc"><h2>本頁內容</h2><ul><li><a href="#integration">串接方式</a></li><li><a href="#functions">函式</a></li><li><a href="#ffmpeg">ffmpeg()</a></li><li><a href="#ffprobe">ffprobe()</a></li><li><a href="#cryptosubtle">crypto.subtle</a></li></ul></aside></div>
 <footer class="bottom">
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Permissions and firewall - Indium</title>
+<meta name="description" content="The permissions a plug-in needs, and the firewall rules that control its connections. Functions that were not declared cannot be used.">
+<meta property="og:title" content="Permissions and firewall - Indium">
+<meta property="og:description" content="The permissions a plug-in needs, and the firewall rules that control its connections. Functions that were not declared cannot be used.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/permissions/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/permissions/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/permissions/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/permissions/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/permissions/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/permissions/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/" aria-current=page>Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 1 Declaration</p><h1 id="permissions-and-firewall"><span id="權限和防火牆"></span>Permissions and firewall</h1><p class="lead">The permissions a plug-in needs, and the firewall rules that control its connections. Functions that were not declared cannot be used.</p>
+<p>Permissions decide which functions the programs of a plug-in can use. A plug-in must declare the permissions it needs in <code>plugin.json</code>. Everything that is not declared is unavailable.</p>
+<pre><code class="language-json">"engine": {
+  "permissions": { "network": ["photos.example"], "storage": true }
+}
+</code></pre>
+<p><code>operation</code>, <code>engine</code> and <code>runtime</code> each declare their own permissions. <code>network</code>, <code>firewall</code> and <code>sockets</code> are shared by the whole plug-in: the app merges what the sections declare.</p>
+<p>Before a plug-in is installed, the user sees all of its permissions. If an update needs more permissions, it is only installed after the user agrees.</p>
+<h2 id="permissions"><code>permissions</code></h2>
+<dl><dt><code>network</code> <span class="type"><code>string[]</code></span></dt><dd>The hosts to which the plug-in may connect. It applies to the <a href="/en/docs/network/">network</a>, <a href="/en/docs/subtasks/">subtasks</a> and <a href="/en/docs/media/">FFmpeg</a>. <code>*.example.com</code> includes <code>example.com</code>, and <code>*</code> stands for all hosts</dd><dt><code>sockets</code> <span class="type"><code>string[]</code></span></dt><dd>Low-level connections: <code>tcp</code>, <code>udp</code>, and <code>listen</code> to accept connections from outside. <a href="/en/docs/network/#netconnect"><code>indium.net</code></a> and the sockets of <a href="/en/docs/wasm/#connections">WASM</a> and <a href="/en/docs/linux/#firewall">Linux</a> all need it</dd><dt><code>firewall</code> <span class="type"><a href="#firewall"><code>FirewallRules</code></a></span></dt><dd>Firewall rules, to specify ports and IP ranges or to block some of the connections</dd><dt><code>web</code> <span class="type"><a href="#web"><code>WebPermissions</code></a></span></dt><dd>Permissions for the browser and web pages</dd><dt><code>tasks</code> <span class="type"><code>boolean</code></span></dt><dd>Allows <a href="/en/docs/tasks/"><code>indium.tasks</code></a></dd><dt><code>engines</code> <span class="type"><code>string[]</code></span></dt><dd>The plug-ins to whose task programs a download can be passed, by their id</dd><dt><code>storage</code> <span class="type"><code>boolean</code></span></dt><dd>Allows <a href="/en/docs/storage/"><code>indium.storage</code></a></dd><dt><code>cookies</code> <span class="type"><code>'none' | 'managed' | 'read'</code></span></dt><dd>How <a href="/en/docs/storage/#login">logins</a> can be used. With <code>managed</code>, the plug-in can use them but cannot see them. With <code>read</code>, it can read them. A plug-in with both <code>managed</code> and <code>sockets</code> <a href="/en/docs/storage/#jarread">can read them, too</a></dd></dl>
+<p><code>network</code> should list the hosts to which the plug-in actually connects. This includes the hosts of files that <a href="/en/docs/engine/#engineonadd"><code>onAdd</code></a> returns and of files that subtasks download. Files that the UI passes to other engines with <a href="/en/docs/tasks/#taskscreate"><code>tasks.create</code></a> do not have to be listed.</p>
+<h2 id="web"><code>web</code></h2>
+<p><code>web</code> contains the permissions for the browser, for pages with a URL and for background pages.</p>
+<dl><dt><code>navigate</code> <span class="type"><code>string[]</code></span></dt><dd>The websites that can be opened. <code>*</code> stands for all websites</dd><dt><code>downloads</code> <span class="type"><code>{ page?, user? }</code></span></dt><dd>How <a href="#downloads">downloads are handled</a>. <code>page</code> is for downloads that a web page starts, <code>user</code> for downloads that the user chooses after a long press on a link</dd><dt><code>linkMenu</code> <span class="type"><code>(string | object)[]</code></span></dt><dd>The menu for a long press on a link. <code>"download"</code> is "Download Link". A custom item is written as <code>{ "id": "save", "title": "Save for later" }</code> and sends the event <a href="/en/docs/browser/#menu"><code>menu</code></a> when it is chosen</dd><dt><code>sniff</code> <span class="type"><code>string[]</code></span></dt><dd>The media to detect: <code>hls</code>, <code>dash</code>, <code>video</code>, <code>audio</code>, or <code>all</code>. In addition, <code>mse</code> is for <a href="/en/docs/browser/#browserrecord">recording</a> and <code>fullscreen</code> for <a href="/en/docs/browser/#browserdetect">videos that enter full screen</a>. <code>all</code> includes both</dd><dt><code>openApps</code> <span class="type"><code>'off' | 'on' | 'event'</code></span></dt><dd>Whether web pages <a href="#openapps">can open other apps</a></dd><dt><code>script</code> <span class="type"><code>'page'</code></span></dt><dd>Runs scripts in the same environment as the page's own programs. Without it the environments are separate</dd></dl>
+<h3 id="downloads"><code>downloads</code></h3>
+<p>This field decides whether the app or the plug-in's program handles a download on a web page.</p>
+<div class="table"><table><thead><tr><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>on</code></td><td>The default. Attachments and content that the browser cannot show open the New Download window. If the user cancels, the web page continues with it</td></tr><tr><td><code>event</code></td><td>Every response sends the event <a href="/en/docs/browser/#download"><code>download</code></a>, and the program decides</td></tr><tr><td><code>off</code></td><td>Nothing is downloaded</td></tr></tbody></table></div>
+<h3 id="openapps"><code>openApps</code></h3>
+<p>This field decides whether a link on a web page can leave the browser and open another app.</p>
+<div class="table"><table><thead><tr><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>off</code></td><td>The default. Links open in the page, and URLs that belong to other apps (such as <code>youtube:</code> and <code>mailto:</code>) have no effect</td></tr><tr><td><code>on</code></td><td>If an app handles the link, it opens, as in Safari</td></tr><tr><td><code>event</code></td><td>The event <a href="/en/docs/browser/#openapp"><code>openApp</code></a> is sent, and the program decides</td></tr></tbody></table></div>
+<h2 id="firewall"><span id="防火牆"></span>Firewall</h2>
+<p>Firewall rules have the type <code>FirewallRules</code> and control the connections of a plug-in precisely. <code>network</code> and <code>sockets</code> are short forms of them. If both are declared, the rules of <code>firewall</code> are applied first.</p>
+<pre><code class="language-json">"firewall": {
+  "names": [
+    { "hosts": ["ads.example.com"], "action": "drop" },
+    { "hosts": ["*.example.com"], "action": "allow" }
+  ],
+  "packets": [
+    { "transport": "udp", "endpoints": ["0.0.0.0/0:6881-6889", "[::/0]:6881-6889"], "action": "allow" }
+  ]
+}
+</code></pre>
+<p><code>names</code> contains rules for domains:</p>
+<dl><dt><code>hosts</code> <span class="type"><code>string[]</code></span></dt><dd>The domains to which the rule applies</dd><dt><code>action</code> <span class="type"><code>'allow' | 'drop'</code></span></dt><dd>Whether to allow or to block</dd></dl>
+<p><code>packets</code> contains rules for addresses and ports:</p>
+<dl><dt><code>direction</code> <span class="type"><code>'outbound' | 'inbound'</code></span> <span class="other">default <code>outbound</code></span></dt><dd>The direction of the connection</dd><dt><code>transport</code> <span class="type"><code>'tcp' | 'udp' | 'any'</code></span> <span class="other">default <code>any</code></span></dt><dd>The transport protocol</dd><dt><code>endpoints</code> <span class="type"><code>string[]</code></span></dt><dd>Addresses and ports, for example <code>192.168.0.0/16</code>, <code>0.0.0.0/0:5353</code>, <code>[::/0]:5353</code>, <code>*:6881-6889</code>, <code>*</code></dd><dt><code>action</code> <span class="type"><code>'allow' | 'drop'</code></span></dt><dd>Whether to allow or to block</dd></dl>
+<p>The app decides about a connection in this order:</p>
+<ol><li><code>names</code> and <code>packets</code> are each read from top to bottom. The first matching rule counts.</li><li>If either result is <code>drop</code>, the connection is blocked.</li><li>If either result is <code>allow</code>, the connection is allowed.</li><li>If neither has a matching rule, the connection is blocked. The firewall of a task uses its <code>default</code> in this case.</li></ol>
+<p>With a proxy, the rules are compared with the address of the proxy and the domain of the destination.</p>
+<h3 id="three-levels-of-rules"><span id="三層"></span><span id="三層規則"></span>Three levels of rules</h3>
+<p>The app, the plug-in and the task each have their own rules. A connection is only made if all three levels allow it. The user can change the rules on every level.</p>
+<p>The app enforces the rules of a task. Daemons are the exception: there <a href="/en/docs/daemon/#firewall-of-a-task">the program itself must follow them</a>.</p><p class="next"><a href="/en/docs/manifest/">← <code>plugin.json</code></a><a href="/en/docs/settings/">Settings and login →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#permissions">permissions</a></li><li><a href="#web">web</a></li><li><a href="#firewall">Firewall</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

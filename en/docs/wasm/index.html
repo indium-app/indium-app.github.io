@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>WASM - Indium</title>
+<meta name="description" content="Programs written as components of WASI 0.3, in Rust, Go or another language.">
+<meta property="og:title" content="WASM - Indium">
+<meta property="og:description" content="Programs written as components of WASI 0.3, in Rust, Go or another language.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/wasm/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/wasm/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/wasm/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/wasm/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/wasm/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/wasm/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/">Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/" aria-current=page>WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 4 Runtime</p><h1 id="wasm">WASM</h1><p class="lead">Programs written as components of WASI 0.3, in Rust, Go or another language.</p>
+<p>WASM suits plug-ins that need heavy computation or can use existing libraries in Rust or Go. The program is compiled to a WebAssembly component. It exports the functions that the app calls and imports the functions that the app provides.</p>
+<div class="table pairs"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody><tr><td>Programs that can be written</td><td><a href="/en/docs/engine/">Task</a>, <a href="/en/docs/daemon/">daemon</a></td></tr><tr><td>Declaration</td><td><code>env: "wasm"</code> and <code>entry</code></td></tr><tr><td>Format</td><td>A component of WASI 0.3. Interfaces of 0.2 can be used in it as well</td></tr><tr><td>Memory limit</td><td>1 GB</td></tr><tr><td>Log</td><td>stdout, stderr and <code>log.write</code></td></tr></tbody></table></div>
+<p>On iOS, WASM is interpreted and much slower than on a computer. WASM programs cannot use threads.</p>
+<h2 id="communicating-with-the-app"><span id="接上-app"></span><span id="和-app-溝通"></span>Communicating with the app</h2>
+<ol><li>Copy <a href="https://github.com/HuJK/indium-download-manager/blob/main/Wasm/wit/indium.wit"><code>indium.wit</code></a> into the folder <code>wit/</code> of the project and generate the types from it.</li><li>Choose a world: <code>task-program</code> for a task, <code>daemon-program</code> for a daemon.</li><li>Implement <a href="/en/docs/runtime/#functions-the-app-calls">every function</a> that the world requires. The app calls these functions. Functions that are not needed stay empty.</li><li>Use the <a href="/en/docs/runtime/#functions-the-program-calls">imported functions</a> to do the work.</li><li>Compile the program, put the <code>.wasm</code> file into the plug-in's folder and enter its name in <code>entry</code>.</li></ol>
+<h2 id="example"><span id="範例"></span>Example</h2>
+<p>This plug-in does the same as <a href="/en/docs/start/">the first plug-in</a> and is written in Rust:</p>
+<figure><figcaption>hello-wasm/plugin.json</figcaption><pre><code class="language-json">{
+  "id": "hello-wasm",
+  "name": "Hello (WASM)",
+  "version": "1.0.0",
+  "apiVersion": "1.0.0",
+  "type": "task",
+  "engine": {
+    "env": "wasm",
+    "entry": "hello.wasm",
+    "accepts": { "schemes": ["hello"] }
+  }
+}
+</code></pre></figure>
+<figure><figcaption>hello-wasm/Cargo.toml</figcaption><pre><code class="language-toml">[package]
+name = "hello"
+version = "1.0.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wit-bindgen = { version = "0.64", features = ["async"] }
+</code></pre></figure>
+<figure><figcaption>hello-wasm/src/lib.rs</figcaption><pre><code class="language-rs">wit_bindgen::generate!({ world: "task-program", path: "wit", generate_all });
+
+use exports::indium::plugin::engine::*;
+use indium::plugin::report;
+
+struct Plugin;
+
+impl Guest for Plugin {
+    // hello://world was pasted: say which files are in it.
+    async fn add(offer: Offer, _: Vec&lt;(String, Any)&gt;) -&gt; Result&lt;Answer, Error&gt; {
+        let url = offer.url.unwrap_or_default();
+        let name = url.trim_start_matches("hello://").trim_end_matches('/');
+        let file = FileSpec { name: Some(format!("{name}.txt")), path: None, size: None, request: None, ref_: None, labels: vec![] };
+        Ok(Answer::Files(Listing { name: None, files: vec![file] }))
+    }
+
+    // The user agreed: make the files in the task's folder.
+    async fn start(begin: Begin) -&gt; Result&lt;(), Error&gt; {
+        let name = &amp;begin.files[0].name;
+        std::fs::write(format!("{}/{name}", begin.folder), "Hello").map_err(failed)?;
+        let file = report::File { path: name.clone(), size: Some(5), received: None, ready: None, film: None, origin: None };
+        report::files(&amp;begin.task, &amp;[file]);
+        report::state(&amp;begin.task, &amp;report::TaskStatus::Completed);
+        Ok(())
+    }
+
+    // Every function has to be there; what is not needed does nothing.
+    async fn update(_: String, _: Change, _: Vec&lt;TaskFile&gt;) -&gt; Result&lt;(), Error&gt; { Ok(()) }
+    async fn child(_: String, _: ChildNews, _: Subtask) -&gt; Result&lt;(), Error&gt; { Ok(()) }
+    async fn page(_: Option&lt;String&gt;, _: WebPage, _: PageDetail) -&gt; Result&lt;(), Error&gt; { Ok(()) }
+    async fn priority(_: String, _: Vec&lt;WantedFile&gt;) -&gt; Result&lt;(), Error&gt; { Ok(()) }
+    async fn stop(_: String, _: StopReason) {}
+    async fn settings(_: Vec&lt;(String, Any)&gt;, _: Vec&lt;String&gt;) {}
+}
+
+fn failed(error: std::io::Error) -&gt; Error {
+    Error { name: "Error".into(), message: error.to_string() }
+}
+
+export!(Plugin);
+</code></pre></figure>
+<p>These commands compile it:</p>
+<pre><code class="language-sh">rustup target add wasm32-wasip3
+cargo build --release --target wasm32-wasip3
+cp target/wasm32-wasip3/release/hello.wasm .
+</code></pre>
+<p><code>Samples/indium-plugin-unpack</code> in the app's source code is a more complete example. For a published plug-in, others must be able to compile exactly the same file, see <a href="/en/docs/publish/#plug-ins-that-need-a-build">Plug-ins that need a build</a>.</p>
+<h2 id="go">Go</h2>
+<p>Go programs are compiled with <a href="https://github.com/bytecodealliance/componentize-go"><code>componentize-go</code></a>, which needs Go 1.27.1 or later:</p>
+<pre><code class="language-sh">componentize-go -d wit -w task-program bindings
+componentize-go -d wit -w task-program build -o plugin.wasm
+</code></pre>
+<p>The functions that the app calls belong in the package <code>export_indium_plugin_engine</code>. A daemon also needs <code>export_indium_plugin_daemon</code>. Go does not contain the necessary changes yet, so <code>componentize-go</code> downloads a modified Go when it runs for the first time.</p>
+<pre><code class="language-go">package export_indium_plugin_engine
+
+import (
+	"os"
+
+	. "go.bytecodealliance.org/pkg/wit/types"
+	. "wit_component/indium_plugin_engine"
+	"wit_component/indium_plugin_report"
+)
+
+type Done = Result[Unit, Error]
+
+func Add(Offer, []Tuple2[string, Any]) Result[Answer, Error] {
+	return Ok[Answer, Error](MakeAnswerAsIs())
+}
+
+func Start(begin Begin) (out Done) {
+	os.WriteFile(begin.Folder+"/hello.txt", []byte("hello"), 0o644)
+	indium_plugin_report.State(begin.Task, indium_plugin_report.MakeTaskStatusCompleted())
+	return
+}
+
+// Update, Child, Page, Priority, Stop, Settings: functions that are not needed stay empty
+</code></pre>
+<p>Go has these limits:</p>
+<ul><li>A function that the app calls ends when all goroutines have stopped and none of them is waiting for the app. <code>Start</code> can therefore not wait for another event. The function that handles that event has to continue the work.</li><li><code>time.Sleep</code> has the same effect and makes the task fail. Use <code>WaitFor</code> of <code>wasi:clocks/monotonic-clock@0.3.0</code> instead.</li><li>The package <code>net</code> cannot connect. Use <code>http.Fetch</code> or <code>wasi:sockets@0.3.0</code> instead.</li><li>Data that the app returns keeps occupying memory. This is a current problem of <code>componentize-go</code>. Programs that use <code>http.Fetch</code>, <code>file.Read</code> or <code>crypto</code> a lot can free the memory with <code>Unpin()</code> of <code>go.bytecodealliance.org/pkg/wit/runtime</code>. <code>Unpin()</code> must not be called while another goroutine is waiting for an answer of the app.</li></ul>
+<h2 id="execution"><span id="執行"></span>Execution</h2>
+<ul><li>The functions of a program only take turns at <code>await</code>. A long computation must yield regularly, or the program cannot receive <code>stop</code>. Rust uses <code>wit_bindgen::yield_async().await</code>, Go uses <code>async.Yield()</code>.</li><li>If a program has not ended 5 seconds after <code>stop</code>, the app terminates it.</li><li>If a program crashes or panics, the task fails, and the reason is written to the log.</li></ul>
+<h2 id="files"><span id="檔案"></span>Files</h2>
+<p>Programs access these folders with ordinary file functions:</p>
+<div class="table pairs"><table><thead><tr><th>Path</th><th>Content</th></tr></thead><tbody><tr><td><code>/task</code></td><td>The folder of the task. It does not exist yet during <code>add</code></td></tr><tr><td><code>/data</code></td><td>The own folder of a daemon. Its content is always kept</td></tr><tr><td><code>/tasks/&lt;task id&gt;</code></td><td>The folders of a daemon's tasks. They only exist while the task is running</td></tr><tr><td><code>/mnt/&lt;id of the handle&gt;</code></td><td>Mounted <a href="/en/docs/types/#handle">handles</a></td></tr></tbody></table></div>
+<p><code>begin.folder</code> is the location of the task's folder.</p>
+<p><code>files.mount(id)</code> mounts a file or folder that the user chose and returns the path. After that, <code>std::fs</code> or <code>os</code> can read and write it. The path of a mounted file is <code>/mnt/&lt;id&gt;/&lt;file name&gt;</code>. <code>files.unmount(id)</code> unmounts it early.</p>
+<pre><code class="language-rust">let folder = prompt::folder(Some(task), false, false, question).await?.unwrap();
+let at = files::mount(folder.id).await?;
+for entry in std::fs::read_dir(&amp;at)? { … }
+</code></pre>
+<p>A name that the disk <a href="/en/docs/files/#file-names">does not support</a> results in the error <code>invalid</code>. <code>files.info</code> tells what the disk supports. Links cannot be created; the error is <code>not-permitted</code>.</p>
+<h2 id="encryption"><span id="加密"></span>Encryption</h2>
+<pre><code class="language-wit">digest: func(hash: string, data: list&lt;u8&gt;) -&gt; result&lt;list&lt;u8&gt;, error&gt;;
+hmac: func(hash: string, key: list&lt;u8&gt;, data: list&lt;u8&gt;) -&gt; result&lt;list&lt;u8&gt;, error&gt;;
+encrypt: func(cipher: cipher, data: list&lt;u8&gt;) -&gt; result&lt;list&lt;u8&gt;, error&gt;;
+decrypt: func(cipher: cipher, data: list&lt;u8&gt;) -&gt; result&lt;list&lt;u8&gt;, error&gt;;
+</code></pre>
+<p>For <code>crypto</code> in the <a href="/en/docs/runtime/">interface</a>, the app uses special instructions of the CPU. A library inside the program is interpreted and several hundred times slower, so these functions should be preferred.</p>
+<div class="table"><table><thead><tr><th>Field of <code>cipher</code></th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td>The algorithm: <code>AES-CBC</code> (with PKCS #7 padding), <code>AES-CTR</code> or <code>AES-GCM</code> (the last 16 bytes are the tag)</td></tr><tr><td><code>key</code></td><td>The key: 16, 24 or 32 bytes</td></tr><tr><td><code>iv</code></td><td>The initialization vector: 16 bytes, for <code>AES-GCM</code> at least 12 bytes. For <code>AES-CTR</code>, it is the first value of the counter</td></tr><tr><td><code>counter-length</code></td><td>The number of bits of the counter of <code>AES-CTR</code>, 128 by default</td></tr><tr><td><code>additional-data</code></td><td>Data that <code>AES-GCM</code> authenticates as well</td></tr></tbody></table></div>
+<p><code>hash</code> is <code>SHA-1</code>, <code>SHA-256</code>, <code>SHA-384</code> or <code>SHA-512</code>. If decryption fails, the name of the error is <code>OperationError</code>.</p>
+<pre><code class="language-rust">use indium::plugin::crypto::{Cipher, decrypt};
+
+let cipher = Cipher { name: "AES-CBC".into(), key, iv, counter_length: None, additional_data: None };
+let plain = decrypt(&amp;cipher, &amp;data)?;
+</code></pre>
+<h2 id="connections"><span id="連線"></span>Connections</h2>
+<div class="table pairs"><table><thead><tr><th>Interface</th><th>Description</th></tr></thead><tbody><tr><td><code>http.fetch</code></td><td>The same as <a href="/en/docs/network/"><code>fetch</code></a> in JavaScript, with logins, proxies and fingerprints</td></tr><tr><td><code>wasi:http</code></td><td>The standard HTTP client, 0.2 and 0.3</td></tr><tr><td><code>wasi:sockets</code></td><td>Low-level connections, 0.2 and 0.3. In Rust, this is <code>std::net</code>. <a href="/en/docs/permissions/"><code>sockets</code></a> must be declared</td></tr><tr><td><code>wasi:tls@0.3.0-draft</code></td><td>The app performs TLS on a socket. The program only sees plain text, and the system verifies the certificate. This is a draft of WASI and will be replaced by the final version when it is released</td></tr></tbody></table></div>
+<p>All connections pass the <a href="/en/docs/permissions/#firewall">firewall</a>. <code>wasi:sockets</code> only applies the rules of the plug-in. A daemon that connects on behalf of a task should use <code>http.fetch</code> with <code>task</code>.</p><p class="next"><a href="/en/docs/js/">← JavaScript</a><a href="/en/docs/linux/">Linux →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#communicating-with-the-app">Communicating with the app</a></li><li><a href="#example">Example</a></li><li><a href="#go">Go</a></li><li><a href="#execution">Execution</a></li><li><a href="#files">Files</a></li><li><a href="#encryption">Encryption</a></li><li><a href="#connections">Connections</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

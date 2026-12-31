@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/assets/language.js"></script>
+<title>Settings and login - Indium</title>
+<meta name="description" content="Fields that the user fills in, and websites that need a login.">
+<meta property="og:title" content="Settings and login - Indium">
+<meta property="og:description" content="Fields that the user fills in, and websites that need a login.">
+<meta property="og:image" content="https://indium-app.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://indium-app.github.io/en/docs/settings/">
+<link rel="canonical" href="https://indium-app.github.io/en/docs/settings/">
+<link rel="alternate" hreflang="zh-Hant" href="https://indium-app.github.io/docs/settings/">
+<link rel="alternate" hreflang="en" href="https://indium-app.github.io/en/docs/settings/">
+<link rel="alternate" hreflang="x-default" href="https://indium-app.github.io/en/docs/settings/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28">Indium</a>
+  <nav aria-label="Site">
+    <a href="/en/#downloads">Download</a>
+    <a href="/en/#features">Features</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/en/docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <a class="language" href="/docs/settings/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" data-language="zh">中文</a>
+</header>
+<div class="docs"><nav class="side" aria-label="Manual"><details open><summary>Contents</summary><ul><li><a href="/en/docs/">Architecture</a></li><li><a href="/en/docs/start/">The first plug-in</a></li></ul><h2>1 Declaration</h2><ul><li><a href="/en/docs/manifest/"><code>plugin.json</code></a></li><li><a href="/en/docs/permissions/">Permissions and firewall</a></li><li><a href="/en/docs/settings/" aria-current=page>Settings and login</a></li><li><a href="/en/docs/locales/">Translations</a></li></ul><h2>2 Program</h2><ul><li><a href="/en/docs/ui/">UI</a></li><li><a href="/en/docs/engine/">Task</a></li><li><a href="/en/docs/daemon/">Daemon</a></li><li><a href="/en/docs/scripts/">Page scripts</a></li></ul><h2>3 App</h2><ul><li><a href="/en/docs/screen/">Screen</a></li><li class=under><a href="/en/docs/browser/">Browser</a></li><li class=under><a href="/en/docs/web/">Background pages</a></li><li><a href="/en/docs/task/">Tasks</a></li><li class=under><a href="/en/docs/tasks/">Creating tasks</a></li><li class=under><a href="/en/docs/report/">Reports</a></li><li class=under><a href="/en/docs/subtasks/">Subtasks</a></li><li><a href="/en/docs/prompt/">Prompts</a></li><li><a href="/en/docs/storage/">Data</a></li><li><a href="/en/docs/network/">Network</a></li><li><a href="/en/docs/files/">Files</a></li><li><a href="/en/docs/media/">Acceleration</a></li><li><a href="/en/docs/types/">Shared types</a></li></ul><h2>4 Runtime</h2><ul><li><a href="/en/docs/runtime/">Runtime</a></li><li class=under><a href="/en/docs/js/">JavaScript</a></li><li class=under><a href="/en/docs/wasm/">WASM</a></li><li class=under><a href="/en/docs/linux/">Linux</a></li><li><a href="/en/docs/compat/">Compatible formats</a></li></ul><h2>5 Packaging</h2><ul><li><a href="/en/docs/package/">Packaging and installing</a></li><li><a href="/en/docs/publish/">Publishing guide</a></li><li><a href="/en/docs/directory/">Running a plug-in directory</a></li></ul></details></nav><main class="text"><p class="crumb"><a href="/en/docs/">Architecture</a> / 1 Declaration</p><h1 id="settings-and-login"><span id="設定和登入"></span>Settings and login</h1><p class="lead">Fields that the user fills in, and websites that need a login.</p>
+<p>A plug-in can declare fields that the user fills in and websites that need a login. The app creates the forms and the sign-in window from the declaration, so the plug-in needs no pages for them.</p>
+<pre><code class="language-json">"settings": [
+  { "name": "quality", "title": "Quality", "type": "select", "value": "1080",
+    "options": [ { "label": "1080p", "value": "1080" }, { "label": "720p", "value": "720" } ] },
+  { "name": "token", "title": "API key", "type": "secret", "required": true }
+]
+</code></pre>
+<p>A program reads the values with <a href="/en/docs/storage/#settings"><code>indium.settings</code></a>.</p>
+<h2 id="placement"><span id="位置"></span>Placement</h2>
+<p>All fields have the same format. Where a field is declared decides where it is shown and how the program reads it. <code>newTask</code> belongs to <a href="/en/docs/manifest/#engine"><code>engine</code></a> or <a href="/en/docs/manifest/#runtime"><code>runtime</code></a>, the others to the top level of <code>plugin.json</code>.</p>
+<div class="table"><table><thead><tr><th>Placement</th><th>Where it is shown</th><th>How the program reads it</th></tr></thead><tbody><tr><td><code>settings</code></td><td>The plug-in's settings page</td><td><a href="/en/docs/storage/#settings"><code>indium.settings</code></a></td></tr><tr><td><code>newTask</code></td><td>The New Download window, when the user has chosen this plug-in</td><td><code>options</code> of <a href="/en/docs/engine/#engineonadd"><code>onAdd</code></a>, and <a href="/en/docs/types/#taskdescriptor"><code>descriptor.options</code></a></td></tr><tr><td><code>taskOptions</code></td><td>The details page of a task, behind the settings button beside the progress</td><td><code>descriptor.options</code>, and <a href="/en/docs/engine/#engineonupdate"><code>onUpdate</code></a>. The program can change how the fields look with <a href="/en/docs/report/#fields"><code>fields</code></a></td></tr><tr><td><code>taskInfo</code></td><td>The details page of a task, for reading only</td><td>The program fills it in with <code>info</code> of <a href="/en/docs/report/#progress"><code>progress</code></a></td></tr></tbody></table></div>
+<p><code>options</code> does not always contain the default value of a field, for example when the user lets the app choose the engine. A program should therefore handle missing values itself, as in <code>options.quality ?? '1080'</code>.</p>
+<h2 id="field"><code>Field</code></h2>
+<p>A <code>Field</code> declares one field.</p>
+<dl><dt><code>name</code> <span class="type"><code>string</code></span></dt><dd>The name of the field in the program</dd><dt><code>title</code> <span class="type"><code>string</code></span></dt><dd>The name that the user sees</dd><dt><code>type</code> <span class="type"><code>string</code></span></dt><dd>The <a href="#kinds">kind</a> of the field</dd><dt><code>description</code> <span class="type"><code>string?</code></span></dt><dd>An explanation of the field</dd><dt><code>value</code> <span class="type"><code>any?</code></span></dt><dd>The default value</dd><dt><code>options</code> <span class="type"><code>{ label, value }[]?</code></span></dt><dd>The options of a menu</dd><dt><code>required</code> <span class="type"><code>boolean?</code></span></dt><dd>Whether the field must be filled in. If a required field of <code>settings</code> is empty, the plug-in is marked "Setup Needed"</dd><dt><code>advanced</code> <span class="type"><code>boolean?</code></span></dt><dd>Whether the field is folded away under "Show Details"</dd><dt><code>account</code> <span class="type"><code>string?</code></span></dt><dd>For fields of the kind <code>account</code>: the id of the <a href="#accounts">account</a></dd><dt><code>icon</code> <span class="type"><code>string?</code></span></dt><dd>The icon, given as the name of an SF Symbol</dd><dt><code>min</code>, <code>max</code>, <code>step</code> <span class="type"><code>number?</code></span></dt><dd>The range and the step of a <code>number</code>. <code>step: 1</code> only accepts whole numbers</dd><dt><code>format</code> <span class="type"><code>'bytes' | 'rate' | 'ratio'?</code></span></dt><dd>How a number in <code>taskInfo</code> is shown: as a size, as an amount per second, or with two decimals</dd><dt><code>always</code> <span class="type"><code>boolean?</code></span></dt><dd>Keeps fields of <code>taskOptions</code> and <code>taskInfo</code> visible after the task has finished. A field of the kind <code>action</code> can then also be pressed while the task is paused or has failed</dd></dl>
+<h3 id="kinds"><span id="種類"></span>Kinds</h3>
+<div class="table pairs"><table><thead><tr><th><code>type</code></th><th>Description</th></tr></thead><tbody><tr><td><code>string</code>, <code>number</code>, <code>boolean</code></td><td>Text, a number, a switch</td></tr><tr><td><code>select</code></td><td>A menu</td></tr><tr><td><code>secret</code></td><td>A password field. In <code>settings</code>, its value is stored in the system's keychain</td></tr><tr><td><code>account</code></td><td>Shows the state of a login and lets the user sign in</td></tr><tr><td><code>action</code></td><td>A button in <code>taskOptions</code>. When it is pressed, the program receives <code>action</code> through <a href="/en/docs/engine/#engineonupdate"><code>onUpdate</code></a></td></tr><tr><td><code>link</code></td><td>Text in <code>taskInfo</code> that can be copied and shared</td></tr></tbody></table></div>
+<h2 id="accounts"><code>accounts</code></h2>
+<p><code>accounts</code> lists the websites that need a login. The user signs in in a window of the app. After that, the connections of the program can <a href="/en/docs/storage/#login">use this login</a>, but the program does not see the password.</p>
+<dl><dt><code>id</code> <span class="type"><code>string</code></span></dt><dd>The identifier of the account</dd><dt><code>type</code> <span class="type"><code>'web'</code></span></dt><dd>Required, always <code>web</code></dd><dt><code>title</code> <span class="type"><code>string?</code></span></dt><dd>The name that the user sees</dd><dt><code>start</code> <span class="type"><code>string</code></span></dt><dd>The URL of the sign-in page</dd><dt><code>doneWhenCookie</code> <span class="type"><code>string?</code></span></dt><dd>The cookie that shows that the login is complete. When it appears, the window closes by itself. A cookie of another host is written as <code>api.photos.example:session</code>. Without this property, the user taps "Done"</dd></dl>
+<p>This example declares an account and adds a field for it to the settings page:</p>
+<pre><code class="language-json">"accounts": [
+  { "id": "site", "type": "web", "title": "Album member", "start": "https://photos.example/login", "doneWhenCookie": "session" }
+],
+"settings": [
+  { "name": "login", "title": "Account", "type": "account", "account": "site" }
+]
+</code></pre><p class="next"><a href="/en/docs/permissions/">← Permissions and firewall</a><a href="/en/docs/locales/">Translations →</a></p></main><aside class="toc"><h2>On this page</h2><ul><li><a href="#placement">Placement</a></li><li><a href="#field">Field</a></li><li><a href="#accounts">accounts</a></li></ul></aside></div>
+<footer class="bottom">
+  <nav aria-label="Footer">
+    <a href="/en/support/">Support</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/docs/">Docs</a>
+    <a href="/en/se/">Plug-in List (SE)</a>
+    <a href="/en/extra/">Plug-in Store (Extra)</a>
+    <a href="https://github.com/HuJK/indium-download-manager">GitHub</a>
+  </nav>
+  <p>Indium is free software under the GNU GPL, version 3. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>
