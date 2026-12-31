@@ -43,7 +43,7 @@
 <pre class="signature"><code class="language-ts">indium.apiVersion: string
 </code></pre>
 <p class="call"><a href="/docs/runtime/#你的程式呼叫的">介面</a> <code>context.apiVersion</code></p>
-<p>App 的 API 版本，現在是 <code>1.0.0</code>。App 還是 alpha 版的時候固定是它；之後函式、事件、<code>plugin.json</code> 有更動時增加：</p>
+<p>App 的 API 版本，現在是 <code>1.0.0</code>。App 還是 0.x 版的時候固定是它；之後函式、事件、<code>plugin.json</code> 有更動時增加：</p>
 <div class="table"><table><tbody><tr><td>第一個數字</td><td>不相容的更動</td></tr><tr><td>第二個數字</td><td>增加了東西</td></tr><tr><td>第三個數字</td><td>修正</td></tr></tbody></table></div>
 <p>插件在 <code>plugin.json</code> 寫能用哪幾版：</p>
 <div class="table pairs"><table><thead><tr><th><code>apiVersion</code></th><th></th></tr></thead><tbody><tr><td><code>"1.2.0"</code></td><td>1.2.0 起的 1.x。沒寫是 <code>"1.0.0"</code></td></tr><tr><td><code>{ "min": "1.2.0", "max": "2.0.0" }</code></td><td>1.2.0 起的 1.x 和全部的 2.x。程式用 <code>indium.apiVersion</code> 分辨是哪一版</td></tr></tbody></table></div>
@@ -75,6 +75,7 @@
   <nav aria-label="頁尾">
     <a href="/support/">支援</a>
     <a href="/privacy/">隱私權</a>
+    <a href="/changelog/">更新紀錄</a>
     <a href="/docs/">文件</a>
     <a href="/se/">插件列表(SE)</a>
     <a href="/extra/">插件商店(Extra)</a>
