@@ -39,14 +39,14 @@
       },
       "versions": [
         {
-          "version": "0.4.0",
-          "buildVersion": "4",
-          "date": "2026-12-30T01:39:31Z",
-          "downloadURL": "https://github.com/HuJK/indium-download-manager/releases/download/v0.4.0-alpha/Indium-0.4.0-ios.ipa",
-          "size": 32292992,
+          "version": "0.4.1",
+          "buildVersion": "7",
+          "date": "2026-12-31T10:50:05Z",
+          "downloadURL": "https://github.com/HuJK/indium-download-manager/releases/download/v0.4.1-alpha/Indium-0.4.1-ios.ipa",
+          "size": 32294233,
           "minOSVersion": "17.0",
-          "marketingVersion": "0.4.0 alpha",
-          "sha256": "7ee91cc26e498e09ed87478437a4bebf103c4026417b2a9919e43f8d26c44598"
+          "marketingVersion": "0.4.1 alpha",
+          "sha256": "0e97f608b285e1f4509ec97b69fa9ee49ee9d3c83fc285b053fb15740afd82d5"
         }
       ]
     }
